@@ -80,7 +80,7 @@ const datosJSON = JSON.stringify({
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f3eee6" />
+  <meta name="theme-color" content="#f5f0e8" />
   <title>Cofiteca | Mapa de cafeterías de especialidad de Argentina</title>
   <meta name="description" content="Mapa y buscador de cafeterías de especialidad y tostadores de Argentina. Encontrá cafés por ciudad, zona o cerca tuyo." />
 
@@ -90,7 +90,7 @@ const datosJSON = JSON.stringify({
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
@@ -99,39 +99,28 @@ const datosJSON = JSON.stringify({
 
   <style is:global>
     :root {
-      /* Paleta editorial cálida: papel crudo, tinta carbón y terracota */
-      --ink-900: #231f1d;
-      --ink-700: #463f3a;
-      --ink-500: #6e655f;
-      --border-soft: #d8cfc2;
-      --border-strong: #bfb3a2;
-      --paper-bg: #f3eee6;
-      --paper-card: #faf7f2;
-      --paper-tint: #ebe4d8;
-      --accent: #b84a27;
-      --accent-hover: #96391b;
-      --sage: #2e6f56;
-      --ochre: #b87d28;
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --shadow-sm: 0 1px 2px rgba(35, 31, 29, 0.05);
-      --shadow-md: 0 3px 10px rgba(35, 31, 29, 0.06);
-      --font-display: 'Fraunces', Georgia, serif;
-      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-      --transition: 0.16s ease;
+      --coffee-900: #1a0f0a; --coffee-700: #3d2317; --coffee-500: #5c3d2e;
+      --tan-500: #c4a77d; --tan-300: #dfc9a8; --cream-100: #f5f0e8; --cream-50: #faf7f2;
+      --accent: #e86a33; --accent-hover: #c85520;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(26,15,10,.06);
+      --shadow-md: 0 4px 15px rgba(26,15,10,.08);
+      --shadow-lg: 0 15px 40px rgba(26,15,10,.10);
+      --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter', system-ui, sans-serif;
+      --transition: 0.2s cubic-bezier(.4,0,.2,1);
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    html, body { margin: 0; padding: 0; background: var(--paper-bg); color: var(--ink-900); font-family: var(--font-body); overflow-x: hidden; }
+    html, body { margin: 0; padding: 0; background: var(--cream-100); color: var(--coffee-900); font-family: var(--font-body); overflow-x: hidden; }
     button, input, select, textarea { font-family: inherit; }
     h1, h2, h3, p { overflow-wrap: anywhere; }
 
     /* ===== Barra superior ===== */
-    .nav-bar { padding: .85rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border-soft); background: var(--paper-bg); position: sticky; top: 0; z-index: 1000; }
-    .nav-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; color: var(--ink-900); margin: 0; line-height: 1; }
+    .nav-bar { padding: .9rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(196,167,125,.3); background: rgba(245,240,232,.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; }
+    .nav-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; color: var(--coffee-900); margin: 0; line-height: 1; }
     .nav-actions { display: flex; gap: 1.2rem; }
-    .nav-action-link { font-size: .78rem; font-weight: 600; color: var(--ink-500); text-decoration: none; cursor: pointer; transition: var(--transition); text-transform: uppercase; letter-spacing: .06em; padding: 8px 0; background: none; border: none; }
-    .nav-action-link:hover { color: var(--ink-900); }
+    .nav-action-link { font-size: .8rem; font-weight: 600; color: var(--coffee-500); text-decoration: none; cursor: pointer; transition: var(--transition); text-transform: uppercase; letter-spacing: .05em; padding: 8px 0; background: none; border: none; }
+    .nav-action-link:hover { color: var(--coffee-900); }
     @media (max-width: 600px) {
       .nav-bar { padding: .7rem 1rem; }
       .nav-brand { font-size: 1.3rem; }
@@ -140,41 +129,41 @@ const datosJSON = JSON.stringify({
     }
 
     /* ===== Layout ===== */
-    .data-real-container { margin: 1.4rem auto 3rem; max-width: 1560px; padding: 0 1.5rem; display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 1.4rem; align-items: start; }
+    .data-real-container { margin: 1.5rem auto 3rem; max-width: 1600px; padding: 0 1.5rem; display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 1.5rem; align-items: start; }
     @media (max-width: 1024px) { .data-real-container { grid-template-columns: minmax(0,1fr); gap: 1rem; margin-top: 1rem; } }
     @media (max-width: 600px) { .data-real-container { padding: 0 .75rem; margin-bottom: 2rem; } }
 
-    .metrics-sidebar { padding: 1.6rem 1.4rem; display: flex; flex-direction: column; gap: 1.4rem; position: sticky; top: 82px; background: var(--paper-card); border-radius: var(--radius-md); border: 1px solid var(--border-soft); box-shadow: var(--shadow-sm); }
+    .metrics-sidebar { padding: 1.8rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 90px; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border-radius: var(--radius-md); border: 1px solid rgba(196,167,125,.3); box-shadow: var(--shadow-md); }
     @media (max-width: 1024px) { .metrics-sidebar { display: grid; grid-template-columns: repeat(4,1fr); padding: 1rem; gap: .8rem; position: static; } }
     @media (max-width: 600px) { .metrics-sidebar { grid-template-columns: repeat(2,1fr); padding: .9rem; gap: .7rem; } }
-    .metric-item { text-align: left; border-left: 3px solid var(--accent); padding-left: .95rem; }
-    @media (max-width: 1024px) { .metric-item { text-align: center; border-left: none; border-top: 3px solid var(--accent); padding: .6rem 0 0; } }
-    .metric-number { font-size: 2.35rem; font-weight: 800; color: var(--ink-900); line-height: 1; display: block; letter-spacing: -.03em; font-family: var(--font-display); }
-    @media (max-width: 1024px) { .metric-number { font-size: 1.95rem; } }
-    @media (max-width: 600px) { .metric-number { font-size: 1.65rem; } }
-    .metric-label { display: block; font-size: .68rem; color: var(--ink-500); text-transform: uppercase; letter-spacing: .1em; margin-top: .38rem; font-weight: 700; }
+    .metric-item { text-align: left; border-left: 3px solid var(--tan-500); padding-left: 1rem; }
+    @media (max-width: 1024px) { .metric-item { text-align: center; border-left: none; border-top: 3px solid var(--tan-500); padding: .6rem 0 0; } }
+    .metric-number { font-size: 2.5rem; font-weight: 800; color: var(--coffee-900); line-height: 1; display: block; letter-spacing: -.03em; font-family: var(--font-display); }
+    @media (max-width: 1024px) { .metric-number { font-size: 2rem; } }
+    @media (max-width: 600px) { .metric-number { font-size: 1.7rem; } }
+    .metric-label { display: block; font-size: .7rem; color: var(--coffee-500); text-transform: uppercase; letter-spacing: .1em; margin-top: .4rem; font-weight: 700; }
 
-    .buscador-main-panel { min-width: 0; background: var(--paper-card); border-radius: var(--radius-md); border: 1px solid var(--border-soft); box-shadow: var(--shadow-sm); overflow: hidden; }
-    .data-header { padding: 1.4rem 1.8rem 1.1rem; border-bottom: 1px solid var(--border-soft); background: var(--paper-card); }
+    .buscador-main-panel { min-width: 0; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border-radius: var(--radius-md); border: 1px solid rgba(196,167,125,.3); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .data-header { padding: 1.5rem 1.8rem 1.1rem; border-bottom: 1px solid rgba(196,167,125,.2); }
     @media (max-width: 600px) { .data-header { padding: 1rem; } }
-    .data-header h1 { font-size: 1.95rem; font-weight: 800; margin: 0; color: var(--ink-900); font-family: var(--font-display); font-variation-settings: 'opsz' 100; letter-spacing: -.02em; line-height: 1.1; }
-    @media (max-width: 600px) { .data-header h1 { font-size: 1.45rem; } }
+    .data-header h1 { font-size: 2rem; font-weight: 800; margin: 0; color: var(--coffee-900); font-family: var(--font-display); font-variation-settings: 'opsz' 100; letter-spacing: -.02em; line-height: 1.1; }
+    @media (max-width: 600px) { .data-header h1 { font-size: 1.5rem; } }
 
-    .view-tabs { display: flex; gap: 6px; margin-top: 1rem; flex-wrap: wrap; }
+    .view-tabs { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
     @media (max-width: 680px) { .view-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; } }
-    .view-tab-btn { background: var(--paper-bg); border: 1px solid var(--border-soft); color: var(--ink-700); font-size: .76rem; font-weight: 600; cursor: pointer; padding: 9px 14px; min-height: 38px; border-radius: var(--radius-sm); transition: var(--transition); text-transform: uppercase; letter-spacing: .05em; }
-    @media (max-width: 680px) { .view-tab-btn { padding: 8px 4px; font-size: .65rem; letter-spacing: .01em; } }
-    .view-tab-btn:hover { background: var(--paper-tint); color: var(--ink-900); border-color: var(--border-strong); }
-    .view-tab-btn.active { background: var(--ink-900); color: var(--paper-card); border-color: var(--ink-900); }
+    .view-tab-btn { background: transparent; border: 1px solid rgba(196,167,125,.4); color: var(--coffee-500); font-size: .78rem; font-weight: 600; cursor: pointer; padding: 10px 14px; min-height: 40px; border-radius: var(--radius-sm); transition: var(--transition); text-transform: uppercase; letter-spacing: .05em; }
+    @media (max-width: 680px) { .view-tab-btn { padding: 8px 4px; font-size: .66rem; letter-spacing: .01em; } }
+    .view-tab-btn:hover { background: rgba(196,167,125,.1); color: var(--coffee-900); border-color: var(--tan-500); }
+    .view-tab-btn.active { background: var(--coffee-900); color: white; border-color: var(--coffee-900); box-shadow: 0 4px 10px rgba(26,15,10,.2); }
 
     .buscador-ui { padding: 1.3rem 1.8rem 1.8rem; }
     @media (max-width: 600px) { .buscador-ui { padding: .9rem .8rem 1.2rem; } }
 
     .recientes-wrap { margin-bottom: 1rem; }
-    .recientes-label { font-size: .68rem; font-weight: 700; color: var(--ink-500); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; }
-    .recientes-list { display: flex; gap: .55rem; overflow-x: auto; padding-bottom: .4rem; -webkit-overflow-scrolling: touch; }
-    .reciente-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: .4rem; padding: 8px 13px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--paper-bg); font-size: .78rem; font-weight: 600; color: var(--ink-700); cursor: pointer; transition: var(--transition); white-space: nowrap; }
-    .reciente-chip:hover { border-color: var(--accent); color: var(--accent); background: var(--paper-card); }
+    .recientes-label { font-size: .7rem; font-weight: 700; color: var(--coffee-500); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; }
+    .recientes-list { display: flex; gap: .6rem; overflow-x: auto; padding-bottom: .4rem; -webkit-overflow-scrolling: touch; }
+    .reciente-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: .4rem; padding: 9px 14px; border: 1px solid rgba(196,167,125,.4); border-radius: 999px; background: var(--cream-50); font-size: .8rem; font-weight: 600; color: var(--coffee-700); cursor: pointer; transition: var(--transition); white-space: nowrap; }
+    .reciente-chip:hover { border-color: var(--accent); color: var(--accent); background: white; }
 
     /* ===== Controles ===== */
     .search-controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .7rem; margin-bottom: .8rem; }
@@ -184,173 +173,174 @@ const datosJSON = JSON.stringify({
     @media (max-width: 800px) { .search-controls, .search-controls.cols-2, .search-controls.cols-3-eq { grid-template-columns: 1fr 1fr; } .search-controls input { grid-column: 1 / -1; } }
     @media (max-width: 480px) { .search-controls, .search-controls.cols-2, .search-controls.cols-3-eq { grid-template-columns: 1fr; } }
 
-    .input-moderno { width: 100%; min-width: 0; padding: 11px 13px; min-height: 42px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font-size: .88rem; background: #fffdf9; color: var(--ink-900); outline: none; transition: var(--transition); text-overflow: ellipsis; }
+    .input-moderno { width: 100%; min-width: 0; padding: 12px 14px; min-height: 44px; border: 1px solid rgba(196,167,125,.5); border-radius: var(--radius-sm); font-size: .9rem; background: white; color: var(--coffee-900); outline: none; transition: var(--transition); text-overflow: ellipsis; }
     @media (max-width: 800px) { .input-moderno { font-size: 16px; } }
-    .input-moderno:focus { border-color: var(--ink-900); box-shadow: 0 0 0 2px rgba(35,31,29,.12); }
+    .input-moderno:focus { border-color: var(--coffee-900); box-shadow: 0 0 0 3px rgba(26,15,10,.08); }
 
     .search-buttons { display: flex; gap: .6rem; margin-bottom: .8rem; }
     @media (max-width: 480px) { .search-buttons { flex-direction: column; } }
-    .btn-outline-mad, .btn-primary-mad { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; transition: var(--transition); font-size: .84rem; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-    .btn-outline-mad { background: var(--paper-bg); color: var(--ink-900); border: 1px solid var(--ink-900); }
-    .btn-outline-mad:hover { background: var(--paper-tint); }
-    .btn-primary-mad { background: var(--ink-900); color: var(--paper-card); border: 1px solid var(--ink-900); }
-    .btn-primary-mad:hover { background: var(--ink-700); border-color: var(--ink-700); }
+    .btn-outline-mad, .btn-primary-mad { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; transition: var(--transition); font-size: .85rem; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-outline-mad { background: transparent; color: var(--coffee-900); border: 1px solid var(--coffee-900); }
+    .btn-outline-mad:hover { background: rgba(26,15,10,.05); }
+    .btn-primary-mad { background: var(--coffee-900); color: white; border: 1px solid var(--coffee-900); box-shadow: 0 4px 10px rgba(26,15,10,.15); }
+    .btn-primary-mad:hover { background: var(--coffee-700); border-color: var(--coffee-700); }
 
-    .quick-chips { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .9rem; }
-    .quick-chip, .filter-pill { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--paper-bg); font-size: .78rem; font-weight: 600; color: var(--ink-700); cursor: pointer; transition: var(--transition); }
-    .quick-chip:hover, .filter-pill:hover { border-color: var(--accent); color: var(--accent); background: var(--paper-card); }
-    .filter-pill.active { background: var(--ink-900); color: var(--paper-card); border-color: var(--ink-900); }
+    .quick-chips { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .9rem; }
+    .quick-chip, .filter-pill { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(196,167,125,.5); background: var(--cream-50); font-size: .8rem; font-weight: 600; color: var(--coffee-700); cursor: pointer; transition: var(--transition); }
+    .quick-chip:hover, .filter-pill:hover { border-color: var(--accent); color: var(--accent); background: white; }
+    .filter-pill.active { background: var(--coffee-900); color: white; border-color: var(--coffee-900); }
     .filter-row { display: flex; gap: .5rem; margin-bottom: .9rem; flex-wrap: wrap; align-items: center; }
 
-    .cofi-status { margin: 0 0 .9rem; padding: 10px 14px; background: var(--paper-tint); border: 1px solid var(--border-soft); border-radius: var(--radius-sm); font-size: .84rem; color: var(--ink-700); line-height: 1.7; }
-    .cofi-status a { color: var(--accent); font-weight: 700; margin: 0 2px; cursor: pointer; text-decoration: underline; display: inline-block; padding: 2px 0; }
+    .cofi-status { margin: 0 0 .9rem; padding: 10px 14px; background: rgba(196,167,125,.15); border-radius: var(--radius-sm); font-size: .85rem; color: var(--coffee-500); line-height: 1.7; }
+    .cofi-status a { color: var(--coffee-900); font-weight: 700; margin: 0 2px; cursor: pointer; text-decoration: underline; display: inline-block; padding: 2px 0; }
 
-    .results-count { font-size: .78rem; color: var(--ink-500); margin: 0 0 .8rem; font-weight: 600; }
+    .results-count { font-size: .8rem; color: var(--coffee-500); margin: 0 0 .8rem; font-weight: 500; }
 
     /* ===== Mapa ===== */
-    .map-wrapper { width: 100%; height: 78vh; height: 78dvh; min-height: 560px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-strong); margin-bottom: 1.5rem; position: relative; z-index: 1; }
+    .map-wrapper { width: 100%; height: 78vh; height: 78dvh; min-height: 560px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(196,167,125,.4); margin-bottom: 1.5rem; position: relative; z-index: 1; }
     .map-wrapper.mercado-map-box { height: 60vh; height: 60dvh; min-height: 430px; margin-bottom: 1.25rem; }
     @media (max-width: 800px) {
       .map-wrapper { height: 62vh; height: 62dvh; min-height: 400px; margin-bottom: 1.1rem; }
       .map-wrapper.mercado-map-box { height: 50vh; height: 50dvh; min-height: 350px; }
     }
-    #cofiteca-map, #ranking-map, #mercado-map { width: 100%; height: 100%; background: #e6e1d8; }
+    #cofiteca-map, #ranking-map, #mercado-map { width: 100%; height: 100%; background: #e6e2db; }
 
-    .cafe-label { background: transparent; border: none; box-shadow: none; color: var(--ink-900); font-weight: 800; font-size: .72rem; text-shadow: 2px 2px 0 #faf7f2, -2px -2px 0 #faf7f2, 2px -2px 0 #faf7f2, -2px 2px 0 #faf7f2; pointer-events: none; text-transform: uppercase; letter-spacing: .05em; }
+    .cafe-label { background: transparent; border: none; box-shadow: none; color: var(--coffee-900); font-weight: 800; font-size: .72rem; text-shadow: 2px 2px 0 white, -2px -2px 0 white, 2px -2px 0 white, -2px 2px 0 white; pointer-events: none; text-transform: uppercase; letter-spacing: .05em; }
     .custom-ranking-icon, .custom-opp-pin { background: none; border: none; }
     .cofi-halo { animation: cofiPulso 1.4s ease-in-out infinite; }
     @keyframes cofiPulso { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 
-    .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(184, 74, 39, 0.28); }
+    .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(232,106,51,.35); }
     .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: var(--accent); color: #fff; font-weight: 700; font-family: var(--font-body); }
 
     .leaflet-container { font-family: var(--font-body); }
     .leaflet-popup-content { margin: 12px 14px; }
     .popup-cafe { text-align: center; font-family: var(--font-body); font-size: .85rem; line-height: 1.45; }
-    .popup-cafe b { display: block; margin-bottom: .2rem; font-size: .95rem; color: var(--ink-900); }
+    .popup-cafe b { display: block; margin-bottom: .2rem; font-size: .95rem; }
     .popup-acciones { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-top: 8px; }
-    .popup-btn { display: inline-block; background: var(--ink-900); color: white !important; padding: 7px 14px; border-radius: var(--radius-sm); font-size: .78rem; text-decoration: none; }
-    .popup-link { font-size: .78rem; color: var(--accent); font-weight: 600; text-decoration: underline; padding: 3px 0; }
+    .popup-btn { display: inline-block; background: var(--coffee-900); color: white !important; padding: 7px 14px; border-radius: 5px; font-size: .8rem; text-decoration: none; }
+    .popup-link { font-size: .8rem; color: var(--coffee-500); font-weight: 600; text-decoration: underline; padding: 3px 0; }
 
     /* ===== Vista Mercado & Datos ===== */
     .mkt-kpis {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: .8rem;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
     @media (max-width: 820px) { .mkt-kpis { grid-template-columns: 1fr; } }
     .mkt-kpi-card {
-      background: var(--paper-bg);
-      border: 1px solid var(--border-soft);
+      background: var(--cream-50);
+      border: 1px solid rgba(196,167,125,.4);
       border-radius: var(--radius-md);
       padding: .95rem 1.05rem;
       display: flex;
       flex-direction: column;
-      gap: .3rem;
+      gap: .32rem;
+      box-shadow: var(--shadow-sm);
     }
     .mkt-kpi-lbl {
-      font-size: .68rem;
+      font-size: .7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .06em;
-      color: var(--ink-500);
+      color: var(--coffee-500);
     }
     .mkt-kpi-val {
       font-family: var(--font-display);
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 800;
-      color: var(--ink-900);
+      color: var(--coffee-900);
       line-height: 1.15;
     }
     .mkt-kpi-val small {
       font-family: var(--font-body);
-      font-size: .78rem;
+      font-size: .8rem;
       font-weight: 700;
       color: var(--accent);
     }
     .mkt-bar-bg {
       width: 100%;
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
-      background: var(--border-soft);
+      background: rgba(196,167,125,.28);
       overflow: hidden;
       margin: 2px 0;
     }
     .mkt-bar-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width .3s ease, background-color .3s ease;
+      transition: width .35s ease, background-color .35s ease;
     }
     .mkt-kpi-sub {
-      font-size: .75rem;
-      color: var(--ink-700);
+      font-size: .76rem;
+      color: var(--coffee-700);
       line-height: 1.4;
     }
 
-    /* ===== Desafío Ruta de Cafés (Pestaña Datos - Estilo editorial impreso) ===== */
+    /* ===== Desafío Ruta de Cafés (Pestaña Datos) ===== */
     .datos-challenge-card {
-      background: var(--paper-tint);
-      color: var(--ink-900);
+      background: linear-gradient(135deg, #1a0f0a 0%, #3d2317 100%);
+      color: #faf7f2;
       border-radius: var(--radius-md);
       padding: 1.25rem 1.4rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 1.2rem;
       align-items: center;
-      border: 1px solid var(--border-strong);
-      border-left: 5px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(196,167,125,.35);
     }
     @media (max-width: 820px) { .datos-challenge-card { grid-template-columns: 1fr; padding: 1.05rem; } }
     .datos-ch-eyebrow {
-      font-size: .68rem;
+      font-size: .7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: .08em;
-      color: var(--accent);
+      color: var(--tan-300);
       margin-bottom: .3rem;
       display: block;
     }
     .datos-ch-title {
       font-family: var(--font-display);
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 800;
       margin: 0 0 .35rem;
       line-height: 1.15;
-      color: var(--ink-900);
+      color: #ffffff;
     }
     .datos-ch-desc {
       font-size: .82rem;
-      color: var(--ink-700);
+      color: rgba(250,247,242,.86);
       margin: 0;
       line-height: 1.45;
     }
     .datos-ch-stats {
-      background: var(--paper-card);
-      border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
       border-radius: var(--radius-sm);
       padding: .9rem 1rem;
       display: flex;
       flex-direction: column;
-      gap: .3rem;
+      gap: .35rem;
     }
     .datos-ch-big {
       font-family: var(--font-display);
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      color: var(--ink-900);
+      color: var(--accent);
       line-height: 1.05;
     }
     .datos-ch-big span {
       font-family: var(--font-body);
-      font-size: .84rem;
+      font-size: .85rem;
       font-weight: 600;
-      color: var(--ink-700);
+      color: #faf7f2;
     }
     .datos-ch-meta {
-      font-size: .75rem;
-      color: var(--ink-500);
+      font-size: .76rem;
+      color: var(--tan-300);
       line-height: 1.4;
     }
 
@@ -358,9 +348,10 @@ const datosJSON = JSON.stringify({
     .datos-table-wrap {
       width: 100%;
       overflow-x: auto;
-      background: var(--paper-card);
-      border: 1px solid var(--border-strong);
+      background: var(--cream-50);
+      border: 1px solid rgba(196,167,125,.4);
       border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
     }
     .datos-table {
       width: 100%;
@@ -369,35 +360,35 @@ const datosJSON = JSON.stringify({
       font-size: .84rem;
     }
     .datos-table th {
-      background: var(--paper-tint);
-      color: var(--ink-900);
-      font-weight: 700;
-      font-size: .7rem;
+      background: rgba(196,167,125,.2);
+      color: var(--coffee-900);
+      font-weight: 800;
+      font-size: .72rem;
       text-transform: uppercase;
       letter-spacing: .05em;
       padding: 11px 14px;
-      border-bottom: 1px solid var(--border-strong);
+      border-bottom: 1px solid rgba(196,167,125,.45);
       white-space: nowrap;
     }
     .datos-table td {
       padding: 10px 14px;
-      border-bottom: 1px solid var(--border-soft);
-      color: var(--ink-700);
+      border-bottom: 1px solid rgba(196,167,125,.22);
+      color: var(--coffee-700);
       vertical-align: middle;
     }
     .datos-table tr:last-child td { border-bottom: none; }
-    .datos-table tbody tr { cursor: pointer; transition: background .12s ease; }
-    .datos-table tbody tr:hover { background: var(--paper-bg); }
-    .datos-table tbody tr.active-row { background: rgba(184, 74, 39, 0.1); font-weight: 600; }
-    .datos-num { font-weight: 700; color: var(--ink-900); white-space: nowrap; }
+    .datos-table tbody tr { cursor: pointer; transition: background .15s ease; }
+    .datos-table tbody tr:hover { background: rgba(255,255,255,.95); }
+    .datos-table tbody tr.active-row { background: rgba(232,106,51,.1); font-weight: 600; }
+    .datos-num { font-weight: 800; color: var(--coffee-900); white-space: nowrap; }
     .datos-badge-comuna {
       display: inline-block;
-      font-size: .66rem;
+      font-size: .68rem;
       font-weight: 700;
       padding: 2px 7px;
-      border-radius: 3px;
-      background: var(--paper-tint);
-      color: var(--ink-700);
+      border-radius: 4px;
+      background: rgba(26,15,10,.08);
+      color: var(--coffee-700);
       margin-left: 6px;
     }
 
@@ -406,19 +397,20 @@ const datosJSON = JSON.stringify({
       bottom: 14px;
       left: 14px;
       z-index: 600;
-      background: var(--paper-card);
-      border: 1px solid var(--border-strong);
+      background: rgba(250, 247, 242, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(196,167,125,.55);
       border-radius: var(--radius-sm);
       padding: .65rem .85rem;
       box-shadow: var(--shadow-md);
       max-width: 290px;
     }
     .mkt-legend-title {
-      font-size: .68rem;
+      font-size: .7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: .05em;
-      color: var(--ink-900);
+      color: var(--coffee-900);
       margin-bottom: .4rem;
     }
     .mkt-legend-items {
@@ -430,8 +422,8 @@ const datosJSON = JSON.stringify({
       display: flex;
       align-items: center;
       gap: .45rem;
-      font-size: .73rem;
-      color: var(--ink-700);
+      font-size: .74rem;
+      color: var(--coffee-700);
       font-weight: 600;
     }
     .mkt-dot {
@@ -440,7 +432,7 @@ const datosJSON = JSON.stringify({
       border-radius: 50%;
       flex-shrink: 0;
       border: 1.5px solid white;
-      box-shadow: 0 0 0 1px rgba(35,31,29,.25);
+      box-shadow: 0 0 0 1px rgba(26,15,10,.2);
     }
 
     .mkt-section-head {
@@ -455,20 +447,20 @@ const datosJSON = JSON.stringify({
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--ink-900);
+      color: var(--coffee-900);
       margin: 0;
     }
     .mkt-reset-btn {
-      background: var(--paper-bg);
-      border: 1px solid var(--ink-900);
-      color: var(--ink-900);
+      background: transparent;
+      border: 1px solid var(--coffee-900);
+      color: var(--coffee-900);
       font-size: .74rem;
       font-weight: 700;
       padding: 6px 12px;
       border-radius: var(--radius-sm);
       cursor: pointer;
     }
-    .mkt-reset-btn:hover { background: var(--ink-900); color: var(--paper-card); }
+    .mkt-reset-btn:hover { background: var(--coffee-900); color: white; }
 
     .mkt-opp-grid {
       display: grid;
@@ -476,86 +468,88 @@ const datosJSON = JSON.stringify({
       gap: .85rem;
     }
     .mkt-opp-card {
-      background: var(--paper-bg);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--sage);
+      background: var(--cream-50);
+      border: 1px solid rgba(27, 127, 92, 0.35);
+      border-left: 5px solid #1b7f5c;
       border-radius: var(--radius-md);
       padding: 1rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: .65rem;
+      box-shadow: var(--shadow-sm);
     }
     .mkt-opp-card.en-desarrollo {
-      border-left-color: var(--accent);
+      border-color: rgba(232, 106, 51, 0.4);
+      border-left-color: #e86a33;
     }
     .mkt-opp-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: .68rem;
+      font-size: .7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: .05em;
-      color: var(--sage);
+      color: #1b7f5c;
     }
-    .mkt-opp-card.en-desarrollo .mkt-opp-badge { color: var(--accent); }
+    .mkt-opp-card.en-desarrollo .mkt-opp-badge { color: #c85520; }
     .mkt-opp-tag {
       display: inline-block;
-      font-size: .65rem;
-      font-weight: 700;
+      font-size: .66rem;
+      font-weight: 800;
       padding: 2px 7px;
-      border-radius: 3px;
-      background: rgba(46, 111, 86, 0.12);
-      color: var(--sage);
+      border-radius: 4px;
+      background: rgba(27, 127, 92, 0.12);
+      color: #1b7f5c;
       margin-bottom: .25rem;
     }
     .mkt-opp-card.en-desarrollo .mkt-opp-tag {
-      background: rgba(184, 74, 39, 0.12);
-      color: var(--accent);
+      background: rgba(232, 106, 51, 0.14);
+      color: #c85520;
     }
     .mkt-opp-title {
       font-family: var(--font-display);
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--ink-900);
+      color: var(--coffee-900);
       margin: .1rem 0;
     }
     .mkt-opp-sub {
       font-size: .78rem;
       font-weight: 600;
-      color: var(--ink-500);
+      color: var(--coffee-500);
       margin-bottom: .35rem;
     }
     .mkt-opp-criteria {
       list-style: none;
       margin: 0;
       padding: .5rem 0 0;
-      border-top: 1px solid var(--border-soft);
+      border-top: 1px dashed rgba(196,167,125,.45);
       display: flex;
       flex-direction: column;
       gap: .3rem;
       font-size: .78rem;
-      color: var(--ink-700);
+      color: var(--coffee-700);
     }
-    .mkt-opp-criteria li b { color: var(--ink-900); }
+    .mkt-opp-criteria li b { color: var(--coffee-900); }
     .mkt-opp-btn {
       width: 100%;
       padding: 8px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--sage);
-      background: var(--sage);
+      border: 1px solid #1b7f5c;
+      background: #1b7f5c;
       color: white;
-      font-size: .74rem;
+      font-size: .76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .04em;
       cursor: pointer;
       transition: var(--transition);
     }
-    .mkt-opp-btn:hover { opacity: .9; }
-    .mkt-opp-card.en-desarrollo .mkt-opp-btn { background: var(--accent); border-color: var(--accent); }
-    .mkt-opp-card.en-desarrollo .mkt-opp-btn:hover { background: var(--accent-hover); }
+    .mkt-opp-btn:hover { background: #146347; }
+    .mkt-opp-card.en-desarrollo .mkt-opp-btn { background: #e86a33; border-color: #e86a33; }
+    .mkt-opp-card.en-desarrollo .mkt-opp-btn:hover { background: #c85520; }
 
     .mkt-zones-grid {
       display: grid;
@@ -564,9 +558,9 @@ const datosJSON = JSON.stringify({
     }
     .mkt-zone-card {
       text-align: left;
-      background: var(--paper-bg);
-      border: 1px solid var(--border-soft);
-      border-left-width: 4px;
+      background: var(--cream-50);
+      border: 1px solid rgba(196,167,125,.35);
+      border-left-width: 5px;
       border-radius: var(--radius-md);
       padding: .85rem .95rem;
       cursor: pointer;
@@ -574,68 +568,69 @@ const datosJSON = JSON.stringify({
       display: flex;
       flex-direction: column;
       gap: .35rem;
+      box-shadow: var(--shadow-sm);
     }
-    .mkt-zone-card:hover { border-color: var(--border-strong); background: #fffdf9; }
-    .mkt-zone-card.active { background: #fffdf9; box-shadow: 0 0 0 2px var(--ink-900); }
+    .mkt-zone-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); background: white; }
+    .mkt-zone-card.active { background: white; box-shadow: 0 0 0 2px var(--coffee-900); }
     .mkt-zone-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .4rem; }
-    .mkt-zone-name { font-family: var(--font-display); font-weight: 800; font-size: .98rem; color: var(--ink-900); line-height: 1.2; }
-    .mkt-zone-count { font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 3px; background: var(--paper-tint); color: var(--ink-700); white-space: nowrap; }
-    .mkt-zone-percap { font-size: .8rem; font-weight: 700; color: var(--ink-900); }
-    .mkt-zone-percap span { font-weight: 500; color: var(--ink-500); font-size: .74rem; }
-    .mkt-zone-stats { display: flex; justify-content: space-between; gap: .5rem; font-size: .76rem; color: var(--ink-700); padding-top: .25rem; border-top: 1px solid var(--border-soft); }
+    .mkt-zone-name { font-family: var(--font-display); font-weight: 800; font-size: .98rem; color: var(--coffee-900); line-height: 1.2; }
+    .mkt-zone-count { font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(26,15,10,.07); color: var(--coffee-700); white-space: nowrap; }
+    .mkt-zone-percap { font-size: .8rem; font-weight: 700; color: var(--coffee-900); }
+    .mkt-zone-percap span { font-weight: 500; color: var(--coffee-500); font-size: .74rem; }
+    .mkt-zone-stats { display: flex; justify-content: space-between; gap: .5rem; font-size: .76rem; color: var(--coffee-700); padding-top: .25rem; border-top: 1px dashed rgba(196,167,125,.4); }
 
     /* ===== Tarjetas ===== */
-    .resultados-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr)); gap: .9rem; }
-    .cafe-card { position: relative; min-width: 0; background: var(--paper-bg); padding: 1.05rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border-soft); transition: border-color var(--transition), background var(--transition); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .cafe-card:hover { border-color: var(--border-strong); background: #fffdf9; }
-    .cafe-card.destacada { border-color: var(--ink-900); box-shadow: 0 0 0 2px var(--accent); }
-    .cafe-card h3 { margin: 0 0 6px; font-size: 1.08rem; color: var(--ink-900); font-family: var(--font-display); font-weight: 800; font-variation-settings: 'opsz' 40; line-height: 1.25; padding-right: 34px; }
+    .resultados-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr)); gap: 1rem; }
+    .cafe-card { position: relative; min-width: 0; background: var(--cream-50); padding: 1.1rem 1.2rem; border-radius: var(--radius-md); border: 1px solid rgba(196,167,125,.25); box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .cafe-card:hover { transform: translateY(-3px); border-color: var(--tan-500); box-shadow: var(--shadow-md); }
+    .cafe-card.destacada { border-color: var(--coffee-900); box-shadow: 0 0 0 3px rgba(196,167,125,.6); }
+    .cafe-card h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--coffee-900); font-family: var(--font-display); font-weight: 800; font-variation-settings: 'opsz' 40; line-height: 1.25; padding-right: 34px; }
     .cafe-card h3 a { color: inherit; text-decoration: none; }
     .cafe-card h3 a:hover { color: var(--accent); }
-    .cafe-card p { margin: 0; font-size: .84rem; color: var(--ink-700); line-height: 1.5; }
+    .cafe-card p { margin: 0; font-size: .85rem; color: var(--coffee-500); line-height: 1.5; }
     .cafe-card .card-badge { display: inline-block; background: var(--accent); color: white; font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; padding: 2px 6px; border-radius: 3px; margin-left: 6px; vertical-align: middle; font-family: var(--font-body); }
 
-    .fav-btn { position: absolute; top: 6px; right: 6px; background: transparent; border: none; font-size: 1.35rem; cursor: pointer; width: 40px; height: 40px; border-radius: 4px; line-height: 1; color: var(--border-strong); transition: var(--transition); }
-    .fav-btn:hover { color: var(--accent); }
+    .fav-btn { position: absolute; top: 6px; right: 6px; background: transparent; border: none; font-size: 1.4rem; cursor: pointer; width: 40px; height: 40px; border-radius: 6px; line-height: 1; color: var(--tan-500); transition: var(--transition); }
+    .fav-btn:hover { transform: scale(1.15); color: var(--accent); }
     .fav-btn.is-fav { color: var(--accent); }
 
     .cafe-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cafe-actions a, .cafe-actions button { flex: 1 1 auto; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 7px 10px; background: var(--paper-card); border-radius: var(--radius-sm); font-weight: 600; font-size: .71rem; color: var(--ink-900); border: 1px solid var(--border-strong); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; cursor: pointer; transition: var(--transition); }
-    .cafe-actions a:hover, .cafe-actions button:hover { background: var(--ink-900); color: var(--paper-card); border-color: var(--ink-900); }
+    .cafe-actions a, .cafe-actions button { flex: 1 1 auto; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 8px 10px; background: transparent; border-radius: var(--radius-sm); font-weight: 600; font-size: .72rem; color: var(--coffee-900); border: 1px solid var(--coffee-900); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; cursor: pointer; transition: var(--transition); }
+    .cafe-actions a:hover, .cafe-actions button:hover { background: var(--coffee-900); color: white; }
 
-    .btn-ver-mas { grid-column: 1 / -1; justify-self: center; min-height: 42px; background: var(--ink-900); color: var(--paper-card); border: none; padding: 11px 26px; border-radius: var(--radius-sm); font-weight: 600; font-size: .88rem; cursor: pointer; transition: var(--transition); }
-    .btn-ver-mas:hover { background: var(--ink-700); }
+    .btn-ver-mas { grid-column: 1 / -1; justify-self: center; min-height: 44px; background: var(--coffee-900); color: white; border: none; padding: 12px 28px; border-radius: var(--radius-sm); font-weight: 600; font-size: .9rem; cursor: pointer; transition: var(--transition); }
+    .btn-ver-mas:hover { background: var(--coffee-700); }
 
     .msg-vacio { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; }
-    .msg-vacio .emoji { font-size: 2.3rem; margin-bottom: .6rem; display: block; }
-    .msg-vacio h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink-900); margin: 0 0 .4rem; }
-    .msg-vacio p { font-size: .85rem; color: var(--ink-500); margin: 0 0 1rem; }
-    .msg-vacio button { min-height: 42px; padding: 10px 20px; border-radius: var(--radius-sm); border: 1px solid var(--ink-900); background: var(--paper-bg); font-weight: 600; font-size: .84rem; cursor: pointer; color: var(--ink-900); }
-    .msg-vacio button:hover { background: var(--ink-900); color: var(--paper-card); }
+    .msg-vacio .emoji { font-size: 2.5rem; margin-bottom: .6rem; display: block; }
+    .msg-vacio h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--coffee-900); margin: 0 0 .4rem; }
+    .msg-vacio p { font-size: .85rem; color: var(--coffee-500); margin: 0 0 1rem; }
+    .msg-vacio button { min-height: 44px; padding: 10px 20px; border-radius: var(--radius-sm); border: 1px solid var(--coffee-900); background: transparent; font-weight: 600; font-size: .85rem; cursor: pointer; color: var(--coffee-900); }
+    .msg-vacio button:hover { background: var(--coffee-900); color: white; }
 
-    .skeleton-card { height: 130px; background: linear-gradient(90deg, #e7dfd2 25%, #f3eee6 37%, #e7dfd2 63%); background-size: 400% 100%; animation: skeleton 1.4s ease infinite; border-radius: var(--radius-md); }
+    .skeleton-card { height: 130px; background: linear-gradient(90deg, #ece4d6 25%, #f5f0e8 37%, #ece4d6 63%); background-size: 400% 100%; animation: skeleton 1.4s ease infinite; border-radius: var(--radius-md); }
     @keyframes skeleton { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
     .rank-badge { color: white; font-weight: 700; border-radius: 3px; padding: 2px 6px; font-size: .72rem; }
 
     /* ===== Tostadores ===== */
-    .tostadores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px,100%), 1fr)); gap: .9rem; }
-    .tostador-card { background: var(--paper-bg); border: 1px solid var(--border-soft); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; transition: var(--transition); }
-    .tostador-card:hover { border-color: var(--ink-900); background: #fffdf9; }
-    .tostador-img { width: 100%; height: 200px; object-fit: cover; background: var(--paper-tint); display: block; }
+    .tostadores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px,100%), 1fr)); gap: 1rem; }
+    .tostador-card { background: var(--cream-50); border: 1px solid rgba(196,167,125,.3); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: var(--transition); }
+    .tostador-card:hover { transform: translateY(-3px); border-color: var(--coffee-900); }
+    .tostador-img { width: 100%; height: 200px; object-fit: cover; background: var(--cream-100); display: block; }
     @media (max-width: 600px) { .tostador-img { height: 170px; } }
     .tostador-content { padding: 1.1rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; gap: .8rem; }
-    .tostador-content h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.12rem; color: var(--ink-900); }
-    .tostador-content p { margin: 0; font-size: .84rem; color: var(--ink-500); }
+    .tostador-content h3 { margin: 0 0 4px; font-family: var(--font-display); font-size: 1.15rem; color: var(--coffee-900); }
+    .tostador-content p { margin: 0; font-size: .85rem; color: var(--coffee-500); }
 
     .hidden { display: none !important; }
 
     /* ===== SweetAlert ===== */
-    .swal2-popup.swal-custom-popup { width: min(32em, 92vw) !important; border-radius: var(--radius-md) !important; padding: 1.6rem 1.2rem !important; border: 1px solid var(--border-strong) !important; font-family: var(--font-body) !important; background: var(--paper-card) !important; }
-    .swal-custom-input { width: 100% !important; padding: 12px 14px !important; border: 1px solid var(--border-strong) !important; border-radius: var(--radius-sm) !important; font-family: var(--font-body) !important; font-size: 16px !important; box-sizing: border-box !important; background: #fffdf9 !important; color: var(--ink-900) !important; margin: 0 !important; }
-    .swal-custom-input:focus { border-color: var(--ink-900) !important; outline: none !important; box-shadow: 0 0 0 2px rgba(35,31,29,.12) !important; }
-    .swal2-styled.swal-custom-btn-confirm { background-color: var(--ink-900) !important; border-radius: var(--radius-sm) !important; font-weight: 600 !important; font-family: var(--font-body) !important; }
-    .swal2-styled.swal-custom-btn-cancel { background-color: transparent !important; border: 1px solid var(--ink-900) !important; color: var(--ink-900) !important; border-radius: var(--radius-sm) !important; font-weight: 600 !important; font-family: var(--font-body) !important; }
+    .swal2-popup.swal-custom-popup { width: min(32em, 92vw) !important; border-radius: var(--radius-md) !important; padding: 1.6rem 1.2rem !important; border: 1px solid rgba(196,167,125,.5) !important; font-family: var(--font-body) !important; background: white !important; }
+    .swal-custom-input { width: 100% !important; padding: 12px 14px !important; border: 1px solid rgba(196,167,125,.5) !important; border-radius: var(--radius-sm) !important; font-family: var(--font-body) !important; font-size: 16px !important; box-sizing: border-box !important; background: var(--cream-100) !important; color: var(--coffee-900) !important; margin: 0 !important; }
+    .swal-custom-input:focus { border-color: var(--coffee-900) !important; outline: none !important; box-shadow: 0 0 0 3px rgba(26,15,10,.1) !important; }
+    .swal2-styled.swal-custom-btn-confirm { background-color: var(--coffee-900) !important; border-radius: var(--radius-sm) !important; font-weight: 600 !important; font-family: var(--font-body) !important; }
+    .swal2-styled.swal-custom-btn-cancel { background-color: transparent !important; border: 1px solid var(--coffee-900) !important; color: var(--coffee-900) !important; border-radius: var(--radius-sm) !important; font-weight: 600 !important; font-family: var(--font-body) !important; }
   </style>
 </head>
 <body>
@@ -686,7 +681,7 @@ const datosJSON = JSON.stringify({
         </div>
         <div class="filter-row">
           <button class="filter-pill" id="pill-favs" onclick="cofiToggleSoloFavs()">★ Sólo favoritos</button>
-          <span id="fav-count" style="color:var(--ink-500);font-size:.8rem;"></span>
+          <span id="fav-count" style="color:var(--coffee-500);font-size:.8rem;"></span>
         </div>
         <p id="cofi-status" class="cofi-status hidden"></p>
         <div class="map-wrapper"><div id="cofiteca-map"></div></div>
@@ -746,7 +741,7 @@ const datosJSON = JSON.stringify({
         <div id="mkt-zones-grid"></div>
       </div>
 
-      <!-- ===== PESTAÑA: DATOS ===== -->
+      <!-- ===== PESTAÑA: DATOS (LIMPIA SIN EMPLEO NI ESTACIONALIDAD) ===== -->
       <div class="buscador-ui hidden" id="vista-datos">
         <div class="search-controls cols-2">
           <select id="select-datos-provincia" class="input-moderno" onchange="cofiActualizarDatosSubfiltro(); cofiRenderDatos()">
@@ -773,7 +768,7 @@ const datosJSON = JSON.stringify({
       <div class="buscador-ui hidden" id="vista-importaciones">
         <div class="mkt-section-head" style="margin-bottom: 1rem;">
           <div>
-            <span style="display:block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.2rem;">Comercio Exterior Argentina · Posición NCM 0901.11.10</span>
+            <span style="display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.2rem;">Comercio Exterior Argentina · Posición NCM 0901.11.10</span>
             <h2 class="mkt-section-title">Importación de Café Verde sin Tostar (Especialidad vs. Comercial)</h2>
           </div>
           <div class="quick-chips" style="margin-bottom:0;" id="imp-filter-bar">
@@ -844,7 +839,7 @@ const datosJSON = JSON.stringify({
 
         var tostadoresDatos = datos.tostadores || [];
         var rankingDatos = datos.ranking || { arg: [], sud: [], mun: [] };
-        var meta = datos.meta || { cafes: baseDatos.length, tostadores: 0, provincias: 24, ciudades: 150 };
+        var meta = datos.meta || { cafes: baseDatos.length, tostadores: 0, provincias: 24, ciudades: 140 };
 
         // ---------- Población Censo 2022 INDEC ----------
         var POB_PROVINCIAS_RAW = {
@@ -938,7 +933,7 @@ const datosJSON = JSON.stringify({
 
         var POB_MUNICIPIOS_POR_PROV = {
           'Buenos Aires': {
-            'Mar del Plata': 667082, 'General Pueyrredón': 667082,
+            'General Pueyrredón': 667082, 'Mar del Plata': 667082,
             'La Plata': 768470,
             'La Matanza': 1841247,
             'Lomas de Zamora': 690323,
@@ -1071,7 +1066,7 @@ const datosJSON = JSON.stringify({
             'General López': 201574, 'Venado Tuerto': 82757, 'Firmat': 21319, 'Rufino': 20296,
             'Castellanos': 191983, 'Rafaela': 108520, 'Sunchales': 23989,
             'General Obligado': 197986, 'Reconquista': 84939, 'Avellaneda': 30217,
-            'San Lorenzo': 194580, 'Funes': 38274, 'Roldán': 30686, 'Capitán Bermúdez': 31320,
+            'San Lorenzo': 194580, 'Funes': 38274, 'Roldán': 30686, 'San Lorenzo': 50636, 'Capitán Bermúdez': 31320,
             'Las Colonias': 115974, 'Esperanza': 46750,
             'Constitución': 93905, 'Villa Constitución': 52979,
             'Caseros': 86862, 'Casilda': 38534,
@@ -1107,7 +1102,7 @@ const datosJSON = JSON.stringify({
             'La Paz': 11856
           },
           'Tucumán': {
-            'Capital': 605767, 'San Miguel de Tucumán': 605767, 'Tucumán': 605767,
+            'Capital': 605767, 'San Miguel de Tucumán': 605767,
             'Cruz Alta': 224815,
             'Tafí Viejo': 171186,
             'Yerba Buena': 102707,
@@ -1131,7 +1126,7 @@ const datosJSON = JSON.stringify({
             'Cachi': 8943
           },
           'Jujuy': {
-            'Doctor Manuel Belgrano': 320990, 'San Salvador de Jujuy': 320990, 'Jujuy': 320990,
+            'Doctor Manuel Belgrano': 320990, 'San Salvador de Jujuy': 320990,
             'El Carmen': 122366,
             'San Pedro': 87696,
             'Ledesma': 92475,
@@ -1175,7 +1170,7 @@ const datosJSON = JSON.stringify({
             'Ituzaingó': 39660
           },
           'Chaco': {
-            'San Fernando': 418193, 'Resistencia': 418193, 'Chaco': 418193,
+            'San Fernando': 418193, 'Resistencia': 418193,
             'Comandante Fernández': 101960, 'Presidencia Roque Sáenz Peña': 101960,
             'General Güemes': 79325,
             'Libertador General San Martín': 66596,
@@ -1188,7 +1183,7 @@ const datosJSON = JSON.stringify({
             'Río Hondo': 66666, 'Termas de Río Hondo': 42000
           },
           'San Juan': {
-            'Capital': 118850, 'San Juan Capital': 118850, 'San Juan': 118850,
+            'Capital': 118850, 'San Juan Capital': 118850,
             'Rawson': 136500,
             'Chimbas': 105482,
             'Rivadavia': 97425,
@@ -1205,7 +1200,7 @@ const datosJSON = JSON.stringify({
           },
           'Río Negro': {
             'Bariloche': 164065, 'San Carlos de Bariloche': 135755, 'El Bolsón': 24000,
-            'General Roca': 385348, 'Cipolletti': 105482, 'Villa Regina': 38000,
+            'General Roca': 385348, 'Cipolletti': 105482, 'General Roca': 108680, 'Villa Regina': 38000,
             'Adolfo Alsina': 66912, 'Viedma': 59000,
             'San Antonio': 36682, 'Las Grutas': 12000, 'San Antonio Oeste': 24000
           },
@@ -1215,7 +1210,7 @@ const datosJSON = JSON.stringify({
             'Junín': 37327, 'Merlo': 24000, 'Villa de Merlo': 24000
           },
           'Catamarca': {
-            'Capital': 186947, 'San Fernando del Valle de Catamarca': 186947, 'Catamarca': 186947,
+            'Capital': 186947, 'San Fernando del Valle de Catamarca': 186947,
             'Valle Viejo': 35742,
             'Fray Mamerto Esquiú': 14635,
             'Belén': 32145
@@ -1225,13 +1220,13 @@ const datosJSON = JSON.stringify({
             'Chilecito': 59607
           },
           'La Pampa': {
-            'Capital': 119069, 'Santa Rosa': 119069, 'La Pampa': 119069,
+            'Capital': 119069, 'Santa Rosa': 119069,
             'Maracó': 68055, 'General Pico': 65000
           },
           'Chubut': {
             'Escalante': 215453, 'Comodoro Rivadavia': 201228, 'Rada Tilly': 14000,
             'Biedma': 105482, 'Puerto Madryn': 103175,
-            'Rawson': 145763, 'Trelew': 106214,
+            'Rawson': 145763, 'Trelew': 106214, 'Rawson': 38000,
             'Futaleufú': 50304, 'Esquel': 36870, 'Trevelin': 10500
           },
           'Santa Cruz': {
@@ -1329,8 +1324,318 @@ const datosJSON = JSON.stringify({
 
         var POB_PAIS_TOTAL = 45892285;
 
-        // ---------- Clasificador Geográfico Nacional (GPS + Texto) ----------
+
+        // ---------- Nomenclador de ciudades (por coordenadas) ----------
+        // [nombre, provincia, lat, lon, radio de influencia en km]
+        var CIUDADES_GEO = [
+          ['Mar del Plata','Buenos Aires',-38.002,-57.556,22],
+          ['La Plata','Buenos Aires',-34.921,-57.954,16],
+          ['Miramar','Buenos Aires',-38.268,-57.841,8],
+          ['Chapadmalal','Buenos Aires',-38.17,-57.64,9],
+          ['Santa Clara del Mar','Buenos Aires',-37.84,-57.5,6],
+          ['Mar Chiquita','Buenos Aires',-37.74,-57.44,8],
+          ['Balcarce','Buenos Aires',-37.845,-58.255,8],
+          ['Necochea','Buenos Aires',-38.554,-58.739,10],
+          ['Tres Arroyos','Buenos Aires',-38.378,-60.279,10],
+          ['Gonzales Chaves','Buenos Aires',-38.03,-60.1,8],
+          ['Coronel Dorrego','Buenos Aires',-38.72,-61.29,8],
+          ['Monte Hermoso','Buenos Aires',-38.98,-61.29,8],
+          ['Bahía Blanca','Buenos Aires',-38.718,-62.266,16],
+          ['Punta Alta','Buenos Aires',-38.88,-62.07,7],
+          ['Coronel Pringles','Buenos Aires',-37.99,-61.355,8],
+          ['Coronel Suárez','Buenos Aires',-37.456,-61.93,8],
+          ['Pigüé','Buenos Aires',-37.6,-62.4,8],
+          ['Tandil','Buenos Aires',-37.32,-59.134,12],
+          ['Azul','Buenos Aires',-36.777,-59.858,10],
+          ['Olavarría','Buenos Aires',-36.893,-60.323,12],
+          ['Bolívar','Buenos Aires',-36.23,-61.11,8],
+          ['Trenque Lauquen','Buenos Aires',-35.97,-62.73,10],
+          ['Pehuajó','Buenos Aires',-35.81,-61.9,8],
+          ['9 de Julio','Buenos Aires',-35.445,-60.884,8],
+          ['Bragado','Buenos Aires',-35.12,-60.49,8],
+          ['Chivilcoy','Buenos Aires',-34.896,-60.017,10],
+          ['Chacabuco','Buenos Aires',-34.64,-60.47,8],
+          ['Junín','Buenos Aires',-34.585,-60.953,12],
+          ['General Villegas','Buenos Aires',-35.03,-63.01,8],
+          ['Lincoln','Buenos Aires',-34.865,-61.53,8],
+          ['Pergamino','Buenos Aires',-33.89,-60.573,12],
+          ['Arrecifes','Buenos Aires',-34.065,-60.105,8],
+          ['Salto','Buenos Aires',-34.29,-60.25,8],
+          ['San Pedro','Buenos Aires',-33.68,-59.665,8],
+          ['Baradero','Buenos Aires',-33.81,-59.507,8],
+          ['San Nicolás de los Arroyos','Buenos Aires',-33.335,-60.225,12],
+          ['Ramallo','Buenos Aires',-33.485,-60.0,8],
+          ['San Antonio de Areco','Buenos Aires',-34.253,-59.47,8],
+          ['Exaltación de la Cruz','Buenos Aires',-34.3,-59.1,8],
+          ['Zárate','Buenos Aires',-34.098,-59.027,8],
+          ['Campana','Buenos Aires',-34.165,-58.96,12],
+          ['Luján','Buenos Aires',-34.57,-59.105,10],
+          ['Mercedes','Buenos Aires',-34.65,-59.43,8],
+          ['General Rodríguez','Buenos Aires',-34.61,-58.95,7],
+          ['Saladillo','Buenos Aires',-35.64,-59.78,8],
+          ['Lobos','Buenos Aires',-35.185,-59.095,8],
+          ['Monte','Buenos Aires',-35.45,-58.81,8],
+          ['Cañuelas','Buenos Aires',-35.05,-58.76,8],
+          ['Chascomús','Buenos Aires',-35.575,-58.01,9],
+          ['Dolores','Buenos Aires',-36.313,-57.677,8],
+          ['Castelli','Buenos Aires',-36.09,-57.81,7],
+          ['Las Flores','Buenos Aires',-36.015,-59.1,8],
+          ['Rauch','Buenos Aires',-36.78,-59.09,8],
+          ['General Madariaga','Buenos Aires',-37.0,-57.14,8],
+          ['Pinamar','Buenos Aires',-37.12,-56.87,10],
+          ['Villa Gesell','Buenos Aires',-37.263,-56.973,8],
+          ['San Clemente del Tuyú','Buenos Aires',-36.357,-56.72,6],
+          ['Santa Teresita','Buenos Aires',-36.54,-56.7,5],
+          ['San Bernardo','Buenos Aires',-36.69,-56.69,7],
+          ['Ezeiza','Buenos Aires',-34.85,-58.52,12],
+          ['Presidente Perón','Buenos Aires',-34.92,-58.38,7],
+          ['San Vicente','Buenos Aires',-35.02,-58.42,8],
+          ['Marcos Paz','Buenos Aires',-34.78,-58.84,8],
+          ['Brandsen','Buenos Aires',-35.17,-58.23,8],
+          ['Vicente López','Buenos Aires',-34.526,-58.479,7],
+          ['San Isidro','Buenos Aires',-34.471,-58.527,7],
+          ['San Fernando','Buenos Aires',-34.44,-58.56,6],
+          ['Tigre','Buenos Aires',-34.426,-58.58,13],
+          ['Escobar','Buenos Aires',-34.35,-58.79,14],
+          ['Pilar','Buenos Aires',-34.458,-58.914,12],
+          ['San Martín','Buenos Aires',-34.575,-58.536,6],
+          ['Tres de Febrero','Buenos Aires',-34.603,-58.563,6],
+          ['Hurlingham','Buenos Aires',-34.588,-58.64,5],
+          ['Morón','Buenos Aires',-34.651,-58.619,6],
+          ['Ituzaingó','Buenos Aires',-34.66,-58.67,5],
+          ['San Miguel','Buenos Aires',-34.543,-58.712,6],
+          ['José C. Paz','Buenos Aires',-34.51,-58.77,5],
+          ['Malvinas Argentinas','Buenos Aires',-34.5,-58.69,5],
+          ['Merlo','Buenos Aires',-34.665,-58.73,6],
+          ['Moreno','Buenos Aires',-34.65,-58.79,7],
+          ['La Matanza','Buenos Aires',-34.68,-58.56,9],
+          ['Avellaneda','Buenos Aires',-34.66,-58.365,6],
+          ['Lanús','Buenos Aires',-34.7,-58.39,6],
+          ['Lomas de Zamora','Buenos Aires',-34.76,-58.4,7],
+          ['Almirante Brown','Buenos Aires',-34.8,-58.39,7],
+          ['Esteban Echeverría','Buenos Aires',-34.82,-58.47,7],
+          ['Quilmes','Buenos Aires',-34.72,-58.255,8],
+          ['Berazategui','Buenos Aires',-34.762,-58.21,8],
+          ['Florencio Varela','Buenos Aires',-34.8,-58.28,7],
+          ['Córdoba Capital','Córdoba',-31.42,-64.19,16],
+          ['Villa Allende','Córdoba',-31.295,-64.29,5],
+          ['Saldán','Córdoba',-31.31,-64.31,4],
+          ['La Calera','Córdoba',-31.34,-64.34,5],
+          ['Unquillo','Córdoba',-31.23,-64.32,5],
+          ['Río Ceballos','Córdoba',-31.165,-64.32,5],
+          ['Malagueño','Córdoba',-31.46,-64.36,6],
+          ['Alta Gracia','Córdoba',-31.655,-64.43,9],
+          ['Villa Carlos Paz','Córdoba',-31.42,-64.5,8],
+          ['Cosquín','Córdoba',-31.245,-64.465,7],
+          ['La Falda','Córdoba',-31.09,-64.485,6],
+          ['La Cumbre','Córdoba',-30.98,-64.49,6],
+          ['Capilla del Monte','Córdoba',-30.86,-64.52,6],
+          ['Jesús María','Córdoba',-30.98,-64.095,7],
+          ['Colonia Caroya','Córdoba',-31.03,-64.09,5],
+          ['Monte Cristo','Córdoba',-31.34,-63.945,7],
+          ['Río Primero','Córdoba',-31.33,-63.62,7],
+          ['Oncativo','Córdoba',-31.91,-63.68,7],
+          ['Villa María','Córdoba',-32.41,-63.24,10],
+          ['Río Tercero','Córdoba',-32.174,-64.114,8],
+          ['Villa General Belgrano','Córdoba',-31.975,-64.56,8],
+          ['Santa Rosa de Calamuchita','Córdoba',-32.07,-64.54,6],
+          ['Río Cuarto','Córdoba',-33.13,-64.35,12],
+          ['San Francisco','Córdoba',-31.43,-62.08,10],
+          ['Las Varillas','Córdoba',-31.87,-62.72,7],
+          ['Villa Dolores','Córdoba',-31.945,-65.19,8],
+          ['Mina Clavero','Córdoba',-31.72,-65.0,7],
+          ['Bell Ville','Córdoba',-32.63,-62.69,8],
+          ['Marcos Juárez','Córdoba',-32.7,-62.1,8],
+          ['Laboulaye','Córdoba',-34.12,-63.39,8],
+          ['Deán Funes','Córdoba',-30.42,-64.35,8],
+          ['Cruz del Eje','Córdoba',-30.73,-64.8,8],
+          ['Rosario','Santa Fe',-32.947,-60.65,16],
+          ['Granadero Baigorria','Santa Fe',-32.85,-60.71,4],
+          ['Capitán Bermúdez','Santa Fe',-32.82,-60.72,4],
+          ['San Lorenzo','Santa Fe',-32.75,-60.735,6],
+          ['Funes','Santa Fe',-32.917,-60.81,6],
+          ['Roldán','Santa Fe',-32.9,-60.905,6],
+          ['Pérez','Santa Fe',-33.0,-60.77,5],
+          ['Villa Gobernador Gálvez','Santa Fe',-33.03,-60.64,6],
+          ['Arroyo Seco','Santa Fe',-33.15,-60.51,7],
+          ['Villa Constitución','Santa Fe',-33.23,-60.33,8],
+          ['Casilda','Santa Fe',-33.044,-61.168,8],
+          ['Cañada de Gómez','Santa Fe',-32.82,-61.395,8],
+          ['Venado Tuerto','Santa Fe',-33.745,-61.97,10],
+          ['Rufino','Santa Fe',-34.263,-62.713,12],
+          ['Santa Fe Capital','Santa Fe',-31.63,-60.7,12],
+          ['Santo Tomé','Santa Fe',-31.665,-60.765,6],
+          ['Esperanza','Santa Fe',-31.45,-60.93,8],
+          ['Rafaela','Santa Fe',-31.25,-61.49,10],
+          ['Sunchales','Santa Fe',-30.945,-61.56,7],
+          ['Coronda','Santa Fe',-31.97,-60.92,7],
+          ['Reconquista','Santa Fe',-29.15,-59.65,10],
+          ['Mendoza Capital','Mendoza',-32.89,-68.845,5],
+          ['Godoy Cruz','Mendoza',-32.93,-68.85,5],
+          ['Guaymallén','Mendoza',-32.9,-68.78,6],
+          ['Las Heras','Mendoza',-32.85,-68.83,6],
+          ['Maipú','Mendoza',-32.98,-68.79,7],
+          ['Luján de Cuyo','Mendoza',-33.0,-68.88,10],
+          ['San Rafael','Mendoza',-34.617,-68.33,12],
+          ['General Alvear','Mendoza',-34.98,-67.69,8],
+          ['San Martín (Mendoza)','Mendoza',-33.08,-68.47,8],
+          ['Tunuyán','Mendoza',-33.57,-69.02,8],
+          ['Tupungato','Mendoza',-33.37,-69.15,8],
+          ['Malargüe','Mendoza',-35.47,-69.58,10],
+          ['Uspallata','Mendoza',-32.59,-69.35,8],
+          ['Neuquén Capital','Neuquén',-38.951,-68.06,10],
+          ['Plottier','Neuquén',-38.96,-68.23,7],
+          ['Centenario','Neuquén',-38.83,-68.13,6],
+          ['Senillosa','Neuquén',-39.0,-68.45,6],
+          ['Cutral Có','Neuquén',-38.94,-69.23,10],
+          ['Zapala','Neuquén',-38.9,-70.07,8],
+          ['Chos Malal','Neuquén',-37.38,-70.27,8],
+          ['Caviahue','Neuquén',-37.87,-71.05,8],
+          ['Villa Pehuenia','Neuquén',-38.88,-71.16,8],
+          ['Junín de los Andes','Neuquén',-39.95,-71.07,8],
+          ['San Martín de los Andes','Neuquén',-40.157,-71.352,10],
+          ['Villa La Angostura','Neuquén',-40.763,-71.642,18],
+          ['Cipolletti','Río Negro',-38.93,-67.99,8],
+          ['Cinco Saltos','Río Negro',-38.82,-68.07,6],
+          ['Allen','Río Negro',-38.98,-67.83,7],
+          ['General Roca','Río Negro',-39.03,-67.58,10],
+          ['Villa Regina','Río Negro',-39.1,-67.07,8],
+          ['Choele Choel','Río Negro',-39.28,-65.66,8],
+          ['Viedma','Río Negro',-40.81,-62.997,10],
+          ['San Antonio Oeste','Río Negro',-40.73,-64.95,8],
+          ['Las Grutas','Río Negro',-40.81,-65.08,6],
+          ['San Carlos de Bariloche','Río Negro',-41.135,-71.31,28],
+          ['Dina Huapi','Río Negro',-41.07,-71.16,5],
+          ['El Bolsón','Río Negro',-41.96,-71.54,9],
+          ['Salta Capital','Salta',-24.79,-65.41,14],
+          ['San Lorenzo (Salta)','Salta',-24.73,-65.49,6],
+          ['Cafayate','Salta',-26.07,-65.976,8],
+          ['Cachi','Salta',-25.12,-66.17,6],
+          ['Orán','Salta',-23.133,-64.325,8],
+          ['Tartagal','Salta',-22.52,-63.8,8],
+          ['San Salvador de Jujuy','Jujuy',-24.185,-65.3,12],
+          ['Palpalá','Jujuy',-24.26,-65.21,6],
+          ['Purmamarca','Jujuy',-23.74,-65.5,6],
+          ['Tilcara','Jujuy',-23.577,-65.393,6],
+          ['Maimará','Jujuy',-23.62,-65.41,4],
+          ['Humahuaca','Jujuy',-23.205,-65.348,8],
+          ['La Quiaca','Jujuy',-22.105,-65.6,8],
+          ['Libertador General San Martín','Jujuy',-23.81,-64.79,8],
+          ['San Pedro de Jujuy','Jujuy',-24.23,-64.87,8],
+          ['San Miguel de Tucumán','Tucumán',-26.83,-65.205,10],
+          ['Yerba Buena','Tucumán',-26.815,-65.31,6],
+          ['Tafí Viejo','Tucumán',-26.73,-65.26,6],
+          ['Banda del Río Salí','Tucumán',-26.84,-65.16,6],
+          ['Concepción','Tucumán',-27.34,-65.59,8],
+          ['Tafí del Valle','Tucumán',-26.85,-65.71,8],
+          ['San Fernando del Valle de Catamarca','Catamarca',-28.47,-65.78,10],
+          ['Santiago del Estero','Santiago del Estero',-27.79,-64.255,8],
+          ['La Banda','Santiago del Estero',-27.73,-64.24,6],
+          ['Termas de Río Hondo','Santiago del Estero',-27.495,-64.86,8],
+          ['Corrientes Capital','Corrientes',-27.467,-58.835,10],
+          ['Goya','Corrientes',-29.14,-59.26,8],
+          ['Esquina','Corrientes',-30.0,-59.53,8],
+          ['Paso de los Libres','Corrientes',-29.71,-57.09,8],
+          ['Mercedes (Corrientes)','Corrientes',-29.18,-58.08,8],
+          ['Resistencia','Chaco',-27.45,-58.98,9],
+          ['Presidente Roque Sáenz Peña','Chaco',-26.785,-60.44,8],
+          ['Formosa Capital','Formosa',-26.185,-58.175,10],
+          ['Clorinda','Formosa',-25.29,-57.72,8],
+          ['Posadas','Misiones',-27.37,-55.895,12],
+          ['Oberá','Misiones',-27.485,-55.115,9],
+          ['Puerto Iguazú','Misiones',-25.6,-54.575,10],
+          ['Eldorado','Misiones',-26.4,-54.63,8],
+          ['Leandro N. Alem','Misiones',-27.6,-55.32,7],
+          ['San Ignacio','Misiones',-27.26,-55.53,6],
+          ['Apóstoles','Misiones',-27.91,-55.76,7],
+          ['Paraná','Entre Ríos',-31.73,-60.53,12],
+          ['Diamante','Entre Ríos',-32.07,-60.64,7],
+          ['Victoria','Entre Ríos',-32.62,-60.15,8],
+          ['Gualeguay','Entre Ríos',-33.14,-59.31,8],
+          ['Gualeguaychú','Entre Ríos',-33.01,-58.51,10],
+          ['Concepción del Uruguay','Entre Ríos',-32.485,-58.23,9],
+          ['Colón','Entre Ríos',-32.22,-58.14,8],
+          ['Concordia','Entre Ríos',-31.39,-58.02,10],
+          ['Chajarí','Entre Ríos',-30.75,-57.99,8],
+          ['San Juan Capital','San Juan',-31.537,-68.5,16],
+          ['La Rioja Capital','La Rioja',-29.41,-66.855,10],
+          ['Chilecito','La Rioja',-29.16,-67.5,8],
+          ['San Luis Capital','San Luis',-33.305,-66.335,10],
+          ['Villa Mercedes','San Luis',-33.675,-65.46,10],
+          ['Merlo (San Luis)','San Luis',-32.345,-65.01,8],
+          ['Santa Rosa (La Pampa)','La Pampa',-36.62,-64.29,10],
+          ['General Pico','La Pampa',-35.66,-63.757,10],
+          ['Eduardo Castex','La Pampa',-35.916,-64.294,8],
+          ['Ushuaia','Tierra del Fuego',-54.807,-68.307,10],
+          ['Río Grande','Tierra del Fuego',-53.79,-67.7,10],
+          ['Tolhuin','Tierra del Fuego',-54.51,-67.19,6],
+          ['Río Gallegos','Santa Cruz',-51.62,-69.22,10],
+          ['El Calafate','Santa Cruz',-50.338,-72.27,10],
+          ['El Chaltén','Santa Cruz',-49.33,-72.89,8],
+          ['Caleta Olivia','Santa Cruz',-46.44,-67.52,10],
+          ['Puerto Deseado','Santa Cruz',-47.75,-65.9,8],
+          ['Río Turbio','Santa Cruz',-51.54,-72.3,8],
+          ['Perito Moreno','Santa Cruz',-46.59,-70.93,8],
+          ['Comodoro Rivadavia','Chubut',-45.865,-67.5,14],
+          ['Trelew','Chubut',-43.25,-65.31,10],
+          ['Rawson','Chubut',-43.3,-65.1,7],
+          ['Gaiman','Chubut',-43.29,-65.49,6],
+          ['Puerto Madryn','Chubut',-42.77,-65.04,10],
+          ['Esquel','Chubut',-42.916,-71.321,10],
+          ['Lago Puelo','Chubut',-42.07,-71.6,7],
+          ['El Hoyo','Chubut',-42.07,-71.52,5],
+          ['Sarmiento','Chubut',-45.59,-69.07,8],
+          ['Pilar (Córdoba)','Córdoba',-31.68,-63.88,7],
+          ['La Matanza','Buenos Aires',-34.775,-58.63,6],
+          ['Alvear','Santa Fe',-33.09,-60.57,5],
+          ['Mar del Tuyú','Buenos Aires',-36.58,-56.68,5],
+          ['Carlos Casares','Buenos Aires',-35.62,-61.36,7],
+          ['Ayacucho','Buenos Aires',-37.15,-58.49,7],
+          ['Balneario San Cayetano','Buenos Aires',-38.75,-59.43,6],
+          ['Mar de las Pampas','Buenos Aires',-37.33,-57.02,6]
+        ];
+        function distKm(lat1, lon1, lat2, lon2) {
+          var dLat = (lat1 - lat2) * 111.2;
+          var dLon = (lon1 - lon2) * 111.2 * Math.cos(lat1 * Math.PI / 180);
+          return Math.sqrt(dLat * dLat + dLon * dLon);
+        }
+        // Devuelve la ciudad cuyo radio contiene el punto (la más "central" gana).
+        // Si ninguna lo contiene, la más cercana dentro de maxFallbackKm.
+        function resolverCiudadGeo(lat, lon, maxFallbackKm) {
+          if (typeof lat !== 'number' || typeof lon !== 'number' || isNaN(lat) || isNaN(lon)) return null;
+          var mejor = null, mejorRatio = Infinity, cerca = null, cercaKm = Infinity;
+          for (var i = 0; i < CIUDADES_GEO.length; i++) {
+            var g = CIUDADES_GEO[i];
+            var dk = distKm(lat, lon, g[2], g[3]);
+            if (dk <= g[4] && dk / g[4] < mejorRatio) { mejorRatio = dk / g[4]; mejor = g; }
+            if (dk < cercaKm) { cercaKm = dk; cerca = g; }
+          }
+          if (mejor) return { nombre: mejor[0], provincia: mejor[1], exacta: true };
+          if (cerca && cercaKm <= (maxFallbackKm || 60)) return { nombre: cerca[0], provincia: cerca[1], exacta: false };
+          return null;
+        }
+
         function clasificarGeografia(c) {
+          var base = clasificarGeografiaBase(c);
+          // CABA se sigue resolviendo por comuna/barrio; cuenta como una sola ciudad
+          if (base.provincia === 'CABA') { base.ciudad = 'CABA'; return base; }
+          var gz = resolverCiudadGeo(c.lat, c.lon);
+          if (gz) {
+            base.provincia = gz.provincia;
+            base.municipio = gz.nombre;
+            base.ciudad = gz.nombre;
+            base.barrioCaba = '';
+            base.comunaCaba = '';
+          } else {
+            var m = base.municipio || '';
+            if (!m || /interior|otro|sin zona/i.test(m) || norm(m) === norm(c.ciudad)) m = 'Otras localidades de ' + base.provincia;
+            base.municipio = m;
+            base.ciudad = m;
+          }
+          return base;
+        }
+
+        function clasificarGeografiaBase(c) {
           var reg = norm(c.ciudad);
           var z = norm(c.zona);
           var cr = norm(c.ciudadReal);
@@ -1343,11 +1648,17 @@ const datosJSON = JSON.stringify({
           var barrioCaba = '';
           var comunaCaba = '';
 
-          // Helper para distinguir CABA vs Gran Buenos Aires
-          function resolverCabaOGba() {
+          var enSantaFeCoords = (lat >= -34.45 && lat <= -28.0 && lon >= -62.88 && lon <= -58.9 &&
+            (/(rosario|santa fe|venado tuerto|general lopez|rafaela|reconquista|san lorenzo|funes|roldan|esperanza|casilda|canada de gomez|villa constitucion|santo tome)/.test(txt) || lon > -61.85));
+
+          if (reg === 'santa fe' || (enSantaFeCoords && reg !== 'caba y gran buenos aires' && reg.indexOf('corrientes') === -1)) {
+            provincia = 'Santa Fe';
+            municipio = c.ciudadReal || c.zona || 'Rosario';
+          } else if (reg === 'caba y gran buenos aires') {
             var esBarrioCaba = BARRIO_A_COMUNA.has(z) || BARRIO_A_COMUNA.has(cr);
             var dentroRectCaba = (lat >= -34.706 && lat <= -34.526 && lon >= -58.532 && lon <= -58.335 &&
               !/(vicente lopez|olivos|florida|munro|martinez|san isidro|avellaneda|lanus|valentin alsina|caseros|ciudadela|ramos mejia|lomas del mirador|saenz pena|santos lugares|villa lynch|san martin)/.test(txt));
+
             if (esBarrioCaba || dentroRectCaba) {
               provincia = 'CABA';
               barrioCaba = BARRIO_A_COMUNA.has(z) ? c.zona : (BARRIO_A_COMUNA.has(cr) ? c.ciudadReal : 'Otros barrios CABA');
@@ -1355,48 +1666,25 @@ const datosJSON = JSON.stringify({
               municipio = barrioCaba;
             } else {
               provincia = 'Buenos Aires';
-              var muniGba = (c.ciudadReal && norm(c.ciudadReal) !== 'caba y gran buenos aires')
-                ? c.ciudadReal
-                : (c.zona && norm(c.zona) !== 'caba y gran buenos aires' && c.zona !== '-' ? c.zona : 'Gran Buenos Aires');
-              municipio = muniGba;
+              municipio = c.ciudadReal || c.zona || 'Gran Buenos Aires';
             }
-          }
-
-          // 1. Detección por etiqueta de región explícita (cortas o agrupadas)
-          if (reg === 'caba' || reg === 'capital federal' || reg === 'ciudad autonoma de buenos aires') {
-            provincia = 'CABA';
-            barrioCaba = BARRIO_A_COMUNA.has(z) ? c.zona : (BARRIO_A_COMUNA.has(cr) ? c.ciudadReal : 'Otros barrios CABA');
-            comunaCaba = BARRIO_A_COMUNA.get(norm(barrioCaba)) || 'Sin Comuna';
-            municipio = barrioCaba;
-          } else if (reg === 'caba y gran buenos aires' || reg === 'gran buenos aires' || reg === 'gba') {
-            resolverCabaOGba();
-          } else if (reg === 'mar del plata' || reg === 'general pueyrredon' || /(mar del plata|chapadmalal|sierra de los padres|batan)/.test(cr + ' ' + z)) {
+          } else if (reg === 'mar del plata') {
             provincia = 'Buenos Aires';
-            municipio = 'Mar del Plata';
+            municipio = 'General Pueyrredón';
           } else if (reg === 'la plata') {
             provincia = 'Buenos Aires';
             municipio = 'La Plata';
-          } else if (reg === 'interior de bs as' || reg === 'buenos aires') {
+          } else if (reg === 'interior de bs as') {
             provincia = 'Buenos Aires';
-            var muniBsAs = c.ciudadReal || c.zona || 'Interior de BS AS';
-            municipio = /pueyrredon|mar del plata|chapadmalal/.test(norm(muniBsAs)) ? 'Mar del Plata' : muniBsAs;
+            municipio = c.ciudadReal || c.zona || 'Interior Buenos Aires';
           } else if (reg === 'cordoba') {
-            // Verificar si por error de carga tiene coordenadas de Santa Fe (ej. Rosario)
-            if (lat >= -34.45 && lat <= -28.0 && lon >= -61.85 && lon <= -58.9 && /(rosario|santa fe|venado tuerto|general lopez|rafaela|reconquista|funes|roldan)/.test(txt)) {
-              provincia = 'Santa Fe';
-              municipio = c.ciudadReal || c.zona || 'Rosario';
-            } else {
-              provincia = 'Córdoba';
-              municipio = c.ciudadReal || c.zona || 'Capital';
-            }
-          } else if (reg === 'santa fe') {
-            provincia = 'Santa Fe';
-            municipio = c.ciudadReal || c.zona || 'Rosario';
+            provincia = 'Córdoba';
+            municipio = c.ciudadReal || c.zona || 'Capital';
           } else if (reg === 'mendoza') {
             provincia = 'Mendoza';
             municipio = c.ciudadReal || c.zona || 'Capital';
-          } else if (/(tucuman|catamarca|santiago del estero)/.test(reg)) {
-            if (/(catamarca|valle viejo|belen|fiambala|fray mamerto)/.test(txt) || (lon <= -65.58 && lat <= -27.55)) {
+          } else if (reg.indexOf('tucuman') !== -1) {
+            if (/(catamarca|valle viejo|belen|fiambala|fray mamerto)/.test(txt) || (lon <= -65.55 && lat <= -27.55)) {
               provincia = 'Catamarca';
             } else if (/(santiago del estero|la banda|termas de rio hondo|rio hondo|fernandez|frias|anatuya)/.test(txt) || lon >= -64.65) {
               provincia = 'Santiago del Estero';
@@ -1404,34 +1692,34 @@ const datosJSON = JSON.stringify({
               provincia = 'Tucumán';
             }
             municipio = c.ciudadReal || c.zona || provincia;
-          } else if (/(corrientes|misiones|entre rios|formosa|chaco)/.test(reg)) {
+          } else if (reg.indexOf('corrientes') !== -1) {
             if (/(entre rios|parana|concordia|gualeguaychu|colon|concepcion del uruguay|uruguay|federacion|chajari|victoria|diamante|gualeguay|villaguay|nogoya)/.test(txt) || lat <= -30.15) {
               provincia = 'Entre Ríos';
             } else if (/(misiones|posadas|iguazu|obera|eldorado|apostoles|san ignacio|guarani|cainguas)/.test(txt) || (lon >= -56.15 && lat >= -28.2)) {
               provincia = 'Misiones';
             } else if (/(formosa|clorinda|pirane|el colorado)/.test(txt) || lat >= -26.35) {
               provincia = 'Formosa';
-            } else if (/(chaco|resistencia|saenz pena|barranqueras|villa angela|charata|comandante fernandez)/.test(txt) || (lon <= -58.92 && lat >= -28.05)) {
+            } else if (/(chaco|resistencia|saenz pena|barranqueras|villa angela|charata|san martin|comandante fernandez)/.test(txt) || (lon <= -58.92 && lat >= -28.05)) {
               provincia = 'Chaco';
             } else {
               provincia = 'Corrientes';
             }
             municipio = c.ciudadReal || c.zona || provincia;
-          } else if (/(salta|jujuy)/.test(reg)) {
+          } else if (reg.indexOf('salta') !== -1) {
             if (/(jujuy|purmamarca|tilcara|humahuaca|palpala|perico|libertador|manuel belgrano|el carmen|tumbaya|maimara)/.test(txt) || (lat >= -24.55 && lon <= -64.85)) {
               provincia = 'Jujuy';
             } else {
               provincia = 'Salta';
             }
             municipio = c.ciudadReal || c.zona || provincia;
-          } else if (/(neuquen|rio negro)/.test(reg)) {
+          } else if (reg.indexOf('neuquen') !== -1) {
             if (/(rio negro|bariloche|cipolletti|general roca|viedma|bolson|las grutas|villa regina|adolfo alsina|san antonio|allen|catriel|cinco saltos)/.test(txt) || lat <= -40.25 || lon >= -67.95) {
               provincia = 'Río Negro';
             } else {
               provincia = 'Neuquén';
             }
             municipio = c.ciudadReal || c.zona || provincia;
-          } else if (/(san juan|san luis|la rioja|la pampa)/.test(reg)) {
+          } else if (reg.indexOf('san juan') !== -1) {
             if (/(la pampa|santa rosa|general pico|maraco|toay|realico|eduardo castex)/.test(txt) || lat <= -35.0) {
               provincia = 'La Pampa';
             } else if (/(san luis|merlo|villa mercedes|juana koslay|potrero de los funes|pueyrredon|pedernera|carpinteria|cortaderas)/.test(txt) || (lon >= -67.35 && lat <= -31.85)) {
@@ -1442,7 +1730,7 @@ const datosJSON = JSON.stringify({
               provincia = 'San Juan';
             }
             municipio = c.ciudadReal || c.zona || provincia;
-          } else if (/(chubut|santa cruz|tierra del fuego)/.test(reg)) {
+          } else if (reg.indexOf('chubut') !== -1) {
             if (/(tierra del fuego|ushuaia|rio grande|tolhuin)/.test(txt) || lat <= -52.5) {
               provincia = 'Tierra del Fuego';
             } else if (/(santa cruz|calafate|rio gallegos|chalten|caleta olivia|guer aike|lago argentino|deseado)/.test(txt) || lat <= -46.0) {
@@ -1451,24 +1739,6 @@ const datosJSON = JSON.stringify({
               provincia = 'Chubut';
             }
             municipio = c.ciudadReal || c.zona || provincia;
-          } else {
-            // Fallback universal por coordenadas si la región viniera vacía o con nombre de ciudad
-            if (lat <= -52.5) provincia = 'Tierra del Fuego';
-            else if (lat <= -46.0) provincia = 'Santa Cruz';
-            else if (lat <= -42.0) provincia = 'Chubut';
-            else if (lat <= -40.25 && lon <= -62.8) provincia = 'Río Negro';
-            else if (lat <= -37.0 && lon <= -68.0) provincia = 'Neuquén';
-            else if (lat <= -35.0 && lon <= -63.4) provincia = 'La Pampa';
-            else if (lat >= -34.706 && lat <= -34.526 && lon >= -58.532 && lon <= -58.335) {
-              resolverCabaOGba();
-            } else {
-              provincia = 'Buenos Aires';
-            }
-            municipio = c.ciudadReal || c.zona || c.ciudad || provincia;
-          }
-
-          if (provincia === 'Buenos Aires' && /pueyrredon|mar del plata|chapadmalal/.test(norm(municipio))) {
-            municipio = 'Mar del Plata';
           }
 
           return {
@@ -1492,20 +1762,6 @@ const datosJSON = JSON.stringify({
           c.geo = clasificarGeografia(c);
           c.marcaKey = obtenerClaveMarcaUnica(c.nombre);
         });
-
-        // Cálculo real de ciudades/localidades únicas en toda la base
-        var ciudadesUnicasSet = new Set();
-        baseDatos.forEach(function (c) {
-          if (c.geo.provincia === 'CABA') {
-            ciudadesUnicasSet.add('caba');
-          } else {
-            var loc = norm(c.ciudadReal || c.geo.municipio);
-            if (loc && loc !== '-' && loc !== 'sin zona' && loc !== 'gran buenos aires' && loc !== 'interior de bs as') {
-              ciudadesUnicasSet.add(c.geo.provincia + '|' + loc);
-            }
-          }
-        });
-        var totalCiudadesReales = Math.max(ciudadesUnicasSet.size, meta.ciudades || 0);
 
         var REGIONES_OBJETIVO = new Set([
           'caba y gran buenos aires', 'mar del plata', 'la plata', 'cordoba', 'santa fe',
@@ -1550,9 +1806,9 @@ const datosJSON = JSON.stringify({
 
         var PAGINA = 24;
         var ZOOM_ETIQUETAS = 15;
-        var ESTILO_BASE = { radius: 7, color: '#ffffff', fillColor: '#b84a27', fillOpacity: 1, weight: 2 };
-        var ESTILO_BUSQUEDA = { radius: 10, color: '#ffffff', fillColor: '#231f1d', fillOpacity: 1, weight: 3 };
-        var ESTILO_ACTIVO = { radius: 12, color: '#ffffff', fillColor: '#231f1d', fillOpacity: 1, weight: 3 };
+        var ESTILO_BASE = { radius: 7, color: '#ffffff', fillColor: '#e86a33', fillOpacity: 1, weight: 2 };
+        var ESTILO_BUSQUEDA = { radius: 10, color: '#ffffff', fillColor: '#1a0f0a', fillOpacity: 1, weight: 3 };
+        var ESTILO_ACTIVO = { radius: 12, color: '#ffffff', fillColor: '#1a0f0a', fillOpacity: 1, weight: 3 };
         var VISTA_ARGENTINA = [-38.41, -63.61];
         var zoomInicial = function () { return window.innerWidth < 700 ? 3.5 : 4; };
         var IMG_FALLBACK = 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600';
@@ -1672,15 +1928,24 @@ const datosJSON = JSON.stringify({
               return new Set(data.map(function (d) { return d[campo]; }).filter(function (v) { return v && v !== vacio; })).size;
             };
             cafes = data.length;
-            if (tipo === 'arg') { $('label-provincias').innerText = 'Provincias'; prov = cuenta('provincia', 'Desconocida'); }
+            if (tipo === 'arg') {
+              $('label-provincias').innerText = 'Provincias';
+              var _rp = new Set(), _rc = new Set();
+              data.forEach(function (d) {
+                var g = resolverCiudadGeo(d.lat, d.lon);
+                if (g) { _rp.add(g.provincia); _rc.add(g.provincia + '|' + g.nombre); }
+              });
+              prov = _rp.size || cuenta('provincia', 'Desconocida');
+              ciu = _rc.size;
+            }
             else { $('label-provincias').innerText = 'Países'; prov = cuenta('pais', 'Desconocido'); }
-            ciu = cuenta('ciudad', 'Desconocida');
+            if (tipo !== 'arg') ciu = cuenta('ciudad', 'Desconocida');
           } else {
             $('label-provincias').innerText = 'Provincias';
-            cafes = baseDatos.length || meta.cafes;
-            tost = tostadoresDatos.length || meta.tostadores;
-            prov = 24;
-            ciu = totalCiudadesReales;
+            cafes = meta.cafes; tost = meta.tostadores;
+            var _ps = new Set(), _cs = new Set();
+            baseDatos.forEach(function (c) { _ps.add(c.geo.provincia); _cs.add(c.geo.provincia + '|' + c.geo.ciudad); });
+            prov = _ps.size; ciu = _cs.size;
           }
           $('stat-cafes').innerText = cafes;
           $('stat-tostadores').innerText = tost;
@@ -1733,7 +1998,7 @@ const datosJSON = JSON.stringify({
           sincronizarURL();
         };
 
-        // ---------- Pestaña DATOS (MÉTRICAS CAFETERAS + CENSO 2022) ----------
+        // ---------- Pestaña DATOS (SÓLO MÉTRICAS CAFETERAS + CENSO 2022) ----------
         function calcularPerCapita(nLocales, poblacion) {
           if (!poblacion || poblacion <= 0 || nLocales <= 0) return null;
           return {
@@ -1780,7 +2045,7 @@ const datosJSON = JSON.stringify({
             .filter(Boolean)
             .sort(function (a, b) { return a.localeCompare(b, 'es'); });
 
-          selSub.innerHTML = '<option value="Todas">Todos los Municipios / Ciudades de ' + esc(prov) + '</option>' +
+          selSub.innerHTML = '<option value="Todas">Todos los Municipios / Departamentos de ' + esc(prov) + '</option>' +
             munis.map(function (m) { return '<option value="MUNI:' + esc(m) + '">' + esc(m) + '</option>'; }).join('');
         };
 
@@ -1869,7 +2134,7 @@ const datosJSON = JSON.stringify({
             : 'Sin dato censal local';
           var subHabitantesHtml = pcSel
             ? 'Población Censo 2022: ' + pcSel.poblacion.toLocaleString('es-AR') + ' hab.'
-            : 'Seleccioná una comuna, barrio o ciudad con dato censal.';
+            : 'Seleccioná una comuna, barrio o municipio con dato censal.';
 
           $('datos-kpis').innerHTML =
             '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Locales vs Marcas Únicas</span><span class="mkt-kpi-val">' + totalLocales.toLocaleString('es-AR') + ' <small>· ' + totalMarcasUnicas.toLocaleString('es-AR') + ' únicas</small></span><span class="mkt-kpi-sub">Total de puntos en el mapa frente a marcas sin sucursales repetidas.</span></div>' +
@@ -1953,7 +2218,7 @@ const datosJSON = JSON.stringify({
                     var txtHab = r.pc ? '1 c/ ' + r.pc.habPorCafe.toLocaleString('es-AR') + ' hab.' : 'Sin locales aún';
                     var txt100 = r.pc ? r.pc.cada100k : '0,0';
                     var tituloCelda = r.esComuna
-                      ? '🏛️ ' + esc(r.nombre) + ' <span style="font-weight:400;font-size:.75rem;color:var(--ink-500);">(' + esc(r.subtexto) + ')</span>'
+                      ? '🏛️ ' + esc(r.nombre) + ' <span style="font-weight:400;font-size:.75rem;color:var(--coffee-500);">(' + esc(r.subtexto) + ')</span>'
                       : '&nbsp;&nbsp;&nbsp;↳ ' + esc(r.nombre) + '<span class="datos-badge-comuna">' + esc(r.comuna) + '</span>';
                     return '<tr' + activa + ' onclick="cofiSeleccionarFilaDatos(\'CABA\', \'' + esc(r.subVal) + '\')">' +
                       '<td class="' + (r.esComuna ? 'datos-num' : '') + '">' + tituloCelda + '</td>' +
@@ -1969,7 +2234,7 @@ const datosJSON = JSON.stringify({
             return;
           }
 
-          $('datos-table-title').textContent = prov + ' · Desglose por Ciudad / Municipio (Censo 2022)';
+          $('datos-table-title').textContent = prov + ' · Desglose por Municipio / Departamento (Censo 2022)';
           var itemsProvincia = baseDatos.filter(function (c) { return c.geo.provincia === prov; });
           var muniMap = new Map();
           itemsProvincia.forEach(function (c) {
@@ -1988,7 +2253,7 @@ const datosJSON = JSON.stringify({
 
           wrap.innerHTML =
             '<table class="datos-table">' +
-              '<thead><tr><th>Ciudad / Municipio</th><th>Locales</th><th>Marcas únicas (Días)</th><th>Población 2022</th><th>Cafés por habitante</th><th>Cada 100k hab.</th></tr></thead>' +
+              '<thead><tr><th>Municipio / Departamento</th><th>Locales</th><th>Marcas únicas (Días)</th><th>Población 2022</th><th>Cafés por habitante</th><th>Cada 100k hab.</th></tr></thead>' +
               '<tbody>' +
                 filasMuni.map(function (r) {
                   var activa = sub === r.subVal ? ' class="active-row"' : '';
@@ -2074,12 +2339,12 @@ const datosJSON = JSON.stringify({
               '<thead><tr><th>País de Origen</th><th>Segmento (Precio CIF)</th><th>Peso Neto (kg)</th><th>Bolsas (60 kg)</th><th>Monto CIF (USD)</th><th>Precio CIF (USD/kg)</th><th>% Volumen</th></tr></thead>' +
               '<tbody>' +
                 filtrados.map(function (r) {
-                  var badgeColor = r.usdKg >= 10.5 ? '#96391b' : (r.usdKg >= 7.0 ? '#2e6f56' : '#6e655f');
-                  var badgeBg = r.usdKg >= 10.5 ? 'rgba(184,74,39,.12)' : (r.usdKg >= 7.0 ? 'rgba(46,111,86,.12)' : '#ebe4d8');
+                  var badgeColor = r.usdKg >= 10.5 ? '#7c2d12' : (r.usdKg >= 7.0 ? '#166534' : '#57534e');
+                  var badgeBg = r.usdKg >= 10.5 ? '#ffedd5' : (r.usdKg >= 7.0 ? '#dcfce7' : '#f5f5f4');
                   var pctVol = sumKg > 0 ? ((r.kg / sumKg) * 100).toFixed(2).replace('.', ',') + '%' : '0%';
                   return '<tr>' +
                     '<td class="datos-num">' + esc(r.pais) + '</td>' +
-                    '<td><span style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:.72rem;font-weight:700;background:' + badgeBg + ';color:' + badgeColor + ';">' + esc(r.seg) + '</span></td>' +
+                    '<td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:' + badgeBg + ';color:' + badgeColor + ';">' + esc(r.seg) + '</span></td>' +
                     '<td class="datos-num">' + r.kg.toLocaleString('es-AR') + '</td>' +
                     '<td>' + Math.round(r.kg / 60).toLocaleString('es-AR') + '</td>' +
                     '<td>$' + Math.round(r.cif).toLocaleString('es-AR') + '</td>' +
@@ -2092,9 +2357,10 @@ const datosJSON = JSON.stringify({
         };
 
         // ---------- Datos Macroeconómicos (SOLO PARA MOTOR DE ZONAS POTENCIALES EN MERCADO) ----------
+        // [puestosPrivados, puestosGastro, pctGastro, pctOficinas, puestosAlojamiento, estacionalidadPct]
         var ECONOMIA_DEPTOS_RAW = {
           "CABA|CABA": [828193, 38493, 4.65, 18.84, 7005, 2.2],
-          "Buenos Aires|Mar del Plata": [122837, 8088, 6.58, 5.69, 3779, 32.1],
+          "Buenos Aires|General Pueyrredón": [122837, 8088, 6.58, 5.69, 3779, 32.1],
           "Buenos Aires|La Plata": [99041, 3943, 3.98, 9.56, 521, 2.9],
           "Buenos Aires|La Matanza": [231910, 7625, 3.29, 6.55, 1263, 4.5],
           "Buenos Aires|Lomas de Zamora": [112151, 4680, 4.17, 9.65, 907, 7.4],
@@ -2194,7 +2460,7 @@ const datosJSON = JSON.stringify({
           var pN = norm(prov), mN = norm(muni);
           if (ECONOMIA_DEPTOS.has(pN + '|' + mN)) return ECONOMIA_DEPTOS.get(pN + '|' + mN);
           var alias = {
-            'general pueyrredon': 'mar del plata',
+            'mar del plata': 'general pueyrredon',
             'san martin': 'general san martin',
             'san carlos de bariloche': 'bariloche',
             'neuquen': 'confluencia',
@@ -2349,6 +2615,7 @@ const datosJSON = JSON.stringify({
               }
             }
 
+            // Cruce con datos de empleo formal/oficinas y estacionalidad EXCLUSIVO para estimar demanda futura
             var econ = buscarEconomiaDepto(c.geo.provincia, c.geo.municipio) ||
                        (c.geo.provincia === 'CABA' ? ECONOMIA_DEPTOS.get('caba|caba') : null);
             var pctOficinas = econ ? econ[3] : 6.0;
@@ -2479,22 +2746,22 @@ const datosJSON = JSON.stringify({
 
         function obtenerColorTendencia(capa, stats) {
           if (capa === 'ticket') {
-            if (stats.promTicket >= 1.32) return { hex: '#2e6f56', label: 'Ticket Muy Alto (≥ ×1.32)' };
-            if (stats.promTicket >= 1.18) return { hex: '#b84a27', label: 'Ticket Alto (×1.18 – ×1.31)' };
-            if (stats.promTicket >= 1.06) return { hex: '#b87d28', label: 'Ticket Medio-Alto (×1.06 – ×1.17)' };
-            return { hex: '#6e655f', label: 'Ticket Medio (< ×1.06)' };
+            if (stats.promTicket >= 1.32) return { hex: '#1b7f5c', label: 'Ticket Muy Alto (≥ ×1.32)' };
+            if (stats.promTicket >= 1.18) return { hex: '#e86a33', label: 'Ticket Alto (×1.18 – ×1.31)' };
+            if (stats.promTicket >= 1.06) return { hex: '#d49b35', label: 'Ticket Medio-Alto (×1.06 – ×1.17)' };
+            return { hex: '#5c3d2e', label: 'Ticket Medio (< ×1.06)' };
           }
           if (capa === 'densidad') {
             if (!stats.perCap) return { hex: '#8c7a6b', label: 'Sin dato censal de barrio' };
-            if (stats.perCap.habPorCafe >= 10000) return { hex: '#2e6f56', label: 'Baja saturación (1 c/ +10k hab.)' };
-            if (stats.perCap.habPorCafe >= 4500) return { hex: '#b84a27', label: 'Presencia media (1 c/ 4.5k–10k hab.)' };
-            if (stats.perCap.habPorCafe >= 2000) return { hex: '#b87d28', label: 'Alta presencia (1 c/ 2k–4.5k hab.)' };
-            return { hex: '#463f3a', label: 'Polo muy denso (1 c/ <2k hab.)' };
+            if (stats.perCap.habPorCafe >= 10000) return { hex: '#1b7f5c', label: 'Baja saturación (1 c/ +10k hab.)' };
+            if (stats.perCap.habPorCafe >= 4500) return { hex: '#e86a33', label: 'Presencia media (1 c/ 4.5k–10k hab.)' };
+            if (stats.perCap.habPorCafe >= 2000) return { hex: '#d49b35', label: 'Alta presencia (1 c/ 2k–4.5k hab.)' };
+            return { hex: '#5c3d2e', label: 'Polo muy denso (1 c/ <2k hab.)' };
           }
-          if (stats.promOp >= 12.0) return { hex: '#2e6f56', label: 'Alta oportunidad (≥ 12.0 pts)' };
-          if (stats.promOp >= 8.5) return { hex: '#b84a27', label: 'Buen potencial (8.5 – 11.9 pts)' };
-          if (stats.promOp >= 5.5) return { hex: '#b87d28', label: 'Equilibrado (5.5 – 8.4 pts)' };
-          return { hex: '#463f3a', label: 'Alta competencia (< 5.5 pts)' };
+          if (stats.promOp >= 12.0) return { hex: '#1b7f5c', label: 'Alta oportunidad (≥ 12.0 pts)' };
+          if (stats.promOp >= 8.5) return { hex: '#e86a33', label: 'Buen potencial (8.5 – 11.9 pts)' };
+          if (stats.promOp >= 5.5) return { hex: '#d49b35', label: 'Equilibrado (5.5 – 8.4 pts)' };
+          return { hex: '#5c3d2e', label: 'Alta competencia (< 5.5 pts)' };
         }
 
         function renderLeyendaMercado(capa, tituloPlaza) {
@@ -2502,16 +2769,16 @@ const datosJSON = JSON.stringify({
             $('mkt-legend').innerHTML =
               '<div class="mkt-legend-title">Análisis · ' + esc(tituloPlaza) + '</div>' +
               '<div class="mkt-legend-items">' +
-                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#b84a27"></span><span>Zona en desarrollo (expansión)</span></div>' +
-                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#2e6f56"></span><span>Polo gastronómico consolidado</span></div>' +
-                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#bfb3a2;opacity:.7"></span><span>Locales existentes (referencia)</span></div>' +
+                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#e86a33"></span><span>Zona en desarrollo (expansión)</span></div>' +
+                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#1b7f5c"></span><span>Polo gastronómico consolidado</span></div>' +
+                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#c4a77d;opacity:.6"></span><span>Locales existentes (referencia)</span></div>' +
               '</div>';
             return;
           }
           var titulos = { ticket: 'Nivel de Gasto por Local', densidad: 'Saturación · Cafés / Habitante' };
           var escalas = {
-            ticket: [['#2e6f56', 'Muy Alto (≥ ×1.32)'], ['#b84a27', 'Alto (×1.18 – ×1.31)'], ['#b87d28', 'Medio-Alto (×1.06 – ×1.17)'], ['#6e655f', 'Medio (< ×1.06)']],
-            densidad: [['#2e6f56', 'Baja saturación (+10k hab./café)'], ['#b84a27', 'Media (4.5k – 10k hab./café)'], ['#b87d28', 'Alta (2k – 4.5k hab./café)'], ['#463f3a', 'Muy denso (< 2k hab./café)']]
+            ticket: [['#1b7f5c', 'Muy Alto (≥ ×1.32)'], ['#e86a33', 'Alto (×1.18 – ×1.31)'], ['#d49b35', 'Medio-Alto (×1.06 – ×1.17)'], ['#5c3d2e', 'Medio (< ×1.06)']],
+            densidad: [['#1b7f5c', 'Baja saturación (+10k hab./café)'], ['#e86a33', 'Media (4.5k – 10k hab./café)'], ['#d49b35', 'Alta (2k – 4.5k hab./café)'], ['#5c3d2e', 'Muy denso (< 2k hab./café)']]
           };
           $('mkt-legend').innerHTML =
             '<div class="mkt-legend-title">' + titulos[capa] + '</div>' +
@@ -2607,25 +2874,25 @@ const datosJSON = JSON.stringify({
 
             if (capa === 'potencial') {
               puntosMostrar.forEach(function (c) {
-                var dot = L.circleMarker([c.lat, c.lon], { radius: esNacional ? 3.5 : 5, color: '#ffffff', weight: 1, fillColor: '#bfb3a2', fillOpacity: 0.65 });
+                var dot = L.circleMarker([c.lat, c.lon], { radius: esNacional ? 3.5 : 5, color: '#ffffff', weight: 1, fillColor: '#b89f82', fillOpacity: 0.55 });
                 dot.bindPopup('<div class="popup-cafe"><b>' + esc(c.nombre) + '</b><small>' + esc(c.zona || c.ciudadReal || c.ciudad) + '</small><br>Local existente · Ticket ×' + c.mkt.t.toFixed(2) + '</div>');
                 capaPuntosMercado.addLayer(dot);
               });
 
               zonasRec.forEach(function (z, idx) {
-                var colorPin = z.esEnDesarrollo ? '#b84a27' : '#2e6f56';
+                var colorPin = z.esEnDesarrollo ? '#e86a33' : '#1b7f5c';
                 if (!esNacional) {
                   capaOportunidadMercado.addLayer(L.circle([z.latitud, z.longitud], { radius: 350, color: colorPin, weight: 2, dashArray: '5, 5', fillColor: colorPin, fillOpacity: 0.14 }));
                 }
                 var pinIcon = L.divIcon({
-                  html: '<div style="background:' + colorPin + ';color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);">#' + (idx + 1) + '</div>',
+                  html: '<div style="background:' + colorPin + ';color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);">#' + (idx + 1) + '</div>',
                   className: 'custom-opp-pin', iconSize: [30, 30], iconAnchor: [15, 15]
                 });
                 var markerOpp = L.marker([z.latitud, z.longitud], { icon: pinIcon }).bindPopup(
                   '<div class="popup-cafe" style="text-align:left;min-width:235px;">' +
                     '<div style="font-size:.68rem;font-weight:800;color:' + colorPin + ';text-transform:uppercase;">★ #' + (idx + 1) + ' · ' + esc(z.tipoCorredor) + ' (' + z.score_potencial + ' pts)</div>' +
                     '<b style="text-align:left;margin-top:2px;">' + esc(z.corredor) + '</b>' +
-                    '<small style="display:block;color:#6e655f;margin-bottom:6px;">' + esc(z.plaza) + '</small>' +
+                    '<small style="display:block;color:#5c3d2e;margin-bottom:6px;">' + esc(z.plaza) + '</small>' +
                     '• <b>Ecosistema (1.5 km):</b> ' + z.vecinos_1500m + ' café(s) de especialidad<br>' +
                     '• <b>Competencia directa (350 m):</b> ' + z.vecinos_350m + ' local(es)<br>' +
                     '• <b>Gasto promedio:</b> ' + esc(z.nivel_gasto) + ' (×' + z.indice_ticket + ')<br>' +
@@ -2699,7 +2966,7 @@ const datosJSON = JSON.stringify({
             $('mkt-zones-title').textContent = 'Barrios y Zonas en ' + ciu + ' (clic para enfocar)';
             var barriosMostrar = listaGrupos.filter(function (g) { return g.nombre !== 'Otras zonas'; });
             if (!barriosMostrar.length) {
-              grid.innerHTML = '<div style="font-size:.82rem;color:var(--ink-500);">Esta región aún no tiene barrios subdivididos en la base.</div>';
+              grid.innerHTML = '<div style="font-size:.82rem;color:var(--coffee-500);">Esta región aún no tiene barrios subdivididos en la base.</div>';
               return;
             }
             grid.innerHTML = barriosMostrar.map(function (g) {
@@ -2755,7 +3022,7 @@ const datosJSON = JSON.stringify({
           if (!m) return;
           markerActivoId = id;
           m.setStyle(Object.assign({}, ESTILO_ACTIVO));
-          haloActivo = L.circleMarker(m.getLatLng(), { radius: 22, weight: 0, fillColor: '#b84a27', fillOpacity: .3, interactive: false, className: 'cofi-halo' }).addTo(mapaCofiteca);
+          haloActivo = L.circleMarker(m.getLatLng(), { radius: 22, weight: 0, fillColor: '#e86a33', fillOpacity: .3, interactive: false, className: 'cofi-halo' }).addTo(mapaCofiteca);
           if (m._map) m.bringToFront();
         }
 
@@ -2981,18 +3248,18 @@ const datosJSON = JSON.stringify({
 
         // ---------- Rankings ----------
         function getRankingColor(rank) {
-          if (!rank || isNaN(rank)) return '#463f3a';
-          if (rank <= 3) return '#b87d28';
-          if (rank <= 10) return '#b84a27';
-          if (rank <= 20) return '#2e6f56';
-          if (rank <= 30) return '#6b4c3b';
-          if (rank <= 40) return '#3b6978';
-          if (rank <= 50) return '#8c5a32';
-          if (rank <= 60) return '#96391b';
-          if (rank <= 70) return '#5c5346';
-          if (rank <= 80) return '#3f6148';
-          if (rank <= 90) return '#6e655f';
-          return '#231f1d';
+          if (!rank || isNaN(rank)) return '#34495e';
+          if (rank <= 3) return '#D4AF37';
+          if (rank <= 10) return '#E86A33';
+          if (rank <= 20) return '#009FBD';
+          if (rank <= 30) return '#8e44ad';
+          if (rank <= 40) return '#27ae60';
+          if (rank <= 50) return '#f39c12';
+          if (rank <= 60) return '#d35400';
+          if (rank <= 70) return '#c0392b';
+          if (rank <= 80) return '#16a085';
+          if (rank <= 90) return '#7f8c8d';
+          return '#2c3e50';
         }
 
         function initMapaRanking() {
@@ -3020,7 +3287,7 @@ const datosJSON = JSON.stringify({
             var markers = filtrados.map(function (c) {
               var color = getRankingColor(c.rank);
               var icon = L.divIcon({
-                html: '<div style="background-color:' + color + '; color:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:800; border:2px solid white; box-shadow:0 2px 5px rgba(0,0,0,.25); font-size:13px; font-family:Inter,sans-serif;">' + esc(c.rank) + '</div>',
+                html: '<div style="background-color:' + color + '; color:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:800; border:2px solid white; box-shadow:0 3px 6px rgba(0,0,0,.3); font-size:13px; font-family:Inter,sans-serif;">' + esc(c.rank) + '</div>',
                 className: 'custom-ranking-icon', iconSize: [28, 28], iconAnchor: [14, 14]
               });
               var ig = c.ig ? '<div class="popup-acciones"><a href="' + esc(c.ig) + '" target="_blank" rel="noopener noreferrer" class="popup-btn">Instagram</a></div>' : '';
@@ -3091,7 +3358,7 @@ const datosJSON = JSON.stringify({
 
           origen = { lat: lat, lon: lon, label: label };
           if (mapaCofiteca) {
-            markerOrigen = L.circleMarker([lat, lon], { radius: 9, color: '#231f1d', fillColor: '#fff', weight: 3, fillOpacity: 1 })
+            markerOrigen = L.circleMarker([lat, lon], { radius: 9, color: '#1a0f0a', fillColor: '#fff', weight: 3, fillOpacity: 1 })
               .addTo(mapaCofiteca).bindPopup(esc(label)).openPopup();
           }
 
@@ -3130,7 +3397,7 @@ const datosJSON = JSON.stringify({
           ensureSwal().then(function () {
             Swal.fire({
               title: '¿Dónde estás?',
-              html: '<p style="font-size:.9rem;color:#463f3a;margin-bottom:15px;">Escribí tu calle y ciudad (Ej: Güemes, Mar del Plata)</p><input id="swal-autocomplete-input" class="swal-custom-input" placeholder="Escribir..." autocomplete="off"><div id="autocomplete-results" style="text-align:left;margin-top:10px;max-height:200px;overflow-y:auto;"></div>',
+              html: '<p style="font-size:.9rem;color:#5c3d2e;margin-bottom:15px;">Escribí tu calle y ciudad (Ej: Güemes, Mar del Plata)</p><input id="swal-autocomplete-input" class="swal-custom-input" placeholder="Escribir..." autocomplete="off"><div id="autocomplete-results" style="text-align:left;margin-top:10px;max-height:200px;overflow-y:auto;"></div>',
               showConfirmButton: false, showCancelButton: true, cancelButtonText: 'Cerrar',
               customClass: { popup: 'swal-custom-popup', cancelButton: 'swal-custom-btn-cancel' },
               didOpen: function () {
@@ -3142,7 +3409,7 @@ const datosJSON = JSON.stringify({
                   clearTimeout(timeout);
                   var val = input.value.trim();
                   if (val.length < 4) { resultsContainer.innerHTML = ''; return; }
-                  resultsContainer.innerHTML = '<div style="padding:10px;color:#231f1d;font-weight:bold;text-align:center;">Buscando...</div>';
+                  resultsContainer.innerHTML = '<div style="padding:10px;color:#1a0f0a;font-weight:bold;text-align:center;">Buscando...</div>';
                   timeout = setTimeout(function () {
                     var miId = ++solicitudId;
                     fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(val) + '&countrycodes=ar&addressdetails=1&limit=6')
@@ -3158,13 +3425,13 @@ const datosJSON = JSON.stringify({
                           if (localidad) partes.push(localidad);
                           var nombreStr = partes.length ? partes.join(', ') : item.display_name.split(',').slice(0, 3).join(', ');
                           var btn = document.createElement('button');
-                          btn.style.cssText = 'width:100%;text-align:left;background:#fffdf9;color:#231f1d;border:1px solid #bfb3a2;padding:12px;border-radius:4px;cursor:pointer;margin-bottom:8px;font-family:Inter,sans-serif;font-size:.9rem;';
+                          btn.style.cssText = 'width:100%;text-align:left;background:rgba(255,255,255,.7);color:#1a0f0a;border:1px solid rgba(196,167,125,.5);padding:12px;border-radius:6px;cursor:pointer;margin-bottom:8px;font-family:Inter,sans-serif;font-size:.9rem;';
                           btn.innerHTML = '📍 <b>' + esc(nombreStr) + '</b>';
                           btn.onclick = function () { Swal.close(); cofiProcesarOrigen(parseFloat(item.lat), parseFloat(item.lon), nombreStr); };
                           resultsContainer.appendChild(btn);
                         });
                       })
-                      .catch(function () { if (miId === solicitudId) resultsContainer.innerHTML = '<div style="padding:10px;color:#b84a27;text-align:center;">Error con el mapa.</div>'; });
+                      .catch(function () { if (miId === solicitudId) resultsContainer.innerHTML = '<div style="padding:10px;color:red;text-align:center;">Error con el mapa.</div>'; });
                   }, 800);
                 });
               }
