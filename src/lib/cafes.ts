@@ -1,5 +1,6 @@
 // src/lib/cafes.ts
 import fs from 'node:fs';
+import { resolverCiudadGeo } from './geo';
 
 const SHEET_ID = '10vUOhRr7IAXlRrkBphxEP4ApXYBgrnuxJq6G83GnfHI';
 const urlSheet = (gid: string) =>
@@ -117,10 +118,13 @@ for (const { ciudad, filas } of hojasCafes) {
       nombre: f.CAFE.trim(),
       ciudad,
       ciudadReal: (f.CUIDAD || f.CIUDAD || f.LOCALIDAD || '').trim(),
+      provincia: '',
       zona: f.ZONA || f.BARRIO || '',
       ubicacion: f.UBICACION || '-',
       instagram: enlace(f.INSTAGRAM),
-      lat, lon
+      lat,
+      lon,
+      _geo: resolverCiudadGeo(lat, lon, 60, `${ciudad} ${f.ZONA || f.BARRIO || ''} ${f.UBICACION || ''}`)
     });
   }
 }
@@ -130,7 +134,7 @@ if (cafesRaw.length === 0) throw new Error('[cafes] No se cargó ningún local: 
 
 cafesRaw.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
-// ---------- Geocodificación inversa (Georef) con caché ----------
+// ---------- Respaldo Georef solo para locales fuera de las 216 ciudades de geo.ts ----------
 const GEO_PATH = 'src/data/geo-cache.json';
 let geoCache: Record<string, string> = {};
 try {
@@ -138,7 +142,7 @@ try {
 } catch { geoCache = {}; }
 const claveGeo = (c: any) => `${c.lat},${c.lon}`;
 
-const pendientes = cafesRaw.filter(c => !(claveGeo(c) in geoCache));
+const pendientes = cafesRaw.filter(c => !c._geo && !(claveGeo(c) in geoCache));
 let cacheModificada = false;
 for (let i = 0; i < pendientes.length; i += 200) {
   const lote = pendientes.slice(i, i + 200);
@@ -158,7 +162,7 @@ for (let i = 0; i < pendientes.length; i += 200) {
       cacheModificada = true;
     });
   } catch (e) {
-    console.warn('[cafes] Georef no disponible, se usa la región de la hoja:', e);
+    console.warn('[cafes] Georef no disponible, se usa geo.ts y la región de la hoja:', e);
     break;
   }
 }
@@ -186,9 +190,10 @@ const limpiarCiudad = (s: string) => {
 
 for (const c of cafesRaw) {
   const g = geoCache[claveGeo(c)];
-  const muni = g ? g.split('|')[1] : '';
-  // Prioridad: columna del sheet -> municipio de Georef -> región de la hoja
-  c.ciudadReal = limpiarCiudad(c.ciudadReal) || limpiarCiudad(muni) || c.ciudad;
+  const [provGeo, muniGeo] = g ? g.split('|') : ['', ''];
+  // Prioridad: columna explícita del sheet -> nomenclador geo.ts -> Georef -> región de la hoja
+  c.ciudadReal = limpiarCiudad(c.ciudadReal) || c._geo?.nombre || limpiarCiudad(muniGeo) || c.ciudad;
+  c.provincia = c._geo?.provincia || provGeo || c.ciudad;
 }
 
 // ---------- Diccionarios ----------
@@ -201,7 +206,7 @@ export interface CafeCompact {
   id: number; n: string; r: number; z: number; c: number; u: string; s: string; a: number; o: number; slug: string;
 }
 export interface CafeExpanded {
-  id: number; nombre: string; ubicacion: string; instagram: string; lat: number; lon: number; ciudad: string; zona: string; ciudadReal: string; slug: string;
+  id: number; nombre: string; ubicacion: string; instagram: string; lat: number; lon: number; ciudad: string; provincia: string; zona: string; ciudadReal: string; slug: string;
 }
 export interface Tostador {
   nombre: string; ig: string; tienda: string; ciudad: string; foto: string;
@@ -222,9 +227,12 @@ export const cafesCompact: CafeCompact[] = cafesRaw.map((c, id) => {
   };
 });
 
+const provinciaPorId = cafesRaw.map(c => c.provincia);
+
 export const cafesExpanded: CafeExpanded[] = cafesCompact.map(c => ({
   id: c.id, nombre: c.n, ubicacion: c.u, instagram: c.s, lat: c.a, lon: c.o,
-  ciudad: regiones[c.r], zona: c.z >= 0 ? zonasDict[c.z] : '', ciudadReal: c.c >= 0 ? ciudadesRealesDict[c.c] : '', slug: c.slug
+  ciudad: regiones[c.r], provincia: provinciaPorId[c.id] || regiones[c.r],
+  zona: c.z >= 0 ? zonasDict[c.z] : '', ciudadReal: c.c >= 0 ? ciudadesRealesDict[c.c] : '', slug: c.slug
 }));
 
 // ---------- Tostadores ----------
@@ -270,7 +278,6 @@ export const meta = {
   cafes: cafesCompact.length,
   tostadores: tostadores.length,
   provincias: PROVINCIAS_ARGENTINA,
-  // Ciudades reales (ya normalizadas). Si falla, caemos a las regiones, nunca a las zonas.
   ciudades: ciudadesRealesDict.length || regiones.length
 };
 
