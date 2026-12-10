@@ -80,9 +80,9 @@ const datosJSON = JSON.stringify({
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f5f0e8" />
-  <title>Cofiteca | Mapa de cafeterías de especialidad de Argentina</title>
-  <meta name="description" content="Mapa y buscador de cafeterías de especialidad y tostadores de Argentina. Encontrá cafés por ciudad, zona o cerca tuyo." />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Cofiteca · Cafés de especialidad en Argentina</title>
+  <meta name="description" content="Cafés de especialidad y tostadores de toda Argentina en un mapa. Buscá por ciudad, barrio o cerca tuyo." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,7 @@ const datosJSON = JSON.stringify({
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
@@ -99,14 +99,14 @@ const datosJSON = JSON.stringify({
 
   <style is:global>
     :root {
-      --coffee-900: #1a0f0a; --coffee-700: #3d2317; --coffee-500: #5c3d2e;
-      --tan-500: #c4a77d; --tan-300: #dfc9a8; --cream-100: #f5f0e8; --cream-50: #faf7f2;
-      --accent: #e86a33; --accent-hover: #c85520;
-      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(26,15,10,.06);
-      --shadow-md: 0 4px 15px rgba(26,15,10,.08);
-      --shadow-lg: 0 15px 40px rgba(26,15,10,.10);
-      --font-display: 'Fraunces', Georgia, serif; --font-body: 'Inter', system-ui, sans-serif;
+      --coffee-900: #202124; --coffee-700: #3c4043; --coffee-500: #5f6368;
+      --tan-500: #dadce0; --tan-300: #bdc1c6; --cream-100: #f8f9fa; --cream-50: #ffffff;
+      --accent: #1a73e8; --accent-hover: #1765cc;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(32, 33, 36,.06);
+      --shadow-md: 0 4px 15px rgba(32, 33, 36,.08);
+      --shadow-lg: 0 15px 40px rgba(32, 33, 36,.10);
+      --font-display: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif; --font-body: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --transition: 0.2s cubic-bezier(.4,0,.2,1);
     }
     * { box-sizing: border-box; }
@@ -116,7 +116,7 @@ const datosJSON = JSON.stringify({
     h1, h2, h3, p { overflow-wrap: anywhere; }
 
     /* ===== Barra superior ===== */
-    .nav-bar { padding: .9rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid rgba(196,167,125,.3); background: rgba(245,240,232,.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; }
+    .nav-bar { padding: .9rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid #dadce0; background: rgba(255, 255, 255,.92); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; }
     .nav-brand { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; color: var(--coffee-900); margin: 0; line-height: 1; }
     .nav-actions { display: flex; gap: 1.2rem; }
     .nav-action-link { font-size: .8rem; font-weight: 600; color: var(--coffee-500); text-decoration: none; cursor: pointer; transition: var(--transition); text-transform: uppercase; letter-spacing: .05em; padding: 8px 0; background: none; border: none; }
@@ -133,7 +133,7 @@ const datosJSON = JSON.stringify({
     @media (max-width: 1024px) { .data-real-container { grid-template-columns: minmax(0,1fr); gap: 1rem; margin-top: 1rem; } }
     @media (max-width: 600px) { .data-real-container { padding: 0 .75rem; margin-bottom: 2rem; } }
 
-    .metrics-sidebar { padding: 1.8rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 90px; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border-radius: var(--radius-md); border: 1px solid rgba(196,167,125,.3); box-shadow: var(--shadow-md); }
+    .metrics-sidebar { padding: 1.8rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 90px; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border-radius: var(--radius-md); border: 1px solid #dadce0; box-shadow: var(--shadow-md); }
     @media (max-width: 1024px) { .metrics-sidebar { display: grid; grid-template-columns: repeat(4,1fr); padding: 1rem; gap: .8rem; position: static; } }
     @media (max-width: 600px) { .metrics-sidebar { grid-template-columns: repeat(2,1fr); padding: .9rem; gap: .7rem; } }
     .metric-item { text-align: left; border-left: 3px solid var(--tan-500); padding-left: 1rem; }
@@ -143,18 +143,18 @@ const datosJSON = JSON.stringify({
     @media (max-width: 600px) { .metric-number { font-size: 1.7rem; } }
     .metric-label { display: block; font-size: .7rem; color: var(--coffee-500); text-transform: uppercase; letter-spacing: .1em; margin-top: .4rem; font-weight: 700; }
 
-    .buscador-main-panel { min-width: 0; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border-radius: var(--radius-md); border: 1px solid rgba(196,167,125,.3); box-shadow: var(--shadow-lg); overflow: hidden; }
-    .data-header { padding: 1.5rem 1.8rem 1.1rem; border-bottom: 1px solid rgba(196,167,125,.2); }
+    .buscador-main-panel { min-width: 0; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); border-radius: var(--radius-md); border: 1px solid #dadce0; box-shadow: var(--shadow-lg); overflow: hidden; }
+    .data-header { padding: 1.5rem 1.8rem 1.1rem; border-bottom: 1px solid #f1f3f4; }
     @media (max-width: 600px) { .data-header { padding: 1rem; } }
     .data-header h1 { font-size: 2rem; font-weight: 800; margin: 0; color: var(--coffee-900); font-family: var(--font-display); font-variation-settings: 'opsz' 100; letter-spacing: -.02em; line-height: 1.1; }
     @media (max-width: 600px) { .data-header h1 { font-size: 1.5rem; } }
 
     .view-tabs { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
     @media (max-width: 680px) { .view-tabs { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; } }
-    .view-tab-btn { background: transparent; border: 1px solid rgba(196,167,125,.4); color: var(--coffee-500); font-size: .78rem; font-weight: 600; cursor: pointer; padding: 10px 14px; min-height: 40px; border-radius: var(--radius-sm); transition: var(--transition); text-transform: uppercase; letter-spacing: .05em; }
+    .view-tab-btn { background: transparent; border: 1px solid #dadce0; color: var(--coffee-500); font-size: .78rem; font-weight: 600; cursor: pointer; padding: 10px 14px; min-height: 40px; border-radius: var(--radius-sm); transition: var(--transition); text-transform: uppercase; letter-spacing: .05em; }
     @media (max-width: 680px) { .view-tab-btn { padding: 8px 4px; font-size: .66rem; letter-spacing: .01em; } }
-    .view-tab-btn:hover { background: rgba(196,167,125,.1); color: var(--coffee-900); border-color: var(--tan-500); }
-    .view-tab-btn.active { background: var(--coffee-900); color: white; border-color: var(--coffee-900); box-shadow: 0 4px 10px rgba(26,15,10,.2); }
+    .view-tab-btn:hover { background: #f1f3f4; color: var(--coffee-900); border-color: var(--tan-500); }
+    .view-tab-btn.active { background: var(--coffee-900); color: white; border-color: var(--coffee-900); box-shadow: 0 4px 10px rgba(32, 33, 36,.2); }
 
     .buscador-ui { padding: 1.3rem 1.8rem 1.8rem; }
     @media (max-width: 600px) { .buscador-ui { padding: .9rem .8rem 1.2rem; } }
@@ -162,7 +162,7 @@ const datosJSON = JSON.stringify({
     .recientes-wrap { margin-bottom: 1rem; }
     .recientes-label { font-size: .7rem; font-weight: 700; color: var(--coffee-500); text-transform: uppercase; letter-spacing: .1em; margin-bottom: .5rem; }
     .recientes-list { display: flex; gap: .6rem; overflow-x: auto; padding-bottom: .4rem; -webkit-overflow-scrolling: touch; }
-    .reciente-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: .4rem; padding: 9px 14px; border: 1px solid rgba(196,167,125,.4); border-radius: 999px; background: var(--cream-50); font-size: .8rem; font-weight: 600; color: var(--coffee-700); cursor: pointer; transition: var(--transition); white-space: nowrap; }
+    .reciente-chip { flex-shrink: 0; display: inline-flex; align-items: center; gap: .4rem; padding: 9px 14px; border: 1px solid #dadce0; border-radius: 999px; background: var(--cream-50); font-size: .8rem; font-weight: 600; color: var(--coffee-700); cursor: pointer; transition: var(--transition); white-space: nowrap; }
     .reciente-chip:hover { border-color: var(--accent); color: var(--accent); background: white; }
 
     /* ===== Controles ===== */
@@ -173,45 +173,45 @@ const datosJSON = JSON.stringify({
     @media (max-width: 800px) { .search-controls, .search-controls.cols-2, .search-controls.cols-3-eq { grid-template-columns: 1fr 1fr; } .search-controls input { grid-column: 1 / -1; } }
     @media (max-width: 480px) { .search-controls, .search-controls.cols-2, .search-controls.cols-3-eq { grid-template-columns: 1fr; } }
 
-    .input-moderno { width: 100%; min-width: 0; padding: 12px 14px; min-height: 44px; border: 1px solid rgba(196,167,125,.5); border-radius: var(--radius-sm); font-size: .9rem; background: white; color: var(--coffee-900); outline: none; transition: var(--transition); text-overflow: ellipsis; }
+    .input-moderno { width: 100%; min-width: 0; padding: 12px 14px; min-height: 44px; border: 1px solid #dadce0; border-radius: var(--radius-sm); font-size: .9rem; background: white; color: var(--coffee-900); outline: none; transition: var(--transition); text-overflow: ellipsis; }
     @media (max-width: 800px) { .input-moderno { font-size: 16px; } }
-    .input-moderno:focus { border-color: var(--coffee-900); box-shadow: 0 0 0 3px rgba(26,15,10,.08); }
+    .input-moderno:focus { border-color: var(--coffee-900); box-shadow: 0 0 0 3px rgba(32, 33, 36,.08); }
 
     .search-buttons { display: flex; gap: .6rem; margin-bottom: .8rem; }
     @media (max-width: 480px) { .search-buttons { flex-direction: column; } }
     .btn-outline-mad, .btn-primary-mad { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; transition: var(--transition); font-size: .85rem; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
     .btn-outline-mad { background: transparent; color: var(--coffee-900); border: 1px solid var(--coffee-900); }
-    .btn-outline-mad:hover { background: rgba(26,15,10,.05); }
-    .btn-primary-mad { background: var(--coffee-900); color: white; border: 1px solid var(--coffee-900); box-shadow: 0 4px 10px rgba(26,15,10,.15); }
+    .btn-outline-mad:hover { background: rgba(32, 33, 36,.05); }
+    .btn-primary-mad { background: var(--coffee-900); color: white; border: 1px solid var(--coffee-900); box-shadow: 0 4px 10px rgba(32, 33, 36,.15); }
     .btn-primary-mad:hover { background: var(--coffee-700); border-color: var(--coffee-700); }
 
     .quick-chips { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .9rem; }
-    .quick-chip, .filter-pill { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(196,167,125,.5); background: var(--cream-50); font-size: .8rem; font-weight: 600; color: var(--coffee-700); cursor: pointer; transition: var(--transition); }
+    .quick-chip, .filter-pill { padding: 8px 14px; border-radius: 999px; border: 1px solid #dadce0; background: var(--cream-50); font-size: .8rem; font-weight: 600; color: var(--coffee-700); cursor: pointer; transition: var(--transition); }
     .quick-chip:hover, .filter-pill:hover { border-color: var(--accent); color: var(--accent); background: white; }
     .filter-pill.active { background: var(--coffee-900); color: white; border-color: var(--coffee-900); }
     .filter-row { display: flex; gap: .5rem; margin-bottom: .9rem; flex-wrap: wrap; align-items: center; }
 
-    .cofi-status { margin: 0 0 .9rem; padding: 10px 14px; background: rgba(196,167,125,.15); border-radius: var(--radius-sm); font-size: .85rem; color: var(--coffee-500); line-height: 1.7; }
+    .cofi-status { margin: 0 0 .9rem; padding: 10px 14px; background: #f1f3f4; border-radius: var(--radius-sm); font-size: .85rem; color: var(--coffee-500); line-height: 1.7; }
     .cofi-status a { color: var(--coffee-900); font-weight: 700; margin: 0 2px; cursor: pointer; text-decoration: underline; display: inline-block; padding: 2px 0; }
 
     .results-count { font-size: .8rem; color: var(--coffee-500); margin: 0 0 .8rem; font-weight: 500; }
 
     /* ===== Mapa ===== */
-    .map-wrapper { width: 100%; height: 78vh; height: 78dvh; min-height: 560px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(196,167,125,.4); margin-bottom: 1.5rem; position: relative; z-index: 1; }
+    .map-wrapper { width: 100%; height: 78vh; height: 78dvh; min-height: 560px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid #dadce0; margin-bottom: 1.5rem; position: relative; z-index: 1; }
     .map-wrapper.mercado-map-box { height: 60vh; height: 60dvh; min-height: 430px; margin-bottom: 1.25rem; }
     @media (max-width: 800px) {
       .map-wrapper { height: 62vh; height: 62dvh; min-height: 400px; margin-bottom: 1.1rem; }
       .map-wrapper.mercado-map-box { height: 50vh; height: 50dvh; min-height: 350px; }
     }
-    #cofiteca-map, #ranking-map, #mercado-map { width: 100%; height: 100%; background: #e6e2db; }
+    #cofiteca-map, #ranking-map, #mercado-map { width: 100%; height: 100%; background: #e8eaed; }
 
     .cafe-label { background: transparent; border: none; box-shadow: none; color: var(--coffee-900); font-weight: 800; font-size: .72rem; text-shadow: 2px 2px 0 white, -2px -2px 0 white, 2px -2px 0 white, -2px 2px 0 white; pointer-events: none; text-transform: uppercase; letter-spacing: .05em; }
     .custom-ranking-icon, .custom-opp-pin { background: none; border: none; }
     .cofi-halo { animation: cofiPulso 1.4s ease-in-out infinite; }
     @keyframes cofiPulso { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 
-    .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(232,106,51,.35); }
-    .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: var(--accent); color: #fff; font-weight: 700; font-family: var(--font-body); }
+    .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(234,67,53,.3); }
+    .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: #ea4335; color: #fff; font-weight: 500; font-family: var(--font-body); }
 
     .leaflet-container { font-family: var(--font-body); }
     .leaflet-popup-content { margin: 12px 14px; }
@@ -231,7 +231,7 @@ const datosJSON = JSON.stringify({
     @media (max-width: 820px) { .mkt-kpis { grid-template-columns: 1fr; } }
     .mkt-kpi-card {
       background: var(--cream-50);
-      border: 1px solid rgba(196,167,125,.4);
+      border: 1px solid #dadce0;
       border-radius: var(--radius-md);
       padding: .95rem 1.05rem;
       display: flex;
@@ -263,7 +263,7 @@ const datosJSON = JSON.stringify({
       width: 100%;
       height: 7px;
       border-radius: 999px;
-      background: rgba(196,167,125,.28);
+      background: #dadce0;
       overflow: hidden;
       margin: 2px 0;
     }
@@ -280,8 +280,8 @@ const datosJSON = JSON.stringify({
 
     /* ===== Desafío Ruta de Cafés (Pestaña Datos) ===== */
     .datos-challenge-card {
-      background: linear-gradient(135deg, #1a0f0a 0%, #3d2317 100%);
-      color: #faf7f2;
+      background: linear-gradient(135deg, #202124 0%, #3c4043 100%);
+      color: #ffffff;
       border-radius: var(--radius-md);
       padding: 1.25rem 1.4rem;
       margin-bottom: 1.35rem;
@@ -290,7 +290,7 @@ const datosJSON = JSON.stringify({
       gap: 1.2rem;
       align-items: center;
       box-shadow: var(--shadow-md);
-      border: 1px solid rgba(196,167,125,.35);
+      border: 1px solid #dadce0;
     }
     @media (max-width: 820px) { .datos-challenge-card { grid-template-columns: 1fr; padding: 1.05rem; } }
     .datos-ch-eyebrow {
@@ -312,7 +312,7 @@ const datosJSON = JSON.stringify({
     }
     .datos-ch-desc {
       font-size: .82rem;
-      color: rgba(250,247,242,.86);
+      color: rgba(255, 255, 255,.86);
       margin: 0;
       line-height: 1.45;
     }
@@ -336,7 +336,7 @@ const datosJSON = JSON.stringify({
       font-family: var(--font-body);
       font-size: .85rem;
       font-weight: 600;
-      color: #faf7f2;
+      color: #ffffff;
     }
     .datos-ch-meta {
       font-size: .76rem;
@@ -349,7 +349,7 @@ const datosJSON = JSON.stringify({
       width: 100%;
       overflow-x: auto;
       background: var(--cream-50);
-      border: 1px solid rgba(196,167,125,.4);
+      border: 1px solid #dadce0;
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
     }
@@ -360,26 +360,26 @@ const datosJSON = JSON.stringify({
       font-size: .84rem;
     }
     .datos-table th {
-      background: rgba(196,167,125,.2);
+      background: #f1f3f4;
       color: var(--coffee-900);
       font-weight: 800;
       font-size: .72rem;
       text-transform: uppercase;
       letter-spacing: .05em;
       padding: 11px 14px;
-      border-bottom: 1px solid rgba(196,167,125,.45);
+      border-bottom: 1px solid #dadce0;
       white-space: nowrap;
     }
     .datos-table td {
       padding: 10px 14px;
-      border-bottom: 1px solid rgba(196,167,125,.22);
+      border-bottom: 1px solid #dadce0;
       color: var(--coffee-700);
       vertical-align: middle;
     }
     .datos-table tr:last-child td { border-bottom: none; }
     .datos-table tbody tr { cursor: pointer; transition: background .15s ease; }
     .datos-table tbody tr:hover { background: rgba(255,255,255,.95); }
-    .datos-table tbody tr.active-row { background: rgba(232,106,51,.1); font-weight: 600; }
+    .datos-table tbody tr.active-row { background: rgba(26, 115, 232,.1); font-weight: 600; }
     .datos-num { font-weight: 800; color: var(--coffee-900); white-space: nowrap; }
     .datos-badge-comuna {
       display: inline-block;
@@ -387,7 +387,7 @@ const datosJSON = JSON.stringify({
       font-weight: 700;
       padding: 2px 7px;
       border-radius: 4px;
-      background: rgba(26,15,10,.08);
+      background: rgba(32, 33, 36,.08);
       color: var(--coffee-700);
       margin-left: 6px;
     }
@@ -397,9 +397,9 @@ const datosJSON = JSON.stringify({
       bottom: 14px;
       left: 14px;
       z-index: 600;
-      background: rgba(250, 247, 242, 0.96);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(196,167,125,.55);
+      border: 1px solid #dadce0;
       border-radius: var(--radius-sm);
       padding: .65rem .85rem;
       box-shadow: var(--shadow-md);
@@ -432,7 +432,7 @@ const datosJSON = JSON.stringify({
       border-radius: 50%;
       flex-shrink: 0;
       border: 1.5px solid white;
-      box-shadow: 0 0 0 1px rgba(26,15,10,.2);
+      box-shadow: 0 0 0 1px rgba(32, 33, 36,.2);
     }
 
     .mkt-section-head {
@@ -469,8 +469,8 @@ const datosJSON = JSON.stringify({
     }
     .mkt-opp-card {
       background: var(--cream-50);
-      border: 1px solid rgba(27, 127, 92, 0.35);
-      border-left: 5px solid #1b7f5c;
+      border: 1px solid rgba(24, 128, 56, 0.35);
+      border-left: 5px solid #188038;
       border-radius: var(--radius-md);
       padding: 1rem;
       display: flex;
@@ -480,8 +480,8 @@ const datosJSON = JSON.stringify({
       box-shadow: var(--shadow-sm);
     }
     .mkt-opp-card.en-desarrollo {
-      border-color: rgba(232, 106, 51, 0.4);
-      border-left-color: #e86a33;
+      border-color: rgba(227, 116, 0, 0.4);
+      border-left-color: #e37400;
     }
     .mkt-opp-badge {
       display: inline-flex;
@@ -491,22 +491,21 @@ const datosJSON = JSON.stringify({
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: .05em;
-      color: #1b7f5c;
+      color: #188038;
     }
-    .mkt-opp-card.en-desarrollo .mkt-opp-badge { color: #c85520; }
+    .mkt-opp-card.en-desarrollo .mkt-opp-badge { color: #b06000; }
     .mkt-opp-tag {
       display: inline-block;
       font-size: .66rem;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 4px;
-      background: rgba(27, 127, 92, 0.12);
-      color: #1b7f5c;
+      background: rgba(24, 128, 56, 0.12);
+      color: #188038;
       margin-bottom: .25rem;
     }
-    .mkt-opp-card.en-desarrollo .mkt-opp-tag {
-      background: rgba(232, 106, 51, 0.14);
-      color: #c85520;
+    background: rgba(227, 116, 0, 0.12);
+      color: #b06000;
     }
     .mkt-opp-title {
       font-family: var(--font-display);
@@ -525,7 +524,7 @@ const datosJSON = JSON.stringify({
       list-style: none;
       margin: 0;
       padding: .5rem 0 0;
-      border-top: 1px dashed rgba(196,167,125,.45);
+      border-top: 1px dashed #dadce0;
       display: flex;
       flex-direction: column;
       gap: .3rem;
@@ -537,8 +536,8 @@ const datosJSON = JSON.stringify({
       width: 100%;
       padding: 8px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid #1b7f5c;
-      background: #1b7f5c;
+      border: 1px solid #188038;
+      background: #188038;
       color: white;
       font-size: .76rem;
       font-weight: 700;
@@ -547,9 +546,9 @@ const datosJSON = JSON.stringify({
       cursor: pointer;
       transition: var(--transition);
     }
-    .mkt-opp-btn:hover { background: #146347; }
-    .mkt-opp-card.en-desarrollo .mkt-opp-btn { background: #e86a33; border-color: #e86a33; }
-    .mkt-opp-card.en-desarrollo .mkt-opp-btn:hover { background: #c85520; }
+    .mkt-opp-btn:hover { background: #137333; }
+    .mkt-opp-card.en-desarrollo .mkt-opp-btn { background: #e37400; border-color: #e37400; }
+    .mkt-opp-card.en-desarrollo .mkt-opp-btn:hover { background: #b06000; }
 
     .mkt-zones-grid {
       display: grid;
@@ -559,7 +558,7 @@ const datosJSON = JSON.stringify({
     .mkt-zone-card {
       text-align: left;
       background: var(--cream-50);
-      border: 1px solid rgba(196,167,125,.35);
+      border: 1px solid #dadce0;
       border-left-width: 5px;
       border-radius: var(--radius-md);
       padding: .85rem .95rem;
@@ -574,16 +573,16 @@ const datosJSON = JSON.stringify({
     .mkt-zone-card.active { background: white; box-shadow: 0 0 0 2px var(--coffee-900); }
     .mkt-zone-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .4rem; }
     .mkt-zone-name { font-family: var(--font-display); font-weight: 800; font-size: .98rem; color: var(--coffee-900); line-height: 1.2; }
-    .mkt-zone-count { font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(26,15,10,.07); color: var(--coffee-700); white-space: nowrap; }
+    .mkt-zone-count { font-size: .7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(32, 33, 36,.07); color: var(--coffee-700); white-space: nowrap; }
     .mkt-zone-percap { font-size: .8rem; font-weight: 700; color: var(--coffee-900); }
     .mkt-zone-percap span { font-weight: 500; color: var(--coffee-500); font-size: .74rem; }
-    .mkt-zone-stats { display: flex; justify-content: space-between; gap: .5rem; font-size: .76rem; color: var(--coffee-700); padding-top: .25rem; border-top: 1px dashed rgba(196,167,125,.4); }
+    .mkt-zone-stats { display: flex; justify-content: space-between; gap: .5rem; font-size: .76rem; color: var(--coffee-700); padding-top: .25rem; border-top: 1px dashed #dadce0; }
 
     /* ===== Tarjetas ===== */
     .resultados-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr)); gap: 1rem; }
-    .cafe-card { position: relative; min-width: 0; background: var(--cream-50); padding: 1.1rem 1.2rem; border-radius: var(--radius-md); border: 1px solid rgba(196,167,125,.25); box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .cafe-card { position: relative; min-width: 0; background: var(--cream-50); padding: 1.1rem 1.2rem; border-radius: var(--radius-md); border: 1px solid #dadce0; box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
     .cafe-card:hover { transform: translateY(-3px); border-color: var(--tan-500); box-shadow: var(--shadow-md); }
-    .cafe-card.destacada { border-color: var(--coffee-900); box-shadow: 0 0 0 3px rgba(196,167,125,.6); }
+    .cafe-card.destacada { border-color: var(--coffee-900); box-shadow: 0 0 0 3px #dadce0; }
     .cafe-card h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--coffee-900); font-family: var(--font-display); font-weight: 800; font-variation-settings: 'opsz' 40; line-height: 1.25; padding-right: 34px; }
     .cafe-card h3 a { color: inherit; text-decoration: none; }
     .cafe-card h3 a:hover { color: var(--accent); }
@@ -608,14 +607,14 @@ const datosJSON = JSON.stringify({
     .msg-vacio button { min-height: 44px; padding: 10px 20px; border-radius: var(--radius-sm); border: 1px solid var(--coffee-900); background: transparent; font-weight: 600; font-size: .85rem; cursor: pointer; color: var(--coffee-900); }
     .msg-vacio button:hover { background: var(--coffee-900); color: white; }
 
-    .skeleton-card { height: 130px; background: linear-gradient(90deg, #ece4d6 25%, #f5f0e8 37%, #ece4d6 63%); background-size: 400% 100%; animation: skeleton 1.4s ease infinite; border-radius: var(--radius-md); }
+    .skeleton-card { height: 130px; background: linear-gradient(90deg, #e8eaed 25%, #f8f9fa 37%, #e8eaed 63%); background-size: 400% 100%; animation: skeleton 1.4s ease infinite; border-radius: var(--radius-md); }
     @keyframes skeleton { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
     .rank-badge { color: white; font-weight: 700; border-radius: 3px; padding: 2px 6px; font-size: .72rem; }
 
     /* ===== Tostadores ===== */
     .tostadores-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px,100%), 1fr)); gap: 1rem; }
-    .tostador-card { background: var(--cream-50); border: 1px solid rgba(196,167,125,.3); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: var(--transition); }
+    .tostador-card { background: var(--cream-50); border: 1px solid #dadce0; border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: var(--transition); }
     .tostador-card:hover { transform: translateY(-3px); border-color: var(--coffee-900); }
     .tostador-img { width: 100%; height: 200px; object-fit: cover; background: var(--cream-100); display: block; }
     @media (max-width: 600px) { .tostador-img { height: 170px; } }
@@ -626,11 +625,86 @@ const datosJSON = JSON.stringify({
     .hidden { display: none !important; }
 
     /* ===== SweetAlert ===== */
-    .swal2-popup.swal-custom-popup { width: min(32em, 92vw) !important; border-radius: var(--radius-md) !important; padding: 1.6rem 1.2rem !important; border: 1px solid rgba(196,167,125,.5) !important; font-family: var(--font-body) !important; background: white !important; }
-    .swal-custom-input { width: 100% !important; padding: 12px 14px !important; border: 1px solid rgba(196,167,125,.5) !important; border-radius: var(--radius-sm) !important; font-family: var(--font-body) !important; font-size: 16px !important; box-sizing: border-box !important; background: var(--cream-100) !important; color: var(--coffee-900) !important; margin: 0 !important; }
-    .swal-custom-input:focus { border-color: var(--coffee-900) !important; outline: none !important; box-shadow: 0 0 0 3px rgba(26,15,10,.1) !important; }
+    .swal2-popup.swal-custom-popup { width: min(32em, 92vw) !important; border-radius: var(--radius-md) !important; padding: 1.6rem 1.2rem !important; border: 1px solid #dadce0 !important; font-family: var(--font-body) !important; background: white !important; }
+    .swal-custom-input { width: 100% !important; padding: 12px 14px !important; border: 1px solid #dadce0 !important; border-radius: var(--radius-sm) !important; font-family: var(--font-body) !important; font-size: 16px !important; box-sizing: border-box !important; background: var(--cream-100) !important; color: var(--coffee-900) !important; margin: 0 !important; }
+    .swal-custom-input:focus { border-color: var(--coffee-900) !important; outline: none !important; box-shadow: 0 0 0 3px rgba(32, 33, 36,.1) !important; }
     .swal2-styled.swal-custom-btn-confirm { background-color: var(--coffee-900) !important; border-radius: var(--radius-sm) !important; font-weight: 600 !important; font-family: var(--font-body) !important; }
     .swal2-styled.swal-custom-btn-cancel { background-color: transparent !important; border: 1px solid var(--coffee-900) !important; color: var(--coffee-900) !important; border-radius: var(--radius-sm) !important; font-weight: 600 !important; font-family: var(--font-body) !important; }
+    /* ===== Estilo minimalista tipo Google Maps ===== */
+    body { background: #f8f9fa; }
+    .nav-bar { background: #fff; backdrop-filter: none; border-bottom: 1px solid #dadce0; box-shadow: 0 1px 2px rgba(60,64,67,.12); }
+    .nav-brand { font-weight: 500; font-size: 1.3rem; letter-spacing: 0; color: #1a73e8; }
+    .nav-action-link { text-transform: none; letter-spacing: 0; font-size: .875rem; font-weight: 500; color: #1a73e8; padding: 8px 14px; border-radius: 999px; }
+    .nav-action-link:hover { background: #f1f3f4; color: #1765cc; }
+    .metrics-sidebar, .buscador-main-panel { background: #fff; backdrop-filter: none; border: 1px solid #dadce0; box-shadow: none; border-radius: 12px; }
+    .metric-item { border: 0; padding-left: 0; }
+    .metric-number { font-weight: 400; letter-spacing: -.02em; color: #202124; }
+    .metric-label { text-transform: none; letter-spacing: 0; font-size: .85rem; font-weight: 400; color: #5f6368; margin-top: .2rem; }
+    .data-header { border-bottom: 1px solid #dadce0; }
+    .data-header h1 { font-weight: 500; font-variation-settings: normal; letter-spacing: 0; font-size: 1.6rem; }
+    .view-tab-btn { text-transform: none; letter-spacing: 0; font-size: .875rem; font-weight: 500; background: #fff; color: #3c4043; border: 1px solid #dadce0; border-radius: 999px; padding: 8px 16px; }
+    .view-tab-btn:hover { background: #f1f3f4; border-color: #dadce0; color: #202124; }
+    .view-tab-btn.active { background: #e8f0fe; color: #1967d2; border-color: #d2e3fc; box-shadow: none; }
+    @media (max-width: 680px) { .view-tab-btn { padding: 8px 4px; font-size: .78rem; } }
+    .input-moderno { background: #fff; border: 1px solid #dadce0; border-radius: 8px; }
+    .input-moderno:focus { border-color: #1a73e8; box-shadow: 0 0 0 1px #1a73e8; }
+    .search-controls input[type="search"] { border-radius: 24px; border-color: transparent; padding-left: 20px; box-shadow: 0 1px 6px rgba(32,33,36,.28); }
+    .search-controls input[type="search"]:focus { border-color: transparent; box-shadow: 0 1px 6px rgba(32,33,36,.28), 0 0 0 2px #1a73e8; }
+    .btn-primary-mad { background: #1a73e8; border-color: #1a73e8; border-radius: 999px; box-shadow: none; }
+    .btn-primary-mad:hover { background: #1765cc; border-color: #1765cc; }
+    .btn-outline-mad { border-color: #dadce0; color: #1a73e8; border-radius: 999px; }
+    .btn-outline-mad:hover { background: #f6fafe; }
+    .quick-chip, .filter-pill, .reciente-chip { background: #fff; border: 1px solid #dadce0; color: #3c4043; font-weight: 500; }
+    .quick-chip:hover, .filter-pill:hover, .reciente-chip:hover { background: #f1f3f4; border-color: #dadce0; color: #202124; }
+    .filter-pill.active { background: #e8f0fe; color: #1967d2; border-color: #d2e3fc; }
+    .recientes-label { text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 500; }
+    .cofi-status { background: #f1f3f4; }
+    .map-wrapper { border-color: #dadce0; border-radius: 12px; }
+    .cafe-card, .tostador-card { background: #fff; border: 1px solid #dadce0; border-radius: 12px; box-shadow: none; }
+    .cafe-card:hover, .tostador-card:hover { transform: none; border-color: #dadce0; box-shadow: var(--shadow-md); }
+    .cafe-card.destacada { border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26,115,232,.25); }
+    .cafe-card h3, .tostador-content h3 { font-weight: 500; font-size: 1rem; font-variation-settings: normal; }
+    .cafe-card h3 a:hover { color: #1a73e8; }
+    .card-badge { background: #fef7e0; color: #b06000; text-transform: none; letter-spacing: 0; font-weight: 500; border-radius: 4px; font-size: .72rem; }
+    .fav-btn { color: #5f6368; }
+    .fav-btn:hover, .fav-btn.is-fav { color: #f9ab00; }
+    .cafe-actions a, .cafe-actions button { text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 500; color: #1a73e8; border: 1px solid #dadce0; border-radius: 999px; }
+    .cafe-actions a:hover, .cafe-actions button:hover { background: #f6fafe; color: #1765cc; }
+    .btn-ver-mas { background: #1a73e8; border-radius: 999px; font-weight: 500; }
+    .btn-ver-mas:hover { background: #1765cc; }
+    .msg-vacio button { border-color: #dadce0; color: #1a73e8; border-radius: 999px; }
+    .msg-vacio button:hover { background: #f6fafe; color: #1765cc; }
+    .mkt-kpi-card, .mkt-opp-card, .mkt-zone-card, .datos-table-wrap { background: #fff; box-shadow: none; border-radius: 12px; }
+    .mkt-kpi-card, .datos-table-wrap { border: 1px solid #dadce0; }
+    .mkt-kpi-lbl { text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 500; color: #5f6368; }
+    .mkt-kpi-val { font-weight: 400; }
+    .mkt-kpi-val small { font-weight: 500; color: #5f6368; }
+    .mkt-section-title { font-weight: 500; }
+    .mkt-reset-btn { border-color: #dadce0; color: #1a73e8; border-radius: 999px; font-weight: 500; }
+    .mkt-reset-btn:hover { background: #f6fafe; color: #1765cc; }
+    .mkt-opp-badge, .mkt-opp-tag { text-transform: none; letter-spacing: 0; }
+    .mkt-opp-title, .mkt-zone-name { font-weight: 500; }
+    .mkt-opp-btn { text-transform: none; letter-spacing: 0; border-radius: 999px; font-weight: 500; font-size: .85rem; }
+    .mkt-zone-card:hover { transform: none; box-shadow: var(--shadow-md); }
+    .mkt-zone-card.active { box-shadow: 0 0 0 2px #1a73e8; }
+    .mkt-legend { background: #fff; backdrop-filter: none; border-color: #dadce0; border-radius: 8px; }
+    .mkt-legend-title { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .8rem; }
+    .datos-challenge-card { background: #fff; color: #202124; box-shadow: none; border: 1px solid #dadce0; }
+    .datos-ch-eyebrow { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .8rem; color: #5f6368; }
+    .datos-ch-title { color: #202124; font-weight: 500; }
+    .datos-ch-desc { color: #5f6368; }
+    .datos-ch-stats { background: #f8f9fa; border: 1px solid #dadce0; }
+    .datos-ch-big { color: #1a73e8; font-weight: 500; }
+    .datos-ch-meta { color: #5f6368; }
+    .datos-table th { background: #f8f9fa; text-transform: none; letter-spacing: 0; font-size: .8rem; font-weight: 500; color: #5f6368; }
+    .datos-table tbody tr.active-row { background: #e8f0fe; }
+    .datos-badge-comuna { background: #f1f3f4; color: #5f6368; }
+    .nota-simple { margin: 0 0 1rem; font-size: .85rem; color: #5f6368; }
+    .leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: 0 2px 6px rgba(60,64,67,.3); }
+    .popup-btn { background: #1a73e8; border-radius: 999px; }
+    .popup-link { color: #1a73e8; font-weight: 500; text-decoration: none; }
+    .popup-link:hover { text-decoration: underline; }
+    .cafe-label { font-weight: 500; text-transform: none; letter-spacing: 0; }
   </style>
 </head>
 <body>
@@ -671,16 +745,16 @@ const datosJSON = JSON.stringify({
           <div class="recientes-list" id="recientes-list"></div>
         </div>
         <div class="search-controls">
-          <input type="search" id="input-busqueda" class="input-moderno" placeholder="Buscar por nombre, zona o dirección..." autocomplete="off" oninput="cofiFiltrar('texto')">
-          <select id="select-ciudad" class="input-moderno" onchange="cofiActualizarZonas(); cofiFiltrar(true)"><option value="Todas">Región / Ciudad</option></select>
-          <select id="select-zona" class="input-moderno" onchange="cofiFiltrar(true)"><option value="Todas">Zona / Barrio</option></select>
+          <input type="search" id="input-busqueda" class="input-moderno" placeholder="Buscar un café, barrio o dirección" autocomplete="off" oninput="cofiFiltrar('texto')">
+          <select id="select-ciudad" class="input-moderno" onchange="cofiActualizarZonas(); cofiFiltrar(true)"><option value="Todas">Ciudad o región</option></select>
+          <select id="select-zona" class="input-moderno" onchange="cofiFiltrar(true)"><option value="Todas">Barrio</option></select>
         </div>
         <div class="search-buttons">
-          <button class="btn-outline-mad" onclick="cofiMedirDesdeDireccion()">📍 Buscar por dirección</button>
-          <button class="btn-primary-mad" onclick="cofiUsarMiGPS()">🎯 Cerca de mí</button>
+          <button class="btn-outline-mad" onclick="cofiMedirDesdeDireccion()">Buscar por dirección</button>
+          <button class="btn-primary-mad" onclick="cofiUsarMiGPS()">Cerca de mí</button>
         </div>
         <div class="filter-row">
-          <button class="filter-pill" id="pill-favs" onclick="cofiToggleSoloFavs()">★ Sólo favoritos</button>
+          <button class="filter-pill" id="pill-favs" onclick="cofiToggleSoloFavs()">Solo favoritos</button>
           <span id="fav-count" style="color:var(--coffee-500);font-size:.8rem;"></span>
         </div>
         <p id="cofi-status" class="cofi-status hidden"></p>
@@ -699,7 +773,7 @@ const datosJSON = JSON.stringify({
             <option value="sud">Top 100 Sudamérica</option>
             <option value="mun">Top 100 Mundial</option>
           </select>
-          <select id="select-ranking-ciudad" class="input-moderno" onchange="cofiFiltrarRanking()"><option value="Todas">Todas las Ciudades</option></select>
+          <select id="select-ranking-ciudad" class="input-moderno" onchange="cofiFiltrarRanking()"><option value="Todas">Todas las ciudades</option></select>
         </div>
         <div class="map-wrapper"><div id="ranking-map"></div></div>
         <div id="ranking-resultados" class="resultados-grid"></div>
@@ -707,7 +781,7 @@ const datosJSON = JSON.stringify({
 
       <div class="buscador-ui hidden" id="vista-tostadores">
         <div class="search-controls cols-1">
-          <select id="select-ciudad-tostadores" class="input-moderno" onchange="cofiRenderizarTostadores()"><option value="Todas">Todas las Ciudades</option></select>
+          <select id="select-ciudad-tostadores" class="input-moderno" onchange="cofiRenderizarTostadores()"><option value="Todas">Todas las ciudades</option></select>
         </div>
         <div id="lista-tostadores" class="tostadores-grid"></div>
       </div>
@@ -715,15 +789,15 @@ const datosJSON = JSON.stringify({
       <div class="buscador-ui hidden" id="vista-mercado">
         <div class="search-controls cols-3-eq">
           <select id="select-mercado-ciudad" class="input-moderno" onchange="cofiActualizarMercadoZonas(); cofiRenderMercado(true)">
-            <option value="Todas">Todo el país (Región / Ciudad)</option>
+            <option value="Todas">Todo el país</option>
           </select>
           <select id="select-mercado-zona" class="input-moderno" onchange="cofiRenderMercado(true)">
-            <option value="Todas">Todos los Barrios / Zonas</option>
+            <option value="Todas">Todos los barrios</option>
           </select>
           <select id="select-mercado-capa" class="input-moderno" onchange="cofiRenderMercado(true)">
-            <option value="potencial">🎯 Polos y zonas en desarrollo</option>
-            <option value="ticket">💳 Nivel de gasto por local</option>
-            <option value="densidad">👥 Saturación (Cafés / hab.)</option>
+            <option value="potencial">Mejores zonas para abrir</option>
+            <option value="ticket">Nivel de gasto</option>
+            <option value="densidad">Cafés por habitante</option>
           </select>
         </div>
 
@@ -735,20 +809,20 @@ const datosJSON = JSON.stringify({
         </div>
 
         <div class="mkt-section-head">
-          <h2 class="mkt-section-title" id="mkt-zones-title">Polos gastronómicos y zonas en desarrollo</h2>
+          <h2 class="mkt-section-title" id="mkt-zones-title">Mejores zonas para abrir un café</h2>
           <button type="button" class="mkt-reset-btn hidden" id="mkt-reset-btn" onclick="cofiResetMercado()">← Ver todo el país</button>
         </div>
         <div id="mkt-zones-grid"></div>
       </div>
 
-      <!-- ===== PESTAÑA: DATOS (LIMPIA SIN EMPLEO NI ESTACIONALIDAD) ===== -->
+      <!-- Pestaña Datos -->
       <div class="buscador-ui hidden" id="vista-datos">
         <div class="search-controls cols-2">
           <select id="select-datos-provincia" class="input-moderno" onchange="cofiActualizarDatosSubfiltro(); cofiRenderDatos()">
-            <option value="Todas">Todo Argentina (24 Jurisdicciones)</option>
+            <option value="Todas">Todo el país</option>
           </select>
           <select id="select-datos-sub" class="input-moderno" onchange="cofiRenderDatos()">
-            <option value="Todas">Todas las Comunas / Barrios / Municipios</option>
+            <option value="Todas">Toda la provincia</option>
           </select>
         </div>
 
@@ -757,28 +831,29 @@ const datosJSON = JSON.stringify({
         <div class="mkt-kpis" id="datos-kpis" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"></div>
 
         <div class="mkt-section-head">
-          <h2 class="mkt-section-title" id="datos-table-title">Estadísticas por Provincia (Censo 2022)</h2>
-          <button type="button" class="mkt-reset-btn hidden" id="datos-reset-btn" onclick="cofiResetDatos()">← Ver todo Argentina</button>
+          <h2 class="mkt-section-title" id="datos-table-title">Cafés por provincia</h2>
+          <button type="button" class="mkt-reset-btn hidden" id="datos-reset-btn" onclick="cofiResetDatos()">← Todo el país</button>
         </div>
 
         <div class="datos-table-wrap" id="datos-table-wrap"></div>
       </div>
 
-      <!-- ===== PESTAÑA: IMPORTACIONES DE CAFÉ ===== -->
+      <!-- Pestaña Importaciones -->
       <div class="buscador-ui hidden" id="vista-importaciones">
         <div class="mkt-section-head" style="margin-bottom: 1rem;">
           <div>
-            <span style="display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.2rem;">Comercio Exterior Argentina · Posición NCM 0901.11.10</span>
-            <h2 class="mkt-section-title">Importación de Café Verde sin Tostar (Especialidad vs. Comercial)</h2>
+            <span style="display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.2rem;">Importaciones de café</span>
+            <h2 class="mkt-section-title">Café verde que entra al país</h2>
           </div>
           <div class="quick-chips" style="margin-bottom:0;" id="imp-filter-bar">
-            <button type="button" class="filter-pill active" data-seg="ALL" onclick="cofiFiltrarImportaciones('ALL', this)">Todos (25.205 tn)</button>
-            <button type="button" class="filter-pill" data-seg="ESP" onclick="cofiFiltrarImportaciones('ESP', this)">Especialidad ≥ USD 7/kg (9,13%)</button>
-            <button type="button" class="filter-pill" data-seg="MICRO" onclick="cofiFiltrarImportaciones('MICRO', this)">Micro-lotes ≥ USD 10,50/kg</button>
-            <button type="button" class="filter-pill" data-seg="COM" onclick="cofiFiltrarImportaciones('COM', this)">Comercial &lt; USD 7/kg</button>
+            <button type="button" class="filter-pill active" data-seg="ALL" onclick="cofiFiltrarImportaciones('ALL', this)">Todos</button>
+            <button type="button" class="filter-pill" data-seg="ESP" onclick="cofiFiltrarImportaciones('ESP', this)">Especialidad</button>
+            <button type="button" class="filter-pill" data-seg="MICRO" onclick="cofiFiltrarImportaciones('MICRO', this)">Micro-lotes</button>
+            <button type="button" class="filter-pill" data-seg="COM" onclick="cofiFiltrarImportaciones('COM', this)">Comercial</button>
           </div>
         </div>
 
+        <p class="nota-simple">Especialidad: desde USD 7 por kilo. Micro-lotes: desde USD 10,50. Comercial: menos de USD 7.</p>
         <div class="mkt-kpis" id="imp-kpis" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));"></div>
         <div class="datos-table-wrap" id="imp-table-wrap"></div>
       </div>
@@ -808,6 +883,11 @@ const datosJSON = JSON.stringify({
             return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
           });
         };
+
+        var fmt1 = function (n) { return String(n).replace('.', ','); };
+        var fmt2 = function (n) { return Number(n).toFixed(2).replace('.', ','); };
+        var plCafe = function (n) { return n === 1 ? 'café' : 'cafés'; };
+        var plLocal = function (n) { return n === 1 ? 'local' : 'locales'; };
 
         var datos;
         try {
@@ -1806,9 +1886,9 @@ const datosJSON = JSON.stringify({
 
         var PAGINA = 24;
         var ZOOM_ETIQUETAS = 15;
-        var ESTILO_BASE = { radius: 7, color: '#ffffff', fillColor: '#e86a33', fillOpacity: 1, weight: 2 };
-        var ESTILO_BUSQUEDA = { radius: 10, color: '#ffffff', fillColor: '#1a0f0a', fillOpacity: 1, weight: 3 };
-        var ESTILO_ACTIVO = { radius: 12, color: '#ffffff', fillColor: '#1a0f0a', fillOpacity: 1, weight: 3 };
+        var ESTILO_BASE = { radius: 7, color: '#ffffff', fillColor: '#ea4335', fillOpacity: 1, weight: 2 };
+        var ESTILO_BUSQUEDA = { radius: 10, color: '#ffffff', fillColor: '#1a73e8', fillOpacity: 1, weight: 3 };
+        var ESTILO_ACTIVO = { radius: 12, color: '#ffffff', fillColor: '#1a73e8', fillOpacity: 1, weight: 3 };
         var VISTA_ARGENTINA = [-38.41, -63.61];
         var zoomInicial = function () { return window.innerWidth < 700 ? 3.5 : 4; };
         var IMG_FALLBACK = 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=600';
@@ -1875,7 +1955,7 @@ const datosJSON = JSON.stringify({
         }
         function textoDistancia(dist) {
           var cuadras = Math.round(dist * 10);
-          if (cuadras === 0) return '¡A menos de 1 cuadra!';
+          if (cuadras === 0) return 'A menos de una cuadra';
           if (cuadras <= 30) return 'A ' + cuadras + ' cuadra' + (cuadras !== 1 ? 's' : '');
           return 'A ' + dist.toFixed(1).replace('.', ',') + ' km';
         }
@@ -1911,7 +1991,7 @@ const datosJSON = JSON.stringify({
             var c = baseDatos[id]; if (!c) return;
             var btn = document.createElement('button');
             btn.className = 'reciente-chip';
-            btn.textContent = '☕ ' + c.nombre;
+            btn.textContent = c.nombre;
             btn.onclick = function () { verEnMapa(id); };
             frag.appendChild(btn);
           });
@@ -2012,9 +2092,9 @@ const datosJSON = JSON.stringify({
           if (dias <= 0) return '0 días';
           if (dias < 45) return dias + (dias === 1 ? ' día' : ' días');
           var meses = Math.round(dias / 30.4);
-          if (meses < 18) return dias.toLocaleString('es-AR') + ' días (~' + meses + ' meses)';
+          if (meses < 18) return dias.toLocaleString('es-AR') + ' días · unos ' + meses + ' meses';
           var anios = (dias / 365).toFixed(1).replace('.', ',');
-          return dias.toLocaleString('es-AR') + ' días (~' + anios + ' años)';
+          return dias.toLocaleString('es-AR') + ' días · unos ' + anios + ' años';
         }
 
         window.cofiActualizarDatosSubfiltro = function () {
@@ -2022,17 +2102,17 @@ const datosJSON = JSON.stringify({
           var selSub = $('select-datos-sub');
 
           if (prov === 'Todas') {
-            selSub.innerHTML = '<option value="Todas">Todas las Provincias (Comparativa Nacional)</option>';
+            selSub.innerHTML = '<option value="Todas">Todas las provincias</option>';
             return;
           }
 
           if (prov === 'CABA') {
-            var htmlCaba = '<option value="Todas">Toda CABA (15 Comunas y 48 Barrios)</option>';
+            var htmlCaba = '<option value="Todas">Toda CABA</option>';
             CABA_COMUNAS_BARRIOS.forEach(function (c) {
               htmlCaba += '<optgroup label="' + esc(c.comuna) + '">';
-              htmlCaba += '<option value="COMUNA:' + esc(c.comuna) + '">📌 Toda ' + esc(c.comuna) + ' (' + c.barrios.map(function (b) { return b.nombre; }).join(', ') + ')</option>';
+              htmlCaba += '<option value="COMUNA:' + esc(c.comuna) + '">Toda la ' + esc(c.comuna).toLowerCase() + ': ' + c.barrios.map(function (b) { return b.nombre; }).join(', ') + '</option>';
               c.barrios.forEach(function (b) {
-                htmlCaba += '<option value="BARRIO:' + esc(b.nombre) + '">Barrio: ' + esc(b.nombre) + ' (' + esc(c.comuna) + ')</option>';
+                htmlCaba += '<option value="BARRIO:' + esc(b.nombre) + '">' + esc(b.nombre) + '</option>';
               });
               htmlCaba += '</optgroup>';
             });
@@ -2045,7 +2125,7 @@ const datosJSON = JSON.stringify({
             .filter(Boolean)
             .sort(function (a, b) { return a.localeCompare(b, 'es'); });
 
-          selSub.innerHTML = '<option value="Todas">Todos los Municipios / Departamentos de ' + esc(prov) + '</option>' +
+          selSub.innerHTML = '<option value="Todas">Todas las ciudades de ' + esc(prov) + '</option>' +
             munis.map(function (m) { return '<option value="MUNI:' + esc(m) + '">' + esc(m) + '</option>'; }).join('');
         };
 
@@ -2091,24 +2171,23 @@ const datosJSON = JSON.stringify({
           var totalMarcasUnicas = marcasUnicasMap.size;
           var sucursalesRepetidas = Math.max(0, totalLocales - totalMarcasUnicas);
 
-          var lugarLabel = 'Todo Argentina';
+          var lugarLabel = 'todo el país';
           if (prov !== 'Todas') {
             if (sub === 'Todas') lugarLabel = prov;
-            else if (sub.indexOf('COMUNA:') === 0) lugarLabel = sub.slice(7) + ' · CABA';
-            else if (sub.indexOf('BARRIO:') === 0) lugarLabel = sub.slice(7) + ' (' + (BARRIO_A_COMUNA.get(norm(sub.slice(7))) || 'CABA') + ')';
+            else if (sub.indexOf('COMUNA:') === 0) lugarLabel = sub.slice(7) + ', CABA';
+            else if (sub.indexOf('BARRIO:') === 0) lugarLabel = sub.slice(7) + ', CABA';
             else if (sub.indexOf('MUNI:') === 0) lugarLabel = sub.slice(5) + ', ' + prov;
           }
 
           $('datos-challenge-box').innerHTML =
             '<div>' +
-              '<span class="datos-ch-eyebrow">☕ Desafío Cofiteca · 1 café por día</span>' +
+              '<span class="datos-ch-eyebrow">Desafío: un café por día</span>' +
               '<h3 class="datos-ch-title">¿Cuánto tardarías en conocer ' + esc(lugarLabel) + '?</h3>' +
-              '<p class="datos-ch-desc">Tomando un café distinto cada día y <b>contando una sola vez</b> las cafeterías que tienen varias sucursales' +
-              (sucursalesRepetidas > 0 ? ' (se agruparon <b>' + sucursalesRepetidas + '</b> sucursales repetidas).' : '.') + '</p>' +
+              '<p class="datos-ch-desc">Un café distinto por día. Las cadenas con varias sucursales cuentan una sola vez.</p>' +
             '</div>' +
             '<div class="datos-ch-stats">' +
               '<div class="datos-ch-big">' + formatearDuracionDias(totalMarcasUnicas) + '</div>' +
-              '<div class="datos-ch-meta"><b>' + totalMarcasUnicas.toLocaleString('es-AR') + '</b> cafeterías únicas · <b>' + totalLocales.toLocaleString('es-AR') + '</b> locales totales relevados</div>' +
+              '<div class="datos-ch-meta"><b>' + totalMarcasUnicas.toLocaleString('es-AR') + '</b> cafés distintos, <b>' + totalLocales.toLocaleString('es-AR') + '</b> locales en total</div>' +
             '</div>';
 
           var pobSeleccion = null;
@@ -2130,21 +2209,21 @@ const datosJSON = JSON.stringify({
           var ratioSucursales = totalMarcasUnicas > 0 ? (totalLocales / totalMarcasUnicas).toFixed(2).replace('.', ',') : '1,00';
 
           var kpiHabitantesHtml = pcSel
-            ? '1 café c/ ' + pcSel.habPorCafe.toLocaleString('es-AR') + ' <small>hab. (' + pcSel.cada100k + '/100k)</small>'
-            : 'Sin dato censal local';
+            ? '1 café cada ' + pcSel.habPorCafe.toLocaleString('es-AR') + ' <small>habitantes</small>'
+            : 'Sin dato';
           var subHabitantesHtml = pcSel
-            ? 'Población Censo 2022: ' + pcSel.poblacion.toLocaleString('es-AR') + ' hab.'
-            : 'Seleccioná una comuna, barrio o municipio con dato censal.';
+            ? 'Población: ' + pcSel.poblacion.toLocaleString('es-AR') + ' (Censo 2022)'
+            : 'Elegí una ciudad o barrio para ver este dato.';
 
           $('datos-kpis').innerHTML =
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Locales vs Marcas Únicas</span><span class="mkt-kpi-val">' + totalLocales.toLocaleString('es-AR') + ' <small>· ' + totalMarcasUnicas.toLocaleString('es-AR') + ' únicas</small></span><span class="mkt-kpi-sub">Total de puntos en el mapa frente a marcas sin sucursales repetidas.</span></div>' +
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Cafés / Habitante (' + esc(lugarLabel) + ')</span><span class="mkt-kpi-val">' + kpiHabitantesHtml + '</span><span class="mkt-kpi-sub">' + esc(subHabitantesHtml) + '</span></div>' +
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Expansión de Cadenas / Sucursales</span><span class="mkt-kpi-val">' + ratioSucursales + ' <small>locales / marca</small></span><span class="mkt-kpi-sub">' + (sucursalesRepetidas > 0 ? sucursalesRepetidas.toLocaleString('es-AR') + ' sucursales adicionales en este recorte.' : 'Todas son marcas independientes sin sucursales.') + '</span></div>';
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Locales y marcas</span><span class="mkt-kpi-val">' + totalLocales.toLocaleString('es-AR') + ' <small>' + totalMarcasUnicas.toLocaleString('es-AR') + ' marcas distintas</small></span></div>' +
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Cafés por habitante · ' + esc(lugarLabel) + '</span><span class="mkt-kpi-val">' + kpiHabitantesHtml + '</span><span class="mkt-kpi-sub">' + esc(subHabitantesHtml) + '</span></div>' +
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Cadenas</span><span class="mkt-kpi-val">' + ratioSucursales + ' <small>locales por marca</small></span><span class="mkt-kpi-sub">' + (sucursalesRepetidas > 0 ? sucursalesRepetidas.toLocaleString('es-AR') + ' sucursales de cadenas.' : 'No hay cadenas.') + '</span></div>';
 
           var wrap = $('datos-table-wrap');
 
           if (prov === 'Todas') {
-            $('datos-table-title').textContent = 'Desglose por Provincia / Jurisdicción (Censo 2022)';
+            $('datos-table-title').textContent = 'Cafés por provincia';
             var filasProv = Object.keys(POB_PROVINCIAS_RAW).map(function (nombreProv) {
               var items = baseDatos.filter(function (c) { return c.geo.provincia === nombreProv; });
               var unicas = new Set(items.map(function (c) { return c.marcaKey; })).size;
@@ -2155,15 +2234,15 @@ const datosJSON = JSON.stringify({
 
             wrap.innerHTML =
               '<table class="datos-table">' +
-                '<thead><tr><th>Provincia / Jurisdicción</th><th>Locales</th><th>Marcas únicas (Días)</th><th>Población 2022</th><th>Cafés por habitante</th><th>Cada 100k hab.</th></tr></thead>' +
+                '<thead><tr><th>Provincia</th><th>Locales</th><th>Marcas</th><th>Población</th><th>Habitantes por café</th><th>Cada 100 mil hab.</th></tr></thead>' +
                 '<tbody>' +
                   filasProv.map(function (r) {
-                    var txtHab = r.pc ? '1 c/ ' + r.pc.habPorCafe.toLocaleString('es-AR') + ' hab.' : 'Sin locales aún';
-                    var txt100 = r.pc ? r.pc.cada100k : '0,0';
+                    var txtHab = r.pc ? r.pc.habPorCafe.toLocaleString('es-AR') : 'Sin locales';
+                    var txt100 = r.pc ? fmt1(r.pc.cada100k) : '0';
                     return '<tr onclick="cofiSeleccionarFilaDatos(\'' + esc(r.nombre) + '\', \'Todas\')">' +
                       '<td class="datos-num">' + esc(r.nombre) + '</td>' +
                       '<td class="datos-num">' + r.locales + '</td>' +
-                      '<td><b>' + r.unicas + '</b> días</td>' +
+                      '<td>' + r.unicas + '</td>' +
                       '<td>' + r.pob.toLocaleString('es-AR') + '</td>' +
                       '<td>' + txtHab + '</td>' +
                       '<td>' + txt100 + '</td>' +
@@ -2175,7 +2254,7 @@ const datosJSON = JSON.stringify({
           }
 
           if (prov === 'CABA') {
-            $('datos-table-title').textContent = 'CABA · Desglose por Comuna y Barrio (Censo 2022)';
+            $('datos-table-title').textContent = 'CABA por comuna y barrio';
             var filasCaba = [];
             CABA_COMUNAS_BARRIOS.forEach(function (comObj) {
               var itemsCom = baseDatos.filter(function (c) { return c.geo.provincia === 'CABA' && c.geo.comunaCaba === comObj.comuna; });
@@ -2211,19 +2290,19 @@ const datosJSON = JSON.stringify({
 
             wrap.innerHTML =
               '<table class="datos-table">' +
-                '<thead><tr><th>Comuna / Barrio</th><th>Locales</th><th>Marcas únicas (Días)</th><th>Población 2022</th><th>Cafés por habitante</th><th>Cada 100k hab.</th></tr></thead>' +
+                '<thead><tr><th>Comuna / Barrio</th><th>Locales</th><th>Marcas</th><th>Población</th><th>Habitantes por café</th><th>Cada 100 mil hab.</th></tr></thead>' +
                 '<tbody>' +
                   filasCaba.map(function (r) {
                     var activa = sub === r.subVal ? ' class="active-row"' : '';
-                    var txtHab = r.pc ? '1 c/ ' + r.pc.habPorCafe.toLocaleString('es-AR') + ' hab.' : 'Sin locales aún';
-                    var txt100 = r.pc ? r.pc.cada100k : '0,0';
+                    var txtHab = r.pc ? r.pc.habPorCafe.toLocaleString('es-AR') : 'Sin locales';
+                    var txt100 = r.pc ? fmt1(r.pc.cada100k) : '0';
                     var tituloCelda = r.esComuna
-                      ? '🏛️ ' + esc(r.nombre) + ' <span style="font-weight:400;font-size:.75rem;color:var(--coffee-500);">(' + esc(r.subtexto) + ')</span>'
+                      ? esc(r.nombre) + ' <span style="font-weight:400;font-size:.75rem;color:var(--coffee-500);">' + esc(r.subtexto) + '</span>'
                       : '&nbsp;&nbsp;&nbsp;↳ ' + esc(r.nombre) + '<span class="datos-badge-comuna">' + esc(r.comuna) + '</span>';
                     return '<tr' + activa + ' onclick="cofiSeleccionarFilaDatos(\'CABA\', \'' + esc(r.subVal) + '\')">' +
                       '<td class="' + (r.esComuna ? 'datos-num' : '') + '">' + tituloCelda + '</td>' +
                       '<td class="datos-num">' + r.locales + '</td>' +
-                      '<td><b>' + r.unicas + '</b> días</td>' +
+                      '<td>' + r.unicas + '</td>' +
                       '<td>' + r.pob.toLocaleString('es-AR') + '</td>' +
                       '<td>' + txtHab + '</td>' +
                       '<td>' + txt100 + '</td>' +
@@ -2234,7 +2313,7 @@ const datosJSON = JSON.stringify({
             return;
           }
 
-          $('datos-table-title').textContent = prov + ' · Desglose por Municipio / Departamento (Censo 2022)';
+          $('datos-table-title').textContent = 'Cafés en ' + prov + ', por ciudad';
           var itemsProvincia = baseDatos.filter(function (c) { return c.geo.provincia === prov; });
           var muniMap = new Map();
           itemsProvincia.forEach(function (c) {
@@ -2253,17 +2332,17 @@ const datosJSON = JSON.stringify({
 
           wrap.innerHTML =
             '<table class="datos-table">' +
-              '<thead><tr><th>Municipio / Departamento</th><th>Locales</th><th>Marcas únicas (Días)</th><th>Población 2022</th><th>Cafés por habitante</th><th>Cada 100k hab.</th></tr></thead>' +
+              '<thead><tr><th>Ciudad</th><th>Locales</th><th>Marcas</th><th>Población</th><th>Habitantes por café</th><th>Cada 100 mil hab.</th></tr></thead>' +
               '<tbody>' +
                 filasMuni.map(function (r) {
                   var activa = sub === r.subVal ? ' class="active-row"' : '';
-                  var txtPob = r.pob ? r.pob.toLocaleString('es-AR') : 'Sin dato censal';
-                  var txtHab = r.pc ? '1 c/ ' + r.pc.habPorCafe.toLocaleString('es-AR') + ' hab.' : '-';
-                  var txt100 = r.pc ? r.pc.cada100k : '-';
+                  var txtPob = r.pob ? r.pob.toLocaleString('es-AR') : 'Sin dato';
+                  var txtHab = r.pc ? r.pc.habPorCafe.toLocaleString('es-AR') : '-';
+                  var txt100 = r.pc ? fmt1(r.pc.cada100k) : '-';
                   return '<tr' + activa + ' onclick="cofiSeleccionarFilaDatos(\'' + esc(prov) + '\', \'' + esc(r.subVal) + '\')">' +
                     '<td class="datos-num">' + esc(r.nombre) + '</td>' +
                     '<td class="datos-num">' + r.locales + '</td>' +
-                    '<td><b>' + r.unicas + '</b> días</td>' +
+                    '<td>' + r.unicas + '</td>' +
                     '<td>' + txtPob + '</td>' +
                     '<td>' + txtHab + '</td>' +
                     '<td>' + txt100 + '</td>' +
@@ -2275,26 +2354,26 @@ const datosJSON = JSON.stringify({
 
         // ---------- Pestaña IMPORTACIONES DE CAFÉ ----------
         var IMPORTACIONES_CAFE = [
-          { pais: "Brasil", kg: 22746008, cif: 132550472.67, usdKg: 5.83, seg: "Comercial / Volumen" },
+          { pais: "Brasil", kg: 22746008, cif: 132550472.67, usdKg: 5.83, seg: "Comercial" },
           { pais: "Colombia", kg: 1441353, cif: 13229815.73, usdKg: 9.18, seg: "Especialidad" },
           { pais: "Perú", kg: 280810, cif: 2496624.46, usdKg: 8.89, seg: "Especialidad" },
           { pais: "Honduras", kg: 168590, cif: 1434548.6, usdKg: 8.51, seg: "Especialidad" },
           { pais: "Guatemala", kg: 122989, cif: 1149292.25, usdKg: 9.34, seg: "Especialidad" },
           { pais: "Etiopía", kg: 65884, cif: 659225.57, usdKg: 10.01, seg: "Especialidad" },
-          { pais: "India", kg: 60000, cif: 277560.0, usdKg: 4.63, seg: "Comercial / Volumen" },
-          { pais: "Viet Nam", kg: 58400, cif: 253437.99, usdKg: 4.34, seg: "Comercial / Volumen" },
+          { pais: "India", kg: 60000, cif: 277560.0, usdKg: 4.63, seg: "Comercial" },
+          { pais: "Viet Nam", kg: 58400, cif: 253437.99, usdKg: 4.34, seg: "Comercial" },
           { pais: "Nicaragua", kg: 50835, cif: 465326.83, usdKg: 9.15, seg: "Especialidad" },
           { pais: "Kenya", kg: 50760, cif: 489981.73, usdKg: 9.65, seg: "Especialidad" },
           { pais: "Bolivia", kg: 45055, cif: 355208.01, usdKg: 7.88, seg: "Especialidad" },
-          { pais: "Madagascar", kg: 38400, cif: 168632.83, usdKg: 4.39, seg: "Comercial / Volumen" },
+          { pais: "Madagascar", kg: 38400, cif: 168632.83, usdKg: 4.39, seg: "Comercial" },
           { pais: "Costa Rica", kg: 27815, cif: 280431.47, usdKg: 10.08, seg: "Especialidad" },
-          { pais: "El Salvador", kg: 15539, cif: 167302.57, usdKg: 10.77, seg: "Micro-lotes / Alta Gama" },
-          { pais: "Rwanda", kg: 14700, cif: 166455.01, usdKg: 11.32, seg: "Micro-lotes / Alta Gama" },
-          { pais: "México", kg: 10080, cif: 109713.76, usdKg: 10.88, seg: "Micro-lotes / Alta Gama" },
+          { pais: "El Salvador", kg: 15539, cif: 167302.57, usdKg: 10.77, seg: "Micro-lotes" },
+          { pais: "Rwanda", kg: 14700, cif: 166455.01, usdKg: 11.32, seg: "Micro-lotes" },
+          { pais: "México", kg: 10080, cif: 109713.76, usdKg: 10.88, seg: "Micro-lotes" },
           { pais: "Burundi", kg: 4980, cif: 44264.91, usdKg: 8.89, seg: "Especialidad" },
           { pais: "Indonesia", kg: 2520, cif: 24913.05, usdKg: 9.89, seg: "Especialidad" },
-          { pais: "Panamá", kg: 360, cif: 13973.05, usdKg: 38.81, seg: "Micro-lotes / Alta Gama" },
-          { pais: "Ecuador", kg: 25, cif: 370.87, usdKg: 14.83, seg: "Micro-lotes / Alta Gama" }
+          { pais: "Panamá", kg: 360, cif: 13973.05, usdKg: 38.81, seg: "Micro-lotes" },
+          { pais: "Ecuador", kg: 25, cif: 370.87, usdKg: 14.83, seg: "Micro-lotes" }
         ];
 
         var impFiltroSeg = 'ALL';
@@ -2328,27 +2407,34 @@ const datosJSON = JSON.stringify({
           var bolsas = Math.round(sumKg / 60);
           var tazasEst = Math.round((sumKg * 0.85) / 0.018 / 1000000);
 
+          var totCif = IMPORTACIONES_CAFE.reduce(function (a, r) { return a + r.cif; }, 0);
+          var esp = IMPORTACIONES_CAFE.filter(function (r) { return r.usdKg >= 7.0; });
+          var espCif = esp.reduce(function (a, r) { return a + r.cif; }, 0);
+          var espKg = esp.reduce(function (a, r) { return a + r.kg; }, 0);
+          var pctEsp = totCif > 0 ? (espCif / totCif * 100).toFixed(1).replace('.', ',') : '0';
+          var promEsp = espKg > 0 ? (espCif / espKg).toFixed(2).replace('.', ',') : '0';
+
           kpiBox.innerHTML =
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Volumen Importado</span><span class="mkt-kpi-val">' + sumKg.toLocaleString('es-AR') + ' <small>kg</small></span><span class="mkt-kpi-sub">' + bolsas.toLocaleString('es-AR') + ' bolsas estándar de 60 kg.</span></div>' +
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Valor CIF Total</span><span class="mkt-kpi-val">USD ' + Math.round(sumCif).toLocaleString('es-AR') + '</span><span class="mkt-kpi-sub">Especialidad representa 13,66% de las divisas cafeteras.</span></div>' +
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Precio Promedio CIF</span><span class="mkt-kpi-val">USD ' + promUsdKg.toFixed(2).replace('.', ',') + ' <small>/ kg</small></span><span class="mkt-kpi-sub">Promedio especialidad: USD 9,16 / kg verde.</span></div>' +
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Equivalente en Tazas</span><span class="mkt-kpi-val">~' + tazasEst.toLocaleString('es-AR') + ' M <small>tazas</small></span><span class="mkt-kpi-sub">Estimado con 15% merma de tueste y 18 g por bebida.</span></div>';
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Volumen</span><span class="mkt-kpi-val">' + sumKg.toLocaleString('es-AR') + ' <small>kg</small></span><span class="mkt-kpi-sub">' + bolsas.toLocaleString('es-AR') + ' bolsas de 60 kg</span></div>' +
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Valor total</span><span class="mkt-kpi-val">USD ' + Math.round(sumCif).toLocaleString('es-AR') + '</span><span class="mkt-kpi-sub">La especialidad es el ' + pctEsp + '% del valor importado</span></div>' +
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Precio promedio</span><span class="mkt-kpi-val">USD ' + promUsdKg.toFixed(2).replace('.', ',') + ' <small>por kg</small></span><span class="mkt-kpi-sub">Especialidad: USD ' + promEsp + ' por kg</span></div>' +
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Tazas</span><span class="mkt-kpi-val">~' + tazasEst.toLocaleString('es-AR') + ' millones</span><span class="mkt-kpi-sub">Calculado con 15% de merma al tostar y 18 g por taza</span></div>';
 
           tableWrap.innerHTML =
             '<table class="datos-table">' +
-              '<thead><tr><th>País de Origen</th><th>Segmento (Precio CIF)</th><th>Peso Neto (kg)</th><th>Bolsas (60 kg)</th><th>Monto CIF (USD)</th><th>Precio CIF (USD/kg)</th><th>% Volumen</th></tr></thead>' +
+              '<thead><tr><th>País</th><th>Segmento</th><th>Kilos</th><th>Bolsas de 60 kg</th><th>Valor (USD)</th><th>USD por kg</th><th>% del total</th></tr></thead>' +
               '<tbody>' +
                 filtrados.map(function (r) {
-                  var badgeColor = r.usdKg >= 10.5 ? '#7c2d12' : (r.usdKg >= 7.0 ? '#166534' : '#57534e');
-                  var badgeBg = r.usdKg >= 10.5 ? '#ffedd5' : (r.usdKg >= 7.0 ? '#dcfce7' : '#f5f5f4');
+                  var badgeColor = r.usdKg >= 10.5 ? '#b06000' : (r.usdKg >= 7.0 ? '#137333' : '#5f6368');
+                  var badgeBg = r.usdKg >= 10.5 ? '#fef7e0' : (r.usdKg >= 7.0 ? '#e6f4ea' : '#f1f3f4');
                   var pctVol = sumKg > 0 ? ((r.kg / sumKg) * 100).toFixed(2).replace('.', ',') + '%' : '0%';
                   return '<tr>' +
                     '<td class="datos-num">' + esc(r.pais) + '</td>' +
                     '<td><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:' + badgeBg + ';color:' + badgeColor + ';">' + esc(r.seg) + '</span></td>' +
                     '<td class="datos-num">' + r.kg.toLocaleString('es-AR') + '</td>' +
                     '<td>' + Math.round(r.kg / 60).toLocaleString('es-AR') + '</td>' +
-                    '<td>$' + Math.round(r.cif).toLocaleString('es-AR') + '</td>' +
-                    '<td class="datos-num">USD ' + r.usdKg.toFixed(2).replace('.', ',') + '</td>' +
+                    '<td>' + Math.round(r.cif).toLocaleString('es-AR') + '</td>' +
+                    '<td class="datos-num">' + r.usdKg.toFixed(2).replace('.', ',') + '</td>' +
                     '<td>' + pctVol + '</td>' +
                   '</tr>';
                 }).join('') +
@@ -2593,7 +2679,7 @@ const datosJSON = JSON.stringify({
               : c.ciudad;
 
             var esEnDesarrollo = item.vecinos650m >= 2 && item.vecinos650m <= 5 && item.vecinos350m <= 1;
-            var tipoCorredor = esEnDesarrollo ? 'Zona en desarrollo' : 'Polo gastronómico';
+            var tipoCorredor = esEnDesarrollo ? 'Zona en crecimiento' : 'Zona consolidada';
 
             var pinLat = c.lat;
             var pinLon = c.lon;
@@ -2630,22 +2716,22 @@ const datosJSON = JSON.stringify({
             );
 
             var publico = pctOficinas >= 11
-              ? 'Alta demanda diurna de oficinas y corporativo (' + pctOficinas + '% empleo formal) con baja estacionalidad'
+              ? 'Zona de oficinas: ' + String(pctOficinas).replace('.', ',') + '% del empleo formal, con demanda estable todo el año'
               : estacionalidad >= 30
-                ? 'Plaza turística con fuerte pico estacional (±' + estacionalidad + '% anual) y alto gasto en temporada'
+                ? 'Zona turística: la demanda se concentra en temporada alta'
                 : esEnDesarrollo
-                  ? 'Expansión comercial lindera a corredor activo con margen para nueva apertura'
+                  ? 'Zona que crece junto a un corredor activo, con lugar para un local más'
                   : esTuristica
-                    ? 'Polo gastronómico y turístico de alto poder adquisitivo y rotación'
+                    ? 'Zona gastronómica y turística, con buen nivel de gasto'
                     : pobZ >= 120000
-                      ? 'Polo gastronómico consolidado, estudiantes y hábito diario estable'
-                      : 'Corredor comercial activo con flujo peatonal y demanda de cercanía';
+                      ? 'Zona gastronómica consolidada, con público estable'
+                      : 'Corredor comercial con mucha gente caminando';
 
             var bonoEcosistema = Math.min(4.5, (item.vecinos650m * 0.65) + (v1500Final * 0.18));
             var bonoDesarrollo = esEnDesarrollo ? 2.2 : 0.9;
             var penalizacionCercana = 1 + (v350Final * 0.42);
             var rawScore = (((9.0 + bonoEcosistema + (c.mkt.a * 0.08)) * item.ticketEntorno) / penalizacionCercana) + bonoDesarrollo + bonoDemandaDiurna + ajusteEstacional;
-            var score = Number(Math.min(19.5, Math.max(7.5, rawScore)).toFixed(1));
+            var score = Number((20 * (1 - Math.exp(-rawScore / 14))).toFixed(1));
 
             return {
               latitud: pinLat,
@@ -2705,7 +2791,7 @@ const datosJSON = JSON.stringify({
           var zonas = Array.from(new Set(base.map(function (c) { return c.zona; })))
             .filter(function (z) { return z && z !== '-' && z !== 'Sin Zona'; })
             .sort(function (a, b) { return a.localeCompare(b, 'es'); });
-          $('select-mercado-zona').innerHTML = '<option value="Todas">Todos los Barrios / Zonas</option>' +
+          $('select-mercado-zona').innerHTML = '<option value="Todas">Todos los barrios</option>' +
             zonas.map(function (z) { return '<option value="' + esc(z) + '">' + esc(z) + '</option>'; }).join('');
         };
 
@@ -2746,39 +2832,39 @@ const datosJSON = JSON.stringify({
 
         function obtenerColorTendencia(capa, stats) {
           if (capa === 'ticket') {
-            if (stats.promTicket >= 1.32) return { hex: '#1b7f5c', label: 'Ticket Muy Alto (≥ ×1.32)' };
-            if (stats.promTicket >= 1.18) return { hex: '#e86a33', label: 'Ticket Alto (×1.18 – ×1.31)' };
-            if (stats.promTicket >= 1.06) return { hex: '#d49b35', label: 'Ticket Medio-Alto (×1.06 – ×1.17)' };
-            return { hex: '#5c3d2e', label: 'Ticket Medio (< ×1.06)' };
+            if (stats.promTicket >= 1.32) return { hex: '#188038', label: 'Ticket Muy Alto (≥ ×1.32)' };
+            if (stats.promTicket >= 1.18) return { hex: '#e37400', label: 'Ticket Alto (×1.18 – ×1.31)' };
+            if (stats.promTicket >= 1.06) return { hex: '#f9ab00', label: 'Ticket Medio-Alto (×1.06 – ×1.17)' };
+            return { hex: '#80868b', label: 'Ticket medio' };
           }
           if (capa === 'densidad') {
-            if (!stats.perCap) return { hex: '#8c7a6b', label: 'Sin dato censal de barrio' };
-            if (stats.perCap.habPorCafe >= 10000) return { hex: '#1b7f5c', label: 'Baja saturación (1 c/ +10k hab.)' };
-            if (stats.perCap.habPorCafe >= 4500) return { hex: '#e86a33', label: 'Presencia media (1 c/ 4.5k–10k hab.)' };
-            if (stats.perCap.habPorCafe >= 2000) return { hex: '#d49b35', label: 'Alta presencia (1 c/ 2k–4.5k hab.)' };
-            return { hex: '#5c3d2e', label: 'Polo muy denso (1 c/ <2k hab.)' };
+            if (!stats.perCap) return { hex: '#9aa0a6', label: 'Sin dato censal de barrio' };
+            if (stats.perCap.habPorCafe >= 10000) return { hex: '#188038', label: 'Baja saturación (1 c/ +10k hab.)' };
+            if (stats.perCap.habPorCafe >= 4500) return { hex: '#e37400', label: 'Presencia media (1 c/ 4.5k–10k hab.)' };
+            if (stats.perCap.habPorCafe >= 2000) return { hex: '#f9ab00', label: 'Alta presencia (1 c/ 2k–4.5k hab.)' };
+            return { hex: '#d93025', label: 'Polo muy denso (1 c/ <2k hab.)' };
           }
-          if (stats.promOp >= 12.0) return { hex: '#1b7f5c', label: 'Alta oportunidad (≥ 12.0 pts)' };
-          if (stats.promOp >= 8.5) return { hex: '#e86a33', label: 'Buen potencial (8.5 – 11.9 pts)' };
-          if (stats.promOp >= 5.5) return { hex: '#d49b35', label: 'Equilibrado (5.5 – 8.4 pts)' };
-          return { hex: '#5c3d2e', label: 'Alta competencia (< 5.5 pts)' };
+          if (stats.promOp >= 12.0) return { hex: '#188038', label: 'Alta oportunidad (≥ 12.0 pts)' };
+          if (stats.promOp >= 8.5) return { hex: '#e37400', label: 'Buen potencial (8.5 – 11.9 pts)' };
+          if (stats.promOp >= 5.5) return { hex: '#f9ab00', label: 'Equilibrado (5.5 – 8.4 pts)' };
+          return { hex: '#d93025', label: 'Alta competencia (< 5.5 pts)' };
         }
 
         function renderLeyendaMercado(capa, tituloPlaza) {
           if (capa === 'potencial') {
             $('mkt-legend').innerHTML =
-              '<div class="mkt-legend-title">Análisis · ' + esc(tituloPlaza) + '</div>' +
+              '<div class="mkt-legend-title">' + esc(tituloPlaza) + '</div>' +
               '<div class="mkt-legend-items">' +
-                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#e86a33"></span><span>Zona en desarrollo (expansión)</span></div>' +
-                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#1b7f5c"></span><span>Polo gastronómico consolidado</span></div>' +
-                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#c4a77d;opacity:.6"></span><span>Locales existentes (referencia)</span></div>' +
+                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#e37400"></span><span>Zona en crecimiento</span></div>' +
+                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#188038"></span><span>Zona consolidada</span></div>' +
+                '<div class="mkt-legend-row"><span class="mkt-dot" style="background:#9aa0a6;opacity:.8"></span><span>Cafés que ya existen</span></div>' +
               '</div>';
             return;
           }
-          var titulos = { ticket: 'Nivel de Gasto por Local', densidad: 'Saturación · Cafés / Habitante' };
+          var titulos = { ticket: 'Nivel de gasto', densidad: 'Cafés por habitante' };
           var escalas = {
-            ticket: [['#1b7f5c', 'Muy Alto (≥ ×1.32)'], ['#e86a33', 'Alto (×1.18 – ×1.31)'], ['#d49b35', 'Medio-Alto (×1.06 – ×1.17)'], ['#5c3d2e', 'Medio (< ×1.06)']],
-            densidad: [['#1b7f5c', 'Baja saturación (+10k hab./café)'], ['#e86a33', 'Media (4.5k – 10k hab./café)'], ['#d49b35', 'Alta (2k – 4.5k hab./café)'], ['#5c3d2e', 'Muy denso (< 2k hab./café)']]
+            ticket: [['#188038', 'Muy alto'], ['#e37400', 'Alto'], ['#f9ab00', 'Medio-alto'], ['#80868b', 'Medio']],
+            densidad: [['#188038', 'Pocos cafés para la población'], ['#e37400', 'Cantidad media'], ['#f9ab00', 'Muchos cafés'], ['#d93025', 'Muy saturado']]
           };
           $('mkt-legend').innerHTML =
             '<div class="mkt-legend-title">' + titulos[capa] + '</div>' +
@@ -2803,22 +2889,22 @@ const datosJSON = JSON.stringify({
           var notaPob = '';
           if (esNacional) {
             pobScope = POB_PAIS_TOTAL;
-            notaPob = 'Base total país Censo 2022 (45,89M hab.).';
+            notaPob = 'Población del país: 45,9 millones';
           } else if (zon !== 'Todas') {
             var pobBarrio = POB_ZONAS.get(norm(zon));
             if (pobBarrio) {
               pobScope = pobBarrio;
-              notaPob = 'Población censal de ' + zon + ': ' + pobBarrio.toLocaleString('es-AR') + ' hab.';
+              notaPob = 'Población de ' + zon + ': ' + pobBarrio.toLocaleString('es-AR');
             } else {
               var itemsCiu = baseDatos.filter(function (c) { return c.ciudad === ciu; });
               var perCapCiu = calcularPerCapita(itemsCiu.length, POB_REGIONES.get(norm(ciu)));
               notaPob = perCapCiu
-                ? 'Sin censo de barrio · Total ' + ciu + ': 1 café c/ ' + perCapCiu.habPorCafe.toLocaleString('es-AR') + ' hab.'
-                : 'Sin desagregación censal individual para este barrio.';
+                ? 'Sin dato del barrio. En ' + ciu + ': 1 café cada ' + perCapCiu.habPorCafe.toLocaleString('es-AR') + ' habitantes'
+                : 'Sin dato de población para este barrio';
             }
           } else {
             pobScope = POB_REGIONES.get(norm(ciu)) || null;
-            notaPob = pobScope ? 'Población Censo 2022: ' + pobScope.toLocaleString('es-AR') + ' hab.' : '';
+            notaPob = pobScope ? 'Población: ' + pobScope.toLocaleString('es-AR') : '';
           }
 
           var agg = resumirGrupoMercado(scopeItems.length ? scopeItems : baseDatos, pobScope);
@@ -2831,15 +2917,15 @@ const datosJSON = JSON.stringify({
           var pctDen = agg.perCap ? Math.min(100, Math.round((agg.perCap.cada100k / 45) * 100)) : 20;
 
           var htmlPerCapVal = agg.perCap
-            ? '1 café c/ ' + agg.perCap.habPorCafe.toLocaleString('es-AR') + ' <small>hab. (' + agg.perCap.cada100k + ' / 100k)</small>'
-            : 'Sin dato de barrio';
+            ? '1 café cada ' + agg.perCap.habPorCafe.toLocaleString('es-AR') + ' <small>habitantes</small>'
+            : 'Sin dato';
 
           $('mkt-kpis').innerHTML =
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Ticket y Poder de Gasto</span><span class="mkt-kpi-val">' + esc(agg.nivelGasto) + ' <small>· ×' + agg.promTicket.toFixed(2) + '</small></span><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:' + pctTicket + '%;background:' + colorKpiTicket.hex + '"></div></div><span class="mkt-kpi-sub">Capacidad de consumo promedio frente a la media nacional (×1.00).</span></div>' +
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Potencial de Expansión</span><span class="mkt-kpi-val">' + agg.promOp + ' pts <small>· ' + agg.n + ' locales</small></span><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:' + pctPot + '%;background:' + colorKpiPot.hex + '"></div></div><span class="mkt-kpi-sub">' + (agg.promOp >= 11 ? 'Buen margen de demanda frente a competencia directa.' : 'Plaza madura con competencia activa; requiere diferencial.') + '</span></div>' +
-            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Cafeterías por Habitante</span><span class="mkt-kpi-val">' + htmlPerCapVal + '</span><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:' + pctDen + '%;background:' + colorKpiDen.hex + '"></div></div><span class="mkt-kpi-sub">' + esc(notaPob) + '</span></div>';
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Nivel de gasto</span><span class="mkt-kpi-val">' + esc(agg.nivelGasto) + ' <small>×' + fmt2(agg.promTicket) + '</small></span><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:' + pctTicket + '%;background:' + colorKpiTicket.hex + '"></div></div><span class="mkt-kpi-sub">Comparado con el promedio del país, que es ×1,00</span></div>' +
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Potencial para abrir</span><span class="mkt-kpi-val">' + fmt1(agg.promOp) + ' de 20 <small>' + agg.n + ' ' + plLocal(agg.n) + '</small></span><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:' + pctPot + '%;background:' + colorKpiPot.hex + '"></div></div><span class="mkt-kpi-sub">' + (agg.promOp >= 11 ? 'Hay lugar para más cafés.' : 'Hay mucha oferta, conviene diferenciarse.') + '</span></div>' +
+            '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Cafés por habitante</span><span class="mkt-kpi-val">' + htmlPerCapVal + '</span><div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:' + pctDen + '%;background:' + colorKpiDen.hex + '"></div></div><span class="mkt-kpi-sub">' + esc(notaPob) + '</span></div>';
 
-          var etiquetaPlazaActual = esNacional ? 'Todo el País' : (zon !== 'Todas' ? zon + ' · ' + ciu : ciu);
+          var etiquetaPlazaActual = esNacional ? 'Todo el país' : (zon !== 'Todas' ? zon + ', ' + ciu : ciu);
           renderLeyendaMercado(capa, etiquetaPlazaActual);
 
           var gruposMap = new Map();
@@ -2874,13 +2960,13 @@ const datosJSON = JSON.stringify({
 
             if (capa === 'potencial') {
               puntosMostrar.forEach(function (c) {
-                var dot = L.circleMarker([c.lat, c.lon], { radius: esNacional ? 3.5 : 5, color: '#ffffff', weight: 1, fillColor: '#b89f82', fillOpacity: 0.55 });
-                dot.bindPopup('<div class="popup-cafe"><b>' + esc(c.nombre) + '</b><small>' + esc(c.zona || c.ciudadReal || c.ciudad) + '</small><br>Local existente · Ticket ×' + c.mkt.t.toFixed(2) + '</div>');
+                var dot = L.circleMarker([c.lat, c.lon], { radius: esNacional ? 3.5 : 5, color: '#ffffff', weight: 1, fillColor: '#9aa0a6', fillOpacity: 0.55 });
+                dot.bindPopup('<div class="popup-cafe"><b>' + esc(c.nombre) + '</b><small>' + esc(c.zona || c.ciudadReal || c.ciudad) + '</small><br>Café que ya existe</div>');
                 capaPuntosMercado.addLayer(dot);
               });
 
               zonasRec.forEach(function (z, idx) {
-                var colorPin = z.esEnDesarrollo ? '#e86a33' : '#1b7f5c';
+                var colorPin = z.esEnDesarrollo ? '#e37400' : '#188038';
                 if (!esNacional) {
                   capaOportunidadMercado.addLayer(L.circle([z.latitud, z.longitud], { radius: 350, color: colorPin, weight: 2, dashArray: '5, 5', fillColor: colorPin, fillOpacity: 0.14 }));
                 }
@@ -2890,13 +2976,13 @@ const datosJSON = JSON.stringify({
                 });
                 var markerOpp = L.marker([z.latitud, z.longitud], { icon: pinIcon }).bindPopup(
                   '<div class="popup-cafe" style="text-align:left;min-width:235px;">' +
-                    '<div style="font-size:.68rem;font-weight:800;color:' + colorPin + ';text-transform:uppercase;">★ #' + (idx + 1) + ' · ' + esc(z.tipoCorredor) + ' (' + z.score_potencial + ' pts)</div>' +
+                    '<div style="font-size:.78rem;font-weight:500;color:' + colorPin + ';">#' + (idx + 1) + ' · ' + esc(z.tipoCorredor) + ' · ' + fmt1(z.score_potencial) + ' de 20</div>' +
                     '<b style="text-align:left;margin-top:2px;">' + esc(z.corredor) + '</b>' +
-                    '<small style="display:block;color:#5c3d2e;margin-bottom:6px;">' + esc(z.plaza) + '</small>' +
-                    '• <b>Ecosistema (1.5 km):</b> ' + z.vecinos_1500m + ' café(s) de especialidad<br>' +
-                    '• <b>Competencia directa (350 m):</b> ' + z.vecinos_350m + ' local(es)<br>' +
-                    '• <b>Gasto promedio:</b> ' + esc(z.nivel_gasto) + ' (×' + z.indice_ticket + ')<br>' +
-                    '• <b>Perfil:</b> ' + esc(z.publico_objetivo) +
+                    '<small style="display:block;color:#5f6368;margin-bottom:6px;">' + esc(z.plaza) + '</small>' +
+                    '<b>' + z.vecinos_1500m + '</b> ' + plCafe(z.vecinos_1500m) + ' a menos de 1,5 km<br>' +
+                    '<b>' + z.vecinos_350m + '</b> ' + plLocal(z.vecinos_350m) + ' a menos de 350 m<br>' +
+                    'Gasto de la zona: ' + esc(z.nivel_gasto) + '<br>' +
+                    esc(z.publico_objetivo) +
                   '</div>'
                 );
                 capaOportunidadMercado.addLayer(markerOpp);
@@ -2909,8 +2995,8 @@ const datosJSON = JSON.stringify({
                 var perCapPunto = calcularPerCapita(cantZ, pobZ);
                 var colPunto = obtenerColorTendencia(capa, { promTicket: c.mkt.t, promOp: c.mkt.o, perCap: perCapPunto });
                 var dot = L.circleMarker([c.lat, c.lon], { radius: esNacional ? 5 : 7.5, color: '#ffffff', weight: 1.5, fillColor: colPunto.hex, fillOpacity: 0.95 });
-                var habHtml = perCapPunto ? '<br>👥 Zona: <b>1 c/ ' + perCapPunto.habPorCafe.toLocaleString('es-AR') + ' hab.</b>' : '';
-                dot.bindPopup('<div class="popup-cafe"><b>' + esc(c.nombre) + '</b><small>' + esc(c.zona || c.ciudadReal || c.ciudad) + '</small><br>💳 Ticket: <b>×' + c.mkt.t.toFixed(2) + '</b> (' + esc(c.mkt.g) + ')<br>🚶 Circulación: <b>' + esc(c.mkt.c || 'Media') + '</b> · Comp. 500m: <b>' + c.mkt.k + '</b>' + habHtml + '<div class="popup-acciones"><a href="/cafe/' + esc(c.slug) + '" class="popup-link">Ver ficha completa</a></div></div>');
+                var habHtml = perCapPunto ? '<br>1 café cada <b>' + perCapPunto.habPorCafe.toLocaleString('es-AR') + '</b> habitantes' : '';
+                dot.bindPopup('<div class="popup-cafe"><b>' + esc(c.nombre) + '</b><small>' + esc(c.zona || c.ciudadReal || c.ciudad) + '</small><br>Gasto: <b>' + esc(c.mkt.g) + '</b><br>Movimiento: <b>' + esc(c.mkt.c || 'Media') + '</b><br>' + c.mkt.k + ' ' + plCafe(c.mkt.k) + ' a menos de 500 m' + habHtml + '<div class="popup-acciones"><a href="/cafe/' + esc(c.slug) + '" class="popup-link">Ver ficha completa</a></div></div>');
                 capaPuntosMercado.addLayer(dot);
               });
             }
@@ -2927,26 +3013,26 @@ const datosJSON = JSON.stringify({
           if (capa === 'potencial') {
             resetBtn.classList.toggle('hidden', esNacional);
             $('mkt-zones-title').textContent = esNacional
-              ? 'Polos gastronómicos y zonas en desarrollo a nivel nacional'
-              : 'Polos gastronómicos y zonas en desarrollo en ' + etiquetaPlazaActual;
+              ? 'Mejores zonas para abrir en todo el país'
+              : 'Mejores zonas para abrir en ' + etiquetaPlazaActual;
             grid.className = 'mkt-opp-grid';
             grid.innerHTML = zonasRec.map(function (z, idx) {
               var claseCard = z.esEnDesarrollo ? 'mkt-opp-card en-desarrollo' : 'mkt-opp-card';
               return (
                 '<div class="' + claseCard + '">' +
                   '<div>' +
-                    '<div class="mkt-opp-badge">★ #' + (idx + 1) + ' · Puntaje ' + z.score_potencial + ' / 20</div>' +
+                    '<div class="mkt-opp-badge">#' + (idx + 1) + ' · ' + fmt1(z.score_potencial) + ' de 20</div>' +
                     '<div><span class="mkt-opp-tag">' + esc(z.tipoCorredor) + '</span></div>' +
                     '<div class="mkt-opp-title">' + esc(z.corredor) + '</div>' +
-                    '<div class="mkt-opp-sub">' + esc(z.plaza) + (z.direccionRef ? ' · Ref: ' + esc(z.direccionRef) : '') + '</div>' +
+                    '<div class="mkt-opp-sub">' + esc(z.plaza) + (z.direccionRef ? ', cerca de ' + esc(z.direccionRef) : '') + '</div>' +
                     '<ul class="mkt-opp-criteria">' +
-                      '<li>🏘️ <b>Ecosistema cercano (1.5 km):</b> ' + z.vecinos_1500m + ' cafetería(s) de especialidad activas</li>' +
-                      '<li>☕ <b>Saturación inmediata (350 m):</b> ' + z.vecinos_350m + ' local(es) en el radio directo</li>' +
-                      '<li>💳 <b>Poder de gasto del entorno:</b> ' + esc(z.nivel_gasto) + ' (ticket promedio ×' + z.indice_ticket + ')</li>' +
-                      '<li>🎯 <b>Dinámica de demanda:</b> ' + esc(z.publico_objetivo) + '</li>' +
+                      '<li><b>' + z.vecinos_1500m + '</b> ' + plCafe(z.vecinos_1500m) + ' de especialidad a menos de 1,5 km</li>' +
+                      '<li><b>' + z.vecinos_350m + '</b> ' + plLocal(z.vecinos_350m) + ' a menos de 350 m</li>' +
+                      '<li>Gasto de la zona: ' + esc(z.nivel_gasto) + '</li>' +
+                      '<li>' + esc(z.publico_objetivo) + '</li>' +
                     '</ul>' +
                   '</div>' +
-                  '<button type="button" class="mkt-opp-btn" onclick="cofiEnfocarOportunidad(' + idx + ')">Ver microzona en el mapa</button>' +
+                  '<button type="button" class="mkt-opp-btn" onclick="cofiEnfocarOportunidad(' + idx + ')">Ver en el mapa</button>' +
                 '</div>'
               );
             }).join('');
@@ -2956,23 +3042,23 @@ const datosJSON = JSON.stringify({
           grid.className = 'mkt-zones-grid';
           if (esNacional) {
             resetBtn.classList.add('hidden');
-            $('mkt-zones-title').textContent = 'Comparativa por Ciudad / Región (clic para ver barrios)';
+            $('mkt-zones-title').textContent = 'Cafés por región';
             grid.innerHTML = listaGrupos.map(function (g) {
-              var perCapLine = g.perCap ? '👥 1 café c/ ' + g.perCap.habPorCafe.toLocaleString('es-AR') + ' hab. <span>(' + g.perCap.cada100k + '/100k)</span>' : '👥 ' + g.n + ' cafeterías en la región';
-              return '<button type="button" class="mkt-zone-card" style="border-left-color:' + g.color + '" onclick="cofiSeleccionarCiudadMercado(\'' + esc(g.nombre) + '\')"><div class="mkt-zone-top"><span class="mkt-zone-name">' + esc(g.nombre.replace(' y Gran Buenos Aires', '')) + '</span><span class="mkt-zone-count">' + g.n + ' loc.</span></div><div class="mkt-zone-percap">' + perCapLine + '</div><div class="mkt-zone-stats"><span>💳 Ticket: <b>×' + g.promTicket.toFixed(2) + '</b></span><span>📈 Potencial: <b>' + g.promOp + ' pts</b></span></div></button>';
+              var perCapLine = g.perCap ? '1 café cada ' + g.perCap.habPorCafe.toLocaleString('es-AR') + ' habitantes' : g.n + ' cafés';
+              return '<button type="button" class="mkt-zone-card" style="border-left-color:' + g.color + '" onclick="cofiSeleccionarCiudadMercado(\'' + esc(g.nombre) + '\')"><div class="mkt-zone-top"><span class="mkt-zone-name">' + esc(g.nombre.replace(' y Gran Buenos Aires', '')) + '</span><span class="mkt-zone-count">' + g.n + ' ' + plLocal(g.n) + '</span></div><div class="mkt-zone-percap">' + perCapLine + '</div><div class="mkt-zone-stats"><span>Gasto ×' + fmt2(g.promTicket) + '</span><span>Potencial ' + fmt1(g.promOp) + '</span></div></button>';
             }).join('');
           } else {
             resetBtn.classList.remove('hidden');
-            $('mkt-zones-title').textContent = 'Barrios y Zonas en ' + ciu + ' (clic para enfocar)';
+            $('mkt-zones-title').textContent = 'Barrios de ' + ciu;
             var barriosMostrar = listaGrupos.filter(function (g) { return g.nombre !== 'Otras zonas'; });
             if (!barriosMostrar.length) {
-              grid.innerHTML = '<div style="font-size:.82rem;color:var(--coffee-500);">Esta región aún no tiene barrios subdivididos en la base.</div>';
+              grid.innerHTML = '<div style="font-size:.82rem;color:var(--coffee-500);">Todavía no cargamos barrios para esta región.</div>';
               return;
             }
             grid.innerHTML = barriosMostrar.map(function (g) {
               var activo = zon === g.nombre ? ' active' : '';
-              var perCapLine = g.perCap ? '👥 1 café c/ ' + g.perCap.habPorCafe.toLocaleString('es-AR') + ' hab. <span>(' + g.perCap.cada100k + '/100k)</span>' : '<span>Sin dato censal de barrio</span>';
-              return '<button type="button" class="mkt-zone-card' + activo + '" style="border-left-color:' + g.color + '" onclick="cofiSeleccionarZonaMercado(\'' + esc(g.nombre) + '\')"><div class="mkt-zone-top"><span class="mkt-zone-name">' + esc(g.nombre) + '</span><span class="mkt-zone-count">' + g.n + ' loc.</span></div><div class="mkt-zone-percap">' + perCapLine + '</div><div class="mkt-zone-stats"><span>💳 Ticket: <b>×' + g.promTicket.toFixed(2) + '</b></span><span>📈 Potencial: <b>' + g.promOp + ' pts</b></span></div></button>';
+              var perCapLine = g.perCap ? '1 café cada ' + g.perCap.habPorCafe.toLocaleString('es-AR') + ' habitantes' : '<span>Sin dato de población</span>';
+              return '<button type="button" class="mkt-zone-card' + activo + '" style="border-left-color:' + g.color + '" onclick="cofiSeleccionarZonaMercado(\'' + esc(g.nombre) + '\')"><div class="mkt-zone-top"><span class="mkt-zone-name">' + esc(g.nombre) + '</span><span class="mkt-zone-count">' + g.n + ' ' + plLocal(g.n) + '</span></div><div class="mkt-zone-percap">' + perCapLine + '</div><div class="mkt-zone-stats"><span>Gasto ×' + fmt2(g.promTicket) + '</span><span>Potencial ' + fmt1(g.promOp) + '</span></div></button>';
             }).join('');
           }
         };
@@ -3022,7 +3108,7 @@ const datosJSON = JSON.stringify({
           if (!m) return;
           markerActivoId = id;
           m.setStyle(Object.assign({}, ESTILO_ACTIVO));
-          haloActivo = L.circleMarker(m.getLatLng(), { radius: 22, weight: 0, fillColor: '#e86a33', fillOpacity: .3, interactive: false, className: 'cofi-halo' }).addTo(mapaCofiteca);
+          haloActivo = L.circleMarker(m.getLatLng(), { radius: 22, weight: 0, fillColor: '#1a73e8', fillOpacity: .3, interactive: false, className: 'cofi-halo' }).addTo(mapaCofiteca);
           if (m._map) m.bringToFront();
         }
 
@@ -3094,7 +3180,7 @@ const datosJSON = JSON.stringify({
           div.className = 'cafe-card' + (c.id === idDestacado ? ' destacada' : '');
           div.dataset.id = c.id;
 
-          var dist = c.dist !== undefined ? '<br><b>📍 ' + textoDistancia(c.dist) + '</b>' : '';
+          var dist = c.dist !== undefined ? '<br><b>' + textoDistancia(c.dist) + '</b>' : '';
           var ig = c.instagram ? '<a href="' + esc(c.instagram) + '" target="_blank" rel="noopener noreferrer">Instagram</a>' : '';
           var rank = rankMap.get(c.id);
           var badge = rank ? ' <span class="card-badge">#' + rank + ' top</span>' : '';
@@ -3121,7 +3207,7 @@ const datosJSON = JSON.stringify({
           if (!listaActual.length) {
             var empty = document.createElement('div');
             empty.className = 'msg-vacio';
-            empty.innerHTML = '<span class="emoji">☕</span><h3>Sin resultados</h3><p>Probá con menos filtros o buscá cerca tuyo.</p><button onclick="cofiUsarMiGPS()">Cerca de mi ubicación</button>';
+            empty.innerHTML = '<h3>Sin resultados</h3><p>Probá con menos filtros o buscá cerca tuyo.</p><button onclick="cofiUsarMiGPS()">Cerca de mí</button>';
             frag.appendChild(empty);
           } else {
             listaActual.slice(0, mostrados).forEach(function (c) { frag.appendChild(crearCard(c)); });
@@ -3176,7 +3262,7 @@ const datosJSON = JSON.stringify({
           var ciu = $('select-ciudad').value;
           var base = ciu === 'Todas' ? baseDatos : baseDatos.filter(function (c) { return c.ciudad === ciu; });
           var zonas = Array.from(new Set(base.map(function (c) { return c.zona; }))).filter(function (z) { return z && z !== '-' && z !== 'Sin Zona'; }).sort(function (a, b) { return a.localeCompare(b, 'es'); });
-          $('select-zona').innerHTML = '<option value="Todas">Zona / Barrio</option>' + zonas.map(function (z) { return '<option value="' + esc(z) + '">' + esc(z) + '</option>'; }).join('');
+          $('select-zona').innerHTML = '<option value="Todas">Barrio</option>' + zonas.map(function (z) { return '<option value="' + esc(z) + '">' + esc(z) + '</option>'; }).join('');
         };
 
         function filtrarDatos() {
@@ -3248,18 +3334,12 @@ const datosJSON = JSON.stringify({
 
         // ---------- Rankings ----------
         function getRankingColor(rank) {
-          if (!rank || isNaN(rank)) return '#34495e';
-          if (rank <= 3) return '#D4AF37';
-          if (rank <= 10) return '#E86A33';
-          if (rank <= 20) return '#009FBD';
-          if (rank <= 30) return '#8e44ad';
-          if (rank <= 40) return '#27ae60';
-          if (rank <= 50) return '#f39c12';
-          if (rank <= 60) return '#d35400';
-          if (rank <= 70) return '#c0392b';
-          if (rank <= 80) return '#16a085';
-          if (rank <= 90) return '#7f8c8d';
-          return '#2c3e50';
+          if (!rank || isNaN(rank)) return '#5f6368';
+          if (rank <= 3) return '#f9ab00';
+          if (rank <= 10) return '#ea4335';
+          if (rank <= 20) return '#1a73e8';
+          if (rank <= 50) return '#188038';
+          return '#5f6368';
         }
 
         function initMapaRanking() {
@@ -3274,7 +3354,7 @@ const datosJSON = JSON.stringify({
           var tipo = $('select-ranking-tipo').value;
           var data = rankingDatos[tipo] || [];
           var lugares = Array.from(new Set(data.map(function (c) { return c.lugar; }))).sort(function (a, b) { return a.localeCompare(b, 'es'); });
-          var texto = tipo === 'arg' ? 'Todas las Ciudades' : 'Todos los Países';
+          var texto = tipo === 'arg' ? 'Todas las ciudades' : 'Todos los Países';
           $('select-ranking-ciudad').innerHTML = '<option value="Todas">' + texto + '</option>' + lugares.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
         };
 
@@ -3287,7 +3367,7 @@ const datosJSON = JSON.stringify({
             var markers = filtrados.map(function (c) {
               var color = getRankingColor(c.rank);
               var icon = L.divIcon({
-                html: '<div style="background-color:' + color + '; color:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:800; border:2px solid white; box-shadow:0 3px 6px rgba(0,0,0,.3); font-size:13px; font-family:Inter,sans-serif;">' + esc(c.rank) + '</div>',
+                html: '<div style="background-color:' + color + '; color:white; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-weight:800; border:2px solid white; box-shadow:0 3px 6px rgba(0,0,0,.3); font-size:13px; font-family:Roboto,sans-serif;">' + esc(c.rank) + '</div>',
                 className: 'custom-ranking-icon', iconSize: [28, 28], iconAnchor: [14, 14]
               });
               var ig = c.ig ? '<div class="popup-acciones"><a href="' + esc(c.ig) + '" target="_blank" rel="noopener noreferrer" class="popup-btn">Instagram</a></div>' : '';
@@ -3329,7 +3409,7 @@ const datosJSON = JSON.stringify({
           var filtrados = tostadoresDatos.filter(function (t) { return ciudad === 'Todas' || t.ciudad === ciudad; });
           var cont = $('lista-tostadores');
           if (!filtrados.length) {
-            cont.innerHTML = '<p class="msg-vacio"><span class="emoji">🌱</span>Todavía no hay tostadores registrados en esta ciudad.</p>';
+            cont.innerHTML = '<p class="msg-vacio">Todavía no hay tostadores registrados en esta ciudad.</p>';
             return;
           }
           var frag = document.createDocumentFragment();
@@ -3342,7 +3422,7 @@ const datosJSON = JSON.stringify({
             if (t.tienda) botones += '<a href="' + esc(t.tienda) + '" target="_blank" rel="noopener noreferrer" class="btn-primary-mad" style="display:flex;">Tienda Online</a>';
             div.innerHTML =
               '<img src="' + esc(img) + '" class="tostador-img" width="400" height="200" loading="lazy" decoding="async" alt="' + esc(t.nombre) + '" onerror="this.onerror=null;this.src=\'' + IMG_FALLBACK + '\'">' +
-              '<div class="tostador-content"><div><h3>' + esc(t.nombre) + '</h3><p>📍 ' + esc(t.ciudad) + '</p></div><div>' + botones + '</div></div>';
+              '<div class="tostador-content"><div><h3>' + esc(t.nombre) + '</h3><p>' + esc(t.ciudad) + '</p></div><div>' + botones + '</div></div>';
             frag.appendChild(div);
           });
           cont.replaceChildren(frag);
@@ -3358,7 +3438,7 @@ const datosJSON = JSON.stringify({
 
           origen = { lat: lat, lon: lon, label: label };
           if (mapaCofiteca) {
-            markerOrigen = L.circleMarker([lat, lon], { radius: 9, color: '#1a0f0a', fillColor: '#fff', weight: 3, fillOpacity: 1 })
+            markerOrigen = L.circleMarker([lat, lon], { radius: 9, color: '#1a73e8', fillColor: '#fff', weight: 3, fillOpacity: 1 })
               .addTo(mapaCofiteca).bindPopup(esc(label)).openPopup();
           }
 
@@ -3370,7 +3450,7 @@ const datosJSON = JSON.stringify({
           document.querySelector('#vista-mapa .map-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
           var st = $('cofi-status');
-          st.innerHTML = '📍 Más cercanos a <b>' + esc(label) + '</b> · <a onclick="cofiFiltrarRadio(1)">1 km</a> · <a onclick="cofiFiltrarRadio(5)">5 km</a> · <a onclick="cofiFiltrarRadio(15)">15 km</a> · <a onclick="cofiFiltrarRadio(50)">50 km</a> · <a onclick="cofiQuitarOrigen()">Quitar</a>';
+          st.innerHTML = 'Más cercanos a <b>' + esc(label) + '</b> · <a onclick="cofiFiltrarRadio(1)">1 km</a> · <a onclick="cofiFiltrarRadio(5)">5 km</a> · <a onclick="cofiFiltrarRadio(15)">15 km</a> · <a onclick="cofiFiltrarRadio(50)">50 km</a> · <a onclick="cofiQuitarOrigen()">Quitar</a>';
           st.classList.remove('hidden');
           sincronizarURL();
         }
@@ -3381,7 +3461,7 @@ const datosJSON = JSON.stringify({
             .filter(function (c) { return c.dist <= km; }).sort(function (a, b) { return a.dist - b.dist; });
           setLista(dentro);
           dibujarMapa(dentro, false);
-          $('cofi-status').innerHTML = '📍 A menos de <b>' + km + ' km</b> de <b>' + esc(origen.label) + '</b> · <a onclick="cofiQuitarOrigen()">Quitar</a>';
+          $('cofi-status').innerHTML = 'A menos de <b>' + km + ' km</b> de <b>' + esc(origen.label) + '</b> · <a onclick="cofiQuitarOrigen()">Quitar</a>';
         };
 
         window.cofiUsarMiGPS = function () {
@@ -3397,7 +3477,7 @@ const datosJSON = JSON.stringify({
           ensureSwal().then(function () {
             Swal.fire({
               title: '¿Dónde estás?',
-              html: '<p style="font-size:.9rem;color:#5c3d2e;margin-bottom:15px;">Escribí tu calle y ciudad (Ej: Güemes, Mar del Plata)</p><input id="swal-autocomplete-input" class="swal-custom-input" placeholder="Escribir..." autocomplete="off"><div id="autocomplete-results" style="text-align:left;margin-top:10px;max-height:200px;overflow-y:auto;"></div>',
+              html: '<p style="font-size:.9rem;color:#5f6368;margin-bottom:15px;">Escribí tu calle y ciudad, por ejemplo: Güemes, Mar del Plata</p><input id="swal-autocomplete-input" class="swal-custom-input" placeholder="Escribir..." autocomplete="off"><div id="autocomplete-results" style="text-align:left;margin-top:10px;max-height:200px;overflow-y:auto;"></div>',
               showConfirmButton: false, showCancelButton: true, cancelButtonText: 'Cerrar',
               customClass: { popup: 'swal-custom-popup', cancelButton: 'swal-custom-btn-cancel' },
               didOpen: function () {
@@ -3409,7 +3489,7 @@ const datosJSON = JSON.stringify({
                   clearTimeout(timeout);
                   var val = input.value.trim();
                   if (val.length < 4) { resultsContainer.innerHTML = ''; return; }
-                  resultsContainer.innerHTML = '<div style="padding:10px;color:#1a0f0a;font-weight:bold;text-align:center;">Buscando...</div>';
+                  resultsContainer.innerHTML = '<div style="padding:10px;color:#202124;font-weight:bold;text-align:center;">Buscando...</div>';
                   timeout = setTimeout(function () {
                     var miId = ++solicitudId;
                     fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(val) + '&countrycodes=ar&addressdetails=1&limit=6')
@@ -3425,8 +3505,8 @@ const datosJSON = JSON.stringify({
                           if (localidad) partes.push(localidad);
                           var nombreStr = partes.length ? partes.join(', ') : item.display_name.split(',').slice(0, 3).join(', ');
                           var btn = document.createElement('button');
-                          btn.style.cssText = 'width:100%;text-align:left;background:rgba(255,255,255,.7);color:#1a0f0a;border:1px solid rgba(196,167,125,.5);padding:12px;border-radius:6px;cursor:pointer;margin-bottom:8px;font-family:Inter,sans-serif;font-size:.9rem;';
-                          btn.innerHTML = '📍 <b>' + esc(nombreStr) + '</b>';
+                          btn.style.cssText = 'width:100%;text-align:left;background:rgba(255,255,255,.7);color:#202124;border:1px solid #dadce0;padding:12px;border-radius:6px;cursor:pointer;margin-bottom:8px;font-family:Roboto,sans-serif;font-size:.9rem;';
+                          btn.innerHTML = '<b>' + esc(nombreStr) + '</b>';
                           btn.onclick = function () { Swal.close(); cofiProcesarOrigen(parseFloat(item.lat), parseFloat(item.lon), nombreStr); };
                           resultsContainer.appendChild(btn);
                         });
@@ -3477,9 +3557,9 @@ const datosJSON = JSON.stringify({
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: new URLSearchParams(datosForm)
           }).then(function () {
-            Swal.fire({ title: 'Enviado', text: 'Tu solicitud fue recibida.', icon: 'success', customClass: { popup: 'swal-custom-popup', confirmButton: 'swal-custom-btn-confirm' } });
+            Swal.fire({ title: 'Enviado', text: 'Recibimos tu mensaje.', icon: 'success', customClass: { popup: 'swal-custom-popup', confirmButton: 'swal-custom-btn-confirm' } });
           }).catch(function () {
-            Swal.fire({ title: 'Error', text: 'Problemas de conexión con el servidor.', icon: 'error', customClass: { popup: 'swal-custom-popup', confirmButton: 'swal-custom-btn-confirm' } });
+            Swal.fire({ title: 'Error', text: 'No se pudo enviar. Probá de nuevo en un rato.', icon: 'error', customClass: { popup: 'swal-custom-popup', confirmButton: 'swal-custom-btn-confirm' } });
           });
         };
 
@@ -3497,15 +3577,15 @@ const datosJSON = JSON.stringify({
         // 1. ARRANQUE INMEDIATO DE LA UI
         var ciudades = Array.from(new Set(baseDatos.map(function (c) { return c.ciudad; }))).sort(function (a, b) { return a.localeCompare(b, 'es'); });
         var opcionesCiudades = ciudades.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
-        $('select-ciudad').innerHTML = '<option value="Todas">Región / Ciudad</option>' + opcionesCiudades;
-        $('select-mercado-ciudad').innerHTML = '<option value="Todas">Todo el país (Región / Ciudad)</option>' + opcionesCiudades;
+        $('select-ciudad').innerHTML = '<option value="Todas">Ciudad o región</option>' + opcionesCiudades;
+        $('select-mercado-ciudad').innerHTML = '<option value="Todas">Todo el país</option>' + opcionesCiudades;
 
         var listaProvinciasOrdenadas = Object.keys(POB_PROVINCIAS_RAW);
-        $('select-datos-provincia').innerHTML = '<option value="Todas">Todo Argentina (24 Jurisdicciones)</option>' +
+        $('select-datos-provincia').innerHTML = '<option value="Todas">Todo el país</option>' +
           listaProvinciasOrdenadas.map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
 
         var ciudadesTost = Array.from(new Set(tostadoresDatos.map(function (t) { return t.ciudad; }))).sort(function (a, b) { return a.localeCompare(b, 'es'); });
-        $('select-ciudad-tostadores').innerHTML = '<option value="Todas">Todas las Ciudades</option>' + ciudadesTost.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+        $('select-ciudad-tostadores').innerHTML = '<option value="Todas">Todas las ciudades</option>' + ciudadesTost.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
 
         var GRANDES = ['CABA y Gran Buenos Aires', 'Córdoba', 'Mar del Plata', 'Mendoza', 'La Plata'];
         $('quick-chips').innerHTML = GRANDES
