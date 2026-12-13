@@ -127,7 +127,6 @@ const datosJSON = JSON.stringify({
       --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --transition: 0.2s cubic-bezier(.4,0,.2,1);
     }
-
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     html, body {
@@ -165,7 +164,7 @@ const datosJSON = JSON.stringify({
       padding: 2px 0;
     }
     .nav-logo-svg {
-      height: 36px;
+      height: 34px;
       width: auto;
       display: block;
     }
@@ -189,7 +188,7 @@ const datosJSON = JSON.stringify({
     }
     @media (max-width: 600px) {
       .nav-bar { padding: .6rem .9rem; }
-      .nav-logo-svg { height: 28px; }
+      .nav-logo-svg { height: 27px; }
       .nav-right { gap: .5rem; }
       .nav-actions { gap: .35rem; }
       .nav-action-link { font-size: .76rem; padding: 6px 11px; }
@@ -216,7 +215,7 @@ const datosJSON = JSON.stringify({
       .data-real-container { padding: 0 .75rem; margin-bottom: 2rem; }
     }
 
-    /* ===== Cuadros de métricas laterales (más centrados, con fuerza e identidad) ===== */
+    /* ===== Cuadros de métricas laterales ===== */
     .metrics-sidebar {
       padding: 1rem;
       display: flex;
@@ -307,7 +306,7 @@ const datosJSON = JSON.stringify({
     }
     @media (max-width: 600px) { .data-header h1 { font-size: 1.35rem; } }
 
-    /* ===== Pestañas diferenciadas: Exploración (Mapa, Rankings, Tostadores) vs Análisis (Mercado, Datos, Importaciones) ===== */
+    /* ===== Pestañas diferenciadas ===== */
     .view-tabs {
       display: flex;
       gap: 8px;
@@ -338,7 +337,6 @@ const datosJSON = JSON.stringify({
     @media (max-width: 680px) {
       .view-tab-btn { padding: 8px 6px; font-size: .78rem; min-height: 38px; }
     }
-
     /* Grupo 1: Mapa, Rankings, Tostadores (Identidad Rojo Cofiteca) */
     .view-tab-btn.tab-explore {
       background: #fff4f2;
@@ -355,8 +353,7 @@ const datosJSON = JSON.stringify({
       border-color: var(--accent);
       box-shadow: 0 3px 10px rgba(230, 35, 20, .28);
     }
-
-    /* Grupo 2: Mercado, Datos, Importaciones (Identidad Café Espresso / Terracota Oscuro) */
+    /* Grupo 2: Mercado, Datos, Importaciones (Identidad Café Espresso) */
     .view-tab-btn.tab-analytics {
       background: #efe7df;
       border: 1.5px solid #cbb9a9;
@@ -376,7 +373,6 @@ const datosJSON = JSON.stringify({
 
     .buscador-ui { padding: 1.3rem 1.8rem 1.8rem; }
     @media (max-width: 600px) { .buscador-ui { padding: .95rem .85rem 1.25rem; } }
-
     .recientes-wrap { margin-bottom: 1rem; }
     .recientes-label { font-size: .8rem; font-weight: 700; color: var(--coffee-500); margin-bottom: .5rem; }
     .recientes-list { display: flex; gap: .6rem; overflow-x: auto; padding-bottom: .4rem; -webkit-overflow-scrolling: touch; }
@@ -468,7 +464,6 @@ const datosJSON = JSON.stringify({
       box-shadow: 0 2px 8px rgba(230, 35, 20, .25);
     }
     .btn-primary-mad:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
     .quick-chips { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .9rem; }
     .quick-chip, .filter-pill {
       padding: 8px 14px;
@@ -576,16 +571,16 @@ const datosJSON = JSON.stringify({
     /* ===== Vista Mercado & Datos (KPIs) ===== */
     .mkt-kpis {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: .85rem;
       margin-bottom: 1.1rem;
     }
-    @media (max-width: 900px) { .mkt-kpis { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .mkt-kpis { grid-template-columns: 1fr; } }
     .mkt-kpi-card {
       background: #ffffff;
       border: 1.5px solid var(--tan-500);
       border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
+      padding: 1rem 1.15rem;
       display: flex;
       flex-direction: column;
       gap: .35rem;
@@ -621,16 +616,6 @@ const datosJSON = JSON.stringify({
     }
     .mkt-bar-fill { height: 100%; border-radius: 999px; transition: width .35s ease, background-color .35s ease; }
     .mkt-kpi-sub { font-size: .8rem; color: var(--coffee-700); line-height: 1.4; }
-    .behave-pills { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0; }
-    .behave-pill {
-      font-size: .72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--bi-soft);
-      color: var(--bi-accent);
-      border: 1px solid var(--bi-border);
-    }
 
     /* ===== Desafío Ruta de Cafés (Pestaña Datos) ===== */
     .datos-challenge-card {
@@ -726,7 +711,6 @@ const datosJSON = JSON.stringify({
       color: var(--coffee-700);
       margin-left: 6px;
     }
-
     .mkt-legend {
       position: absolute;
       bottom: 14px;
@@ -750,7 +734,6 @@ const datosJSON = JSON.stringify({
       border: 1.5px solid white;
       box-shadow: 0 0 0 1px rgba(31, 25, 22, .25);
     }
-
     .mkt-section-head {
       display: flex;
       justify-content: space-between;
@@ -778,7 +761,7 @@ const datosJSON = JSON.stringify({
     }
     .mkt-reset-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
 
-    /* Tarjetas de oportunidades y economía conductual */
+    /* Tarjetas de oportunidades */
     .mkt-opp-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(285px, 100%), 1fr));
@@ -819,26 +802,12 @@ const datosJSON = JSON.stringify({
       border-top: 1px solid var(--cream-200);
       display: flex;
       flex-direction: column;
-      gap: .5rem;
+      gap: .45rem;
       font-size: .82rem;
       color: var(--coffee-700);
       line-height: 1.45;
     }
     .mkt-opp-criteria li b { color: var(--coffee-900); }
-    .mkt-opp-behave-box {
-      background: var(--bi-soft);
-      border: 1px solid var(--bi-border);
-      border-radius: 8px;
-      padding: .55rem .7rem;
-      margin-top: .15rem;
-    }
-    .mkt-opp-behave-title {
-      font-size: .74rem;
-      font-weight: 800;
-      color: var(--bi-accent);
-      display: block;
-      margin-bottom: 2px;
-    }
     .mkt-opp-btn {
       width: 100%;
       padding: 10px 14px;
@@ -854,7 +823,6 @@ const datosJSON = JSON.stringify({
     .mkt-opp-btn:hover { background: #c41c0f; }
     .mkt-opp-card.en-desarrollo .mkt-opp-btn { background: #ff6d00; }
     .mkt-opp-card.en-desarrollo .mkt-opp-btn:hover { background: #d95300; }
-
     .mkt-zones-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr));
@@ -887,7 +855,6 @@ const datosJSON = JSON.stringify({
       color: var(--accent);
       white-space: nowrap;
     }
-    .mkt-zone-percap { font-size: .8rem; font-weight: 700; color: var(--bi-accent); }
     .mkt-zone-stats {
       display: flex;
       justify-content: space-between;
@@ -1100,12 +1067,10 @@ const datosJSON = JSON.stringify({
   </div>
   <div class="nav-right">
     <a href="/" class="nav-logo-link" aria-label="Cofiteca">
-      <!-- Logo oficial Cofiteca ajustado con proporciones exactas -->
-      <svg class="nav-logo-svg" viewBox="0 0 492 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cofiteca">
-        <!-- c con rulo inferior -->
-        <path d="M72 48C64 38 51 33 38 36C21 40 11 56 14 73C17 90 33 101 50 98C60 96 67 90 71 82" stroke="#E62314" stroke-width="15.5" stroke-linecap="round"/>
-        <path d="M40 83C30 85 25 94 27 104C29 114 39 119 49 116C57 114 61 107 59 99" stroke="#E62314" stroke-width="14.5" stroke-linecap="round"/>
-        <circle cx="67" cy="122" r="8.5" fill="#E62314"/>
+      <!-- Logo Cofiteca con C inicial limpia sin corte -->
+      <svg class="nav-logo-svg" viewBox="0 0 492 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cofiteca">
+        <!-- c limpia -->
+        <path d="M72 48C65 39 55 35 44 36C28 38 17 52 18 68C19 85 32 98 49 97C59 96 67 91 72 84" stroke="#E62314" stroke-width="15.5" stroke-linecap="round"/>
         <!-- o como grano de café -->
         <circle cx="118" cy="68" r="28" stroke="#E62314" stroke-width="15.5"/>
         <path d="M121 41C111 55 126 81 116 95" stroke="#E62314" stroke-width="11" stroke-linecap="round"/>
@@ -1154,11 +1119,9 @@ const datosJSON = JSON.stringify({
     <div class="data-header">
       <h1>Mapa Cofiteca</h1>
       <div class="view-tabs">
-        <!-- Botones de exploración en Rojo Cofiteca -->
         <button class="view-tab-btn tab-explore active" onclick="cofiSwitchTab('mapa')" id="btn-tab-mapa">Mapa</button>
         <button class="view-tab-btn tab-explore" onclick="cofiSwitchTab('ranking')" id="btn-tab-ranking">Rankings</button>
         <button class="view-tab-btn tab-explore" onclick="cofiSwitchTab('tostadores')" id="btn-tab-tostadores">Tostadores</button>
-        <!-- Botones de análisis en Espresso / Terracota oscuro -->
         <button class="view-tab-btn tab-analytics" onclick="cofiSwitchTab('mercado')" id="btn-tab-mercado">Mercado</button>
         <button class="view-tab-btn tab-analytics" onclick="cofiSwitchTab('datos')" id="btn-tab-datos">Datos</button>
         <button class="view-tab-btn tab-analytics" onclick="cofiSwitchTab('importaciones')" id="btn-tab-importaciones">Importaciones</button>
@@ -1216,7 +1179,7 @@ const datosJSON = JSON.stringify({
       <div id="lista-tostadores" class="tostadores-grid"></div>
     </div>
 
-    <!-- Vista Mercado (sin filtro por barrio ni cafés por habitante; con Economía Conductual) -->
+    <!-- Vista Mercado -->
     <div class="buscador-ui hidden" id="vista-mercado">
       <div class="search-controls cols-2">
         <select id="select-mercado-ciudad" class="input-moderno" onchange="cofiRenderMercado(true)">
@@ -1227,14 +1190,11 @@ const datosJSON = JSON.stringify({
           <option value="ticket">Nivel de gasto</option>
         </select>
       </div>
-
       <div class="mkt-kpis" id="mkt-kpis"></div>
-
       <div class="map-wrapper mercado-map-box">
         <div id="mercado-map"></div>
         <div class="mkt-legend" id="mkt-legend"></div>
       </div>
-
       <div class="mkt-section-head">
         <h2 class="mkt-section-title" id="mkt-zones-title">Mejores zonas para abrir un café</h2>
         <button type="button" class="mkt-reset-btn hidden" id="mkt-reset-btn" onclick="cofiResetMercado()">← Ver todo el país</button>
@@ -1252,16 +1212,12 @@ const datosJSON = JSON.stringify({
           <option value="Todas">Toda la provincia</option>
         </select>
       </div>
-
       <div class="datos-challenge-card" id="datos-challenge-box"></div>
-
-      <div class="mkt-kpis" id="datos-kpis" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));"></div>
-
+      <div class="mkt-kpis" id="datos-kpis"></div>
       <div class="mkt-section-head">
         <h2 class="mkt-section-title" id="datos-table-title">Cafés por provincia</h2>
         <button type="button" class="mkt-reset-btn hidden" id="datos-reset-btn" onclick="cofiResetDatos()">← Todo el país</button>
       </div>
-
       <div class="datos-table-wrap" id="datos-table-wrap"></div>
     </div>
 
@@ -1279,7 +1235,6 @@ const datosJSON = JSON.stringify({
           <button type="button" class="filter-pill" data-seg="COM" onclick="cofiFiltrarImportaciones('COM', this)">Comercial</button>
         </div>
       </div>
-
       <p class="nota-simple">Especialidad: desde USD 7 por kilo. Micro-lotes: desde USD 10,50. Comercial: menos de USD 7.</p>
       <div class="mkt-kpis" id="imp-kpis" style="grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));"></div>
       <div class="datos-table-wrap" id="imp-table-wrap"></div>
@@ -1334,6 +1289,7 @@ const datosJSON = JSON.stringify({
         mkt: mercadoLista[idx] || { t: 1.08, g: 'Medio-Alto', o: 10.5, k: 2, c: 'Media', a: 18 }
       };
     });
+
     baseDatos.forEach(function (c) {
       c._q = norm([c.nombre, c.ubicacion, c.zona, c.ciudadReal, c.ciudad].join(' '));
     });
@@ -1869,6 +1825,7 @@ const datosJSON = JSON.stringify({
         }
         municipio = c.ciudadReal || c.zona || provincia;
       }
+
       return {
         provincia: provincia,
         municipio: (municipio && municipio !== '-' && municipio !== 'Sin Zona') ? municipio : provincia,
@@ -1948,7 +1905,6 @@ const datosJSON = JSON.stringify({
     var mapaMercado = null, capaPuntosMercado = null, capaOportunidadMercado = null;
     var marcadoresOppPorIdx = [];
     var tostadoresRenderizados = false, rankingIniciado = false, mercadoIniciado = false;
-
     var markersPorId = new Map();
     var idsEnMapa = new Set();
     var marcadoresActuales = [];
@@ -1960,15 +1916,29 @@ const datosJSON = JSON.stringify({
     var busquedaActiva = false;
     var estiloBase = function (id) { return (busquedaActiva && idsEnLista.has(id)) ? ESTILO_BUSQUEDA : ESTILO_BASE; };
 
+    // ---------- Capa base gratuita garantizada (OpenFreeMap + OpenStreetMap) ----------
     function agregarCapaBase(map) {
       if (typeof L.maplibreGL === 'function' && typeof maplibregl !== 'undefined') {
         try {
-          L.maplibreGL({ style: ESTILO_MAPA, attribution: ATRIBUCION }).addTo(map);
+          var glLayer = L.maplibreGL({ style: ESTILO_MAPA, attribution: ATRIBUCION }).addTo(map);
+          var glMap = glLayer.getMaplibreMap ? glLayer.getMaplibreMap() : null;
+          if (glMap && typeof glMap.on === 'function') {
+            glMap.on('error', function () {
+              if (!map._osmFallbackAdded) {
+                map._osmFallbackAdded = true;
+                try { map.removeLayer(glLayer); } catch (e) {}
+                L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                  attribution: '© OpenStreetMap contributors',
+                  maxZoom: 19
+                }).addTo(map);
+              }
+            });
+          }
           return;
         } catch (e) {}
       }
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: ATRIBUCION,
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
         maxZoom: 19
       }).addTo(map);
     }
@@ -2133,7 +2103,7 @@ const datosJSON = JSON.stringify({
       sincronizarURL();
     };
 
-    // ---------- Pestaña DATOS (sin Cadenas, sin Cada 100 mil hab., columna Cafés) ----------
+    // ---------- Pestaña DATOS ----------
     function calcularPerCapita(nLocales, poblacion) {
       if (!poblacion || poblacion <= 0 || nLocales <= 0) return null;
       return {
@@ -2215,9 +2185,9 @@ const datosJSON = JSON.stringify({
           marcasUnicasMap.set(c.marcaKey, c.nombre);
         }
       });
+
       var totalLocales = filtrados.length;
       var totalMarcasUnicas = marcasUnicasMap.size;
-
       var lugarLabel = 'todo el país';
       if (prov !== 'Todas') {
         if (sub === 'Todas') lugarLabel = prov;
@@ -2259,7 +2229,6 @@ const datosJSON = JSON.stringify({
         ? 'Población: ' + pcSel.poblacion.toLocaleString('es-AR') + ' (Censo 2022)'
         : 'Elegí una ciudad o barrio para ver este dato.';
 
-      // Solo 2 tarjetas KPI limpias (eliminada la tarjeta de Cadenas)
       $('datos-kpis').innerHTML =
         '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Locales y cafés</span><span class="mkt-kpi-val">' + totalLocales.toLocaleString('es-AR') + ' <small>locales · ' + totalMarcasUnicas.toLocaleString('es-AR') + ' cafés distintos</small></span><span class="mkt-kpi-sub">Total de direcciones activas en ' + esc(lugarLabel) + '</span></div>' +
         '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Cafés por habitante · ' + esc(lugarLabel) + '</span><span class="mkt-kpi-val">' + kpiHabitantesHtml + '</span><span class="mkt-kpi-sub">' + esc(subHabitantesHtml) + '</span></div>';
@@ -2476,7 +2445,7 @@ const datosJSON = JSON.stringify({
         '</table>';
     };
 
-    // ---------- Datos Macroeconómicos (PARA ANÁLISIS DE ZONAS EN MERCADO) ----------
+    // ---------- Datos Macroeconómicos (SOLO uso interno para ponderar zonas en Mercado) ----------
     var ECONOMIA_DEPTOS_RAW = {
       "CABA|CABA": [828193, 38493, 4.65, 18.84, 7005, 2.2],
       "Buenos Aires|General Pueyrredón": [122837, 8088, 6.58, 5.69, 3779, 32.1],
@@ -2600,37 +2569,7 @@ const datosJSON = JSON.stringify({
       return null;
     }
 
-    // ---------- Motor de Economía Conductual + Evaluación Zonal ----------
-    function diagnosticarEconomiaConductual(nLocales, promTicket, pctOficinas, estacionalidad, esTuristica, pobZ) {
-      // 1. Formato recomendado según fricción, recurrencia y tipo de flujo
-      if (pctOficinas >= 11 || nLocales >= 25) {
-        return {
-          formato: 'Café de Alto Tránsito (Fricción Cero)',
-          sesgos: ['Sesgo de Manada', 'Sistema 1', 'Take-away ágil'],
-          explicacion: 'Flujo peatonal corporativo y estudiantil; alta recurrencia diaria de paso rápido.'
-        };
-      }
-      if (esTuristica || estacionalidad >= 28 || promTicket >= 1.28) {
-        return {
-          formato: 'Experiencia de Destino (Salón & Ritual)',
-          sesgos: ['Prueba Social', 'Efecto Anclaje', 'Consumo Hedónico'],
-          explicacion: 'Ticket impulsado por paseo, ocio y turismo; conviene priorizar salón cómodo, carta de autor y venta de granos.'
-        };
-      }
-      if (nLocales >= 3 && nLocales <= 12) {
-        return {
-          formato: 'Híbrido: Paso Rápido + Estadía Corta',
-          sesgos: ['Hábito de Cercanía', 'Reciprocidad', 'Comunidad'],
-          explicacion: 'Corredor en expansión con equilibrio entre vecinos habituales y consumo de fin de semana.'
-        };
-      }
-      return {
-        formato: 'Café de Proximidad Barrial (Fidelización)',
-        sesgos: ['Efecto Mera Exposición', 'Ancla de Rutina'],
-        explicacion: 'Demanda residencial estable: el éxito depende de la recurrencia semanal y el vínculo directo con el vecino.'
-      };
-    }
-
+    // ---------- Evaluación Zonal (sin etiquetas teóricas) ----------
     function obtenerNucleoComercialZona(ciudad, zona) {
       var delBarrio = baseDatos.filter(function (x) {
         return x.ciudad === ciudad && x.zona === zona;
@@ -2710,7 +2649,6 @@ const datosJSON = JSON.stringify({
 
         var pobZ = POB_ZONAS.get(norm(g.corredor)) || POB_REGIONES.get(norm(g.ciudad)) || 65000;
         var perCap = calcularPerCapita(n, pobZ);
-
         var esEnDesarrollo = (n >= 2 && n <= 8) || (perCap && perCap.habPorCafe >= 8500 && n >= 1);
         var tipoCorredor = esEnDesarrollo ? 'Zona en crecimiento' : 'Polo consolidado';
 
@@ -2721,9 +2659,17 @@ const datosJSON = JSON.stringify({
         var bonoDemandaDiurna = pctOficinas >= 12 ? 1.4 : (pctOficinas >= 8 ? 0.8 : 0.2);
         var ajusteEstacional = estacionalidad > 45 ? -0.9 : (estacionalidad <= 8 ? 0.5 : 0);
 
-        var esTuristica = /(pinamar|carilo|gesell|bariloche|angostura|san martin de los andes|ushuaia|calafate|iguazu|cafayate|carlos paz|calamuchita|merlo|chapadmalal|playa grande|alem|base naval|guemes|mendoza|salta|jujuy)/.test(norm(g.ciudad + ' ' + (rep.ciudadReal || '') + ' ' + g.corredor));
-
-        var conductual = diagnosticarEconomiaConductual(n, promTicket, pctOficinas, estacionalidad, esTuristica, pobZ);
+        // Justificación basada únicamente en los datos de entorno
+        var motivoDato = '';
+        if (pctOficinas >= 11) {
+          motivoDato = 'Fuerte flujo peatonal diario por concentración laboral y comercial.';
+        } else if (estacionalidad >= 35) {
+          motivoDato = 'Alto movimiento en temporada y fines de semana; conviene estructura ágil en meses bajos.';
+        } else if (esEnDesarrollo) {
+          motivoDato = 'Corredor con demanda activa y baja saturación actual de cafeterías de especialidad.';
+        } else {
+          motivoDato = 'Polo gastronómico con público habitual; requiere diferenciación de propuesta.';
+        }
 
         var bonoOferta = esEnDesarrollo ? 2.4 : (n <= 22 ? 1.3 : 0.4);
         var penalizacionSaturacion = n > 35 ? (n - 35) * 0.12 : 0;
@@ -2741,7 +2687,7 @@ const datosJSON = JSON.stringify({
           locales_zona: n,
           nivel_gasto: nivelGasto,
           indice_ticket: promTicket,
-          conductual: conductual,
+          motivo: motivoDato,
           claveUnica: esNacional ? norm(g.ciudad) : norm(g.corredor)
         };
       }).sort(function (a, b) { return b.score_potencial - a.score_potencial; });
@@ -2851,19 +2797,10 @@ const datosJSON = JSON.stringify({
       var agg = resumirGrupoMercado(scopeItems.length ? scopeItems : baseDatos);
       var colorKpiTicket = obtenerColorTendencia('ticket', agg);
       var colorKpiPot = obtenerColorTendencia('potencial', agg);
-
       var pctTicket = Math.min(100, Math.round(((agg.promTicket - 0.8) / 0.7) * 100));
       var pctPot = Math.min(100, Math.round((agg.promOp / 20) * 100));
 
-      // Diagnóstico conductual agregado de la selección
-      var repScope = scopeItems[0] || baseDatos[0];
-      var econScope = !esNacional && repScope ? buscarEconomiaDepto(repScope.geo.provincia, repScope.geo.municipio) : null;
-      var pctOfScope = econScope ? econScope[3] : (esNacional ? 12.5 : 6.5);
-      var estScope = econScope ? econScope[5] : 10.0;
-      var esTurScope = !esNacional && /(mar del plata|pinamar|bariloche|salta|jujuy|mendoza|neuquen|chubut)/.test(norm(ciu));
-      var diagScope = diagnosticarEconomiaConductual(agg.n, agg.promTicket, pctOfScope, estScope, esTurScope, 150000);
-
-      // 3 Tarjetas KPI: Nivel de gasto, Potencial para abrir y Economía Conductual
+      // Solo 2 tarjetas KPI: Nivel de gasto y Potencial para abrir
       $('mkt-kpis').innerHTML =
         '<div class="mkt-kpi-card">' +
           '<span class="mkt-kpi-lbl">Nivel de gasto</span>' +
@@ -2876,12 +2813,6 @@ const datosJSON = JSON.stringify({
           '<span class="mkt-kpi-val">' + fmt1(agg.promOp) + ' de 20 <small>' + agg.n + ' ' + plLocal(agg.n) + '</small></span>' +
           '<div class="mkt-bar-bg"><div class="mkt-bar-fill" style="width:' + pctPot + '%;background:' + colorKpiPot.hex + '"></div></div>' +
           '<span class="mkt-kpi-sub">' + (agg.promOp >= 11 ? 'Zonas con alta oportunidad comercial.' : 'Mercado competitivo; conviene diferenciarse por formato.') + '</span>' +
-        '</div>' +
-        '<div class="mkt-kpi-card">' +
-          '<span class="mkt-kpi-lbl">Economía Conductual</span>' +
-          '<span class="mkt-kpi-val" style="font-size:1.08rem;">' + esc(diagScope.formato) + '</span>' +
-          '<div class="behave-pills">' + diagScope.sesgos.map(function (s) { return '<span class="behave-pill">' + esc(s) + '</span>'; }).join('') + '</div>' +
-          '<span class="mkt-kpi-sub">' + esc(diagScope.explicacion) + '</span>' +
         '</div>';
 
       var etiquetaPlazaActual = esNacional ? 'Todo el país' : ciu;
@@ -2905,8 +2836,7 @@ const datosJSON = JSON.stringify({
         var nombre = entry[0], items = entry[1];
         var st = resumirGrupoMercado(items);
         var col = obtenerColorTendencia(capa === 'potencial' ? 'ticket' : capa, st);
-        var diagG = diagnosticarEconomiaConductual(st.n, st.promTicket, pctOfScope, estScope, esTurScope, 80000);
-        return Object.assign({ nombre: nombre, color: col.hex, formato: diagG.formato }, st);
+        return Object.assign({ nombre: nombre, color: col.hex }, st);
       }).sort(function (a, b) { return b.n - a.n; });
 
       var zonasRec = obtenerZonasRecomendadasDinamicas(ciu);
@@ -2934,15 +2864,12 @@ const datosJSON = JSON.stringify({
               className: 'custom-opp-pin', iconSize: [30, 30], iconAnchor: [15, 15]
             });
             var markerOpp = L.marker([z.latitud, z.longitud], { icon: pinIcon }).bindPopup(
-              '<div class="popup-cafe" style="text-align:left;min-width:245px;">' +
+              '<div class="popup-cafe" style="text-align:left;min-width:230px;">' +
                 '<div style="font-size:.78rem;font-weight:800;color:' + colorPin + ';">#' + (idx + 1) + ' · ' + esc(z.tipoCorredor) + ' · ' + fmt1(z.score_potencial) + ' de 20</div>' +
                 '<b style="text-align:left;margin-top:2px;font-size:1rem;">' + esc(z.corredor) + '</b>' +
                 '<small style="display:block;color:#736259;margin-bottom:6px;">' + esc(z.plaza) + '</small>' +
                 '<b>' + z.locales_zona + '</b> ' + plCafe(z.locales_zona) + ' de especialidad · Gasto <b>' + esc(z.nivel_gasto) + '</b><br>' +
-                '<div style="margin-top:6px;padding:6px 8px;background:#f7ebe4;border-radius:6px;font-size:.78rem;color:#2e2520;">' +
-                  '<b style="color:#b8441e;font-size:.75rem;margin-bottom:2px;">Recomendación Conductual:</b>' +
-                  esc(z.conductual.formato) + ' — ' + esc(z.conductual.explicacion) +
-                '</div>' +
+                '<span style="display:block;margin-top:5px;font-size:.78rem;color:#4a3d36;">' + esc(z.motivo) + '</span>' +
               '</div>'
             );
             capaOportunidadMercado.addLayer(markerOpp);
@@ -2986,10 +2913,7 @@ const datosJSON = JSON.stringify({
                 '<ul class="mkt-opp-criteria">' +
                   '<li><b>' + z.locales_zona + '</b> ' + plCafe(z.locales_zona) + ' de especialidad en la zona</li>' +
                   '<li>Gasto promedio: <b>' + esc(z.nivel_gasto) + '</b> (×' + fmt2(z.indice_ticket) + ')</li>' +
-                  '<li class="mkt-opp-behave-box">' +
-                    '<span class="mkt-opp-behave-title">' + esc(z.conductual.formato) + '</span>' +
-                    esc(z.conductual.explicacion) +
-                  '</li>' +
+                  '<li>' + esc(z.motivo) + '</li>' +
                 '</ul>' +
               '</div>' +
               '<button type="button" class="mkt-opp-btn" onclick="cofiEnfocarOportunidad(' + idx + ')">Ver en el mapa</button>' +
@@ -3002,11 +2926,10 @@ const datosJSON = JSON.stringify({
       grid.className = 'mkt-zones-grid';
       if (esNacional) {
         resetBtn.classList.add('hidden');
-        $('mkt-zones-title').textContent = 'Gasto y formato recomendado por región';
+        $('mkt-zones-title').textContent = 'Gasto por región';
         grid.innerHTML = listaGrupos.map(function (g) {
           return '<button type="button" class="mkt-zone-card" style="border-left-color:' + g.color + '" onclick="cofiSeleccionarCiudadMercado(\'' + esc(g.nombre) + '\')">' +
             '<div class="mkt-zone-top"><span class="mkt-zone-name">' + esc(g.nombre.replace(' y Gran Buenos Aires', '')) + '</span><span class="mkt-zone-count">' + g.n + ' ' + plLocal(g.n) + '</span></div>' +
-            '<div class="mkt-zone-percap">' + esc(g.formato) + '</div>' +
             '<div class="mkt-zone-stats"><span>Gasto ×' + fmt2(g.promTicket) + ' (' + esc(g.nivelGasto) + ')</span><span>Potencial ' + fmt1(g.promOp) + '</span></div>' +
           '</button>';
         }).join('');
@@ -3021,7 +2944,6 @@ const datosJSON = JSON.stringify({
         grid.innerHTML = barriosMostrar.map(function (g) {
           return '<div class="mkt-zone-card" style="border-left-color:' + g.color + ';cursor:default;">' +
             '<div class="mkt-zone-top"><span class="mkt-zone-name">' + esc(g.nombre) + '</span><span class="mkt-zone-count">' + g.n + ' ' + plLocal(g.n) + '</span></div>' +
-            '<div class="mkt-zone-percap">' + esc(g.formato) + '</div>' +
             '<div class="mkt-zone-stats"><span>Gasto ×' + fmt2(g.promTicket) + ' (' + esc(g.nivelGasto) + ')</span><span>Potencial ' + fmt1(g.promOp) + '</span></div>' +
           '</div>';
         }).join('');
@@ -3037,7 +2959,6 @@ const datosJSON = JSON.stringify({
         maxClusterRadius: 40, disableClusteringAtZoom: 14, spiderfyOnMaxZoom: true, showCoverageOnHover: false, chunkedLoading: true
       });
       mapaCofiteca.on('zoomend moveend', actualizarEtiquetas);
-
       baseDatos.forEach(function (c) {
         var m = L.circleMarker([c.lat, c.lon], Object.assign({}, ESTILO_BASE));
         m._nombre = c.nombre;
@@ -3047,7 +2968,6 @@ const datosJSON = JSON.stringify({
         m.on('popupclose', quitarResaltadoMarker);
         markersPorId.set(c.id, m);
       });
-
       setTimeout(function () { mapaCofiteca.invalidateSize(); }, 200);
       var vieneConFiltro = $('input-busqueda').value.trim() !== '' || $('select-ciudad').value !== 'Todas';
       dibujarMapa(listaActual, vieneConFiltro);
@@ -3105,13 +3025,11 @@ const datosJSON = JSON.stringify({
       quitarResaltadoMarker();
       marcadoresConEtiqueta.forEach(function (m) { m.unbindTooltip(); m._tt = false; });
       marcadoresConEtiqueta = [];
-
       var nuevoSet = new Set(lista.map(function (c) { return c.id; }));
       var idsQuitar = [], aAgregar = [];
       idsEnMapa.forEach(function (id) { if (!nuevoSet.has(id)) idsQuitar.push(id); });
       nuevoSet.forEach(function (id) { if (!idsEnMapa.has(id)) aAgregar.push(markersPorId.get(id)); });
       var aQuitar = idsQuitar.map(function (id) { return markersPorId.get(id); });
-
       if (typeof markerCluster.removeLayers === 'function') {
         if (aQuitar.length) markerCluster.removeLayers(aQuitar);
         if (aAgregar.length) markerCluster.addLayers(aAgregar);
@@ -3119,12 +3037,10 @@ const datosJSON = JSON.stringify({
         aQuitar.forEach(function (m) { markerCluster.removeLayer(m); });
         aAgregar.forEach(function (m) { markerCluster.addLayer(m); });
       }
-
       idsEnMapa = nuevoSet;
       marcadoresActuales = lista.map(function (c) { return markersPorId.get(c.id); });
       idsQuitar.forEach(function (id) { markersPorId.get(id).setStyle(Object.assign({}, ESTILO_BASE)); });
       lista.forEach(function (c) { markersPorId.get(c.id).setStyle(Object.assign({}, estiloBase(c.id))); });
-
       if (recentrar) {
         var ciu = $('select-ciudad').value, zon = $('select-zona').value;
         if (ciu === 'Todas' && zon === 'Todas' && !busquedaActiva && !origen && !soloFavoritos) {
@@ -3156,13 +3072,11 @@ const datosJSON = JSON.stringify({
       var badge = rank ? ' <span class="card-badge">#' + rank + ' top</span>' : '';
       var favActivo = favoritos.has(c.id) ? 'is-fav' : '';
       var favIcon = favoritos.has(c.id) ? '★' : '☆';
-
       div.innerHTML =
         '<button class="fav-btn ' + favActivo + '" data-fav="' + c.id + '" aria-label="Favorito">' + favIcon + '</button>' +
         '<div><h3><a href="/cafe/' + esc(c.slug) + '">' + esc(c.nombre) + '</a>' + badge + '</h3>' +
         '<p>' + esc(c.ubicacion) + ' • <b>' + esc(c.ciudadReal || c.ciudad) + '</b>' + dist + '</p></div>' +
         '<div class="cafe-actions"><button type="button" data-ver-mapa>Ver en mapa</button>' + ig + '<a href="' + urlComoLlegar(c) + '" target="_blank" rel="noopener noreferrer">Cómo llegar</a></div>';
-
       div.querySelector('.fav-btn').addEventListener('click', function (e) {
         e.stopPropagation();
         window.cofiToggleFav(c.id, e.currentTarget);
@@ -3333,7 +3247,6 @@ const datosJSON = JSON.stringify({
       var tipo = $('select-ranking-tipo').value;
       var lugar = $('select-ranking-ciudad').value;
       var filtrados = (rankingDatos[tipo] || []).filter(function (c) { return lugar === 'Todas' || c.lugar === lugar; });
-
       if (markerClusterRanking && mapaRanking) {
         var markers = filtrados.map(function (c) {
           var color = getRankingColor(c.rank);
@@ -3350,7 +3263,6 @@ const datosJSON = JSON.stringify({
         markerClusterRanking.clearLayers();
         if (typeof markerClusterRanking.addLayers === 'function') markerClusterRanking.addLayers(markers);
         else markers.forEach(function (m) { markerClusterRanking.addLayer(m); });
-
         if (filtrados.length) {
           var zoom = lugar === 'Todas' ? (tipo === 'mun' ? 2 : 4) : (tipo !== 'arg' ? 5 : 12);
           var lat = filtrados.reduce(function (s, c) { return s + c.lat; }, 0) / filtrados.length;
@@ -3358,7 +3270,6 @@ const datosJSON = JSON.stringify({
           mapaRanking.setView([lat, lon], zoom);
         }
       }
-
       var frag = document.createDocumentFragment();
       filtrados.forEach(function (c) {
         var color = getRankingColor(c.rank);
@@ -3536,75 +3447,82 @@ const datosJSON = JSON.stringify({
     $('select-mercado-ciudad').innerHTML = '<option value="Todas">Todo el país</option>' +
       ciudadesOrdenadas.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
 
-    var provinciasConCafes = Object.keys(POB_PROVINCIAS_RAW).filter(function (p) {
-      return baseDatos.some(function (c) { return c.geo.provincia === p; });
-    });
+    var provinciasOrdenadas = Object.keys(POB_PROVINCIAS_RAW).sort(function (a, b) { return a.localeCompare(b, 'es'); });
     $('select-datos-provincia').innerHTML = '<option value="Todas">Todo el país (24 provincias)</option>' +
-      provinciasConCafes.map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+      provinciasOrdenadas.map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
     window.cofiActualizarDatosSubfiltro();
 
-    var ciudadesTost = Array.from(new Set(tostadoresDatos.map(function (t) { return t.ciudad; }))).filter(Boolean).sort(function (a, b) { return a.localeCompare(b, 'es'); });
-    $('select-ciudad-tostadores').innerHTML = '<option value="Todas">Todas las ciudades</option>' +
-      ciudadesTost.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
-
-    var conteo = new Map();
-    baseDatos.forEach(function (c) { conteo.set(c.ciudad, (conteo.get(c.ciudad) || 0) + 1); });
-    var topCiudades = Array.from(conteo.entries()).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
     var chipsFrag = document.createDocumentFragment();
-    topCiudades.forEach(function (par) {
+    [
+      ['CABA y GBA', 'CABA y Gran Buenos Aires'],
+      ['Mar del Plata', 'Mar del Plata'],
+      ['Córdoba', 'Córdoba'],
+      ['Rosario', 'Santa Fe'],
+      ['Mendoza', 'Mendoza'],
+      ['La Plata', 'La Plata'],
+      ['Bariloche', 'Neuquen y Río Negro']
+    ].forEach(function (par) {
       var btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'quick-chip';
-      btn.textContent = par[0] + ' (' + par[1] + ')';
+      btn.textContent = par[0];
       btn.onclick = function () {
-        $('select-ciudad').value = par[0];
+        $('select-ciudad').value = par[1];
         window.cofiActualizarZonas();
         window.cofiFiltrar(true);
       };
       chipsFrag.appendChild(btn);
     });
-    $('quick-chips').appendChild(chipsFrag);
+    $('quick-chips').replaceChildren(chipsFrag);
+
+    var ciudadesTost = Array.from(new Set(tostadoresDatos.map(function (t) { return t.ciudad; }))).filter(Boolean).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+    $('select-ciudad-tostadores').innerHTML = '<option value="Todas">Todas las ciudades</option>' + ciudadesTost.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
 
     persistirFavs();
     renderRecientes();
     hidratarDesdeURL();
+    busquedaActiva = $('input-busqueda').value.trim().length > 0;
+    setLista(filtrarDatos());
     window.cofiActualizarMetricas();
-    aplicarFiltros(false);
 
     function cargarScriptsMapa() {
-      if (typeof L !== 'undefined') { initMapa(); return; }
-      var s1 = document.createElement('script');
-      s1.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      s1.onload = function () {
-        var s2 = document.createElement('script');
-        s2.src = 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js';
-        s2.onload = function () { initMapa(); };
-        s2.onerror = function () { initMapa(); };
-        document.head.appendChild(s2);
+      function cargarScript(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
 
-        var s3 = document.createElement('script');
-        s3.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
-        s3.onload = function () {
-          var s4 = document.createElement('script');
-          s4.src = 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js';
-          document.head.appendChild(s4);
-        };
-        document.head.appendChild(s3);
-      };
-      document.head.appendChild(s1);
+      function iniciarConLeaflet() {
+        var activos = [
+          cargarScript('https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'),
+          cargarScript('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')
+            .then(function () { return cargarScript('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js'); })
+            .catch(function () {})
+        ];
+        Promise.all(activos).then(function () {
+          initMapa();
+          if ($('btn-tab-ranking').classList.contains('active') && !rankingIniciado) {
+            initMapaRanking(); rankingIniciado = true; window.cofiActualizarRankingCiudades(); window.cofiFiltrarRanking();
+          }
+          if ($('btn-tab-mercado').classList.contains('active') && !mercadoIniciado) {
+            initMapaMercado(); mercadoIniciado = true; window.cofiRenderMercado(true);
+          }
+        });
+      }
+
+      if (typeof L !== 'undefined') iniciarConLeaflet();
+      else cargarScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js').then(iniciarConLeaflet);
     }
 
-    if (document.readyState === 'complete') {
-      cargarScriptsMapa();
-    } else {
-      window.addEventListener('load', cargarScriptsMapa);
-    }
+    cargarScriptsMapa();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
