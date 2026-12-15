@@ -2356,10 +2356,12 @@ const datosJSON = JSON.stringify({
         '</table>';
     };
 
-    // ---------- Pestaña IMPORTACIONES DE CAFÉ ----------
+        // ---------- Pestaña IMPORTACIONES DE CAFÉ (Datos a octubre 2026) ----------
     var IMPORTACIONES_CAFE = [
-      { pais: "Brasil", kg: 22746008, cif: 132550472.67, usdKg: 5.83, seg: "Comercial" },
-      { pais: "Colombia", kg: 1441353, cif: 13229815.73, usdKg: 9.18, seg: "Especialidad" },
+      { pais: "Brasil (Comercial)", kg: 20471407, cif: 113216364.17, usdKg: 5.53, seg: "Comercial" },
+      { pais: "Brasil (Especialidad)", kg: 2274601, cif: 19334108.50, usdKg: 8.50, seg: "Especialidad" },
+      { pais: "Colombia (Especialidad)", kg: 1008947, cif: 10291259.40, usdKg: 10.20, seg: "Especialidad" },
+      { pais: "Colombia (Comercial)", kg: 432406, cif: 2938556.33, usdKg: 6.80, seg: "Comercial" },
       { pais: "Perú", kg: 280810, cif: 2496624.46, usdKg: 8.89, seg: "Especialidad" },
       { pais: "Honduras", kg: 168590, cif: 1434548.6, usdKg: 8.51, seg: "Especialidad" },
       { pais: "Guatemala", kg: 122989, cif: 1149292.25, usdKg: 9.34, seg: "Especialidad" },
@@ -2398,9 +2400,9 @@ const datosJSON = JSON.stringify({
       if (!kpiBox || !tableWrap) return;
 
       var filtrados = IMPORTACIONES_CAFE.filter(function (r) {
-        if (impFiltroSeg === 'ESP') return r.usdKg >= 7.0;
-        if (impFiltroSeg === 'MICRO') return r.usdKg >= 10.5;
-        if (impFiltroSeg === 'COM') return r.usdKg < 7.0;
+        if (impFiltroSeg === 'ESP') return r.seg === 'Especialidad' || r.seg === 'Micro-lotes';
+        if (impFiltroSeg === 'MICRO') return r.seg === 'Micro-lotes';
+        if (impFiltroSeg === 'COM') return r.seg === 'Comercial';
         return true;
       });
 
@@ -2410,26 +2412,29 @@ const datosJSON = JSON.stringify({
       var bolsas = Math.round(sumKg / 60);
       var tazasEst = Math.round((sumKg * 0.85) / 0.018 / 1000000);
 
+      var totKg = IMPORTACIONES_CAFE.reduce(function (a, r) { return a + r.kg; }, 0);
       var totCif = IMPORTACIONES_CAFE.reduce(function (a, r) { return a + r.cif; }, 0);
-      var esp = IMPORTACIONES_CAFE.filter(function (r) { return r.usdKg >= 7.0; });
+      var esp = IMPORTACIONES_CAFE.filter(function (r) { return r.seg === 'Especialidad' || r.seg === 'Micro-lotes'; });
       var espCif = esp.reduce(function (a, r) { return a + r.cif; }, 0);
       var espKg = esp.reduce(function (a, r) { return a + r.kg; }, 0);
-      var pctEsp = totCif > 0 ? (espCif / totCif * 100).toFixed(1).replace('.', ',') : '0';
+      var pctEspVol = totKg > 0 ? (espKg / totKg * 100).toFixed(2).replace('.', ',') : '0';
+      var pctEspVal = totCif > 0 ? (espCif / totCif * 100).toFixed(1).replace('.', ',') : '0';
       var promEsp = espKg > 0 ? (espCif / espKg).toFixed(2).replace('.', ',') : '0';
 
       kpiBox.innerHTML =
-        '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Volumen</span><span class="mkt-kpi-val">' + sumKg.toLocaleString('es-AR') + ' <small>kg</small></span><span class="mkt-kpi-sub">' + bolsas.toLocaleString('es-AR') + ' bolsas de 60 kg</span></div>' +
-        '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Valor total</span><span class="mkt-kpi-val">USD ' + Math.round(sumCif).toLocaleString('es-AR') + '</span><span class="mkt-kpi-sub">La especialidad es el ' + pctEsp + '% del valor importado</span></div>' +
+        '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Volumen (a oct. 2026)</span><span class="mkt-kpi-val">' + sumKg.toLocaleString('es-AR') + ' <small>kg</small></span><span class="mkt-kpi-sub">' + bolsas.toLocaleString('es-AR') + ' bolsas de 60 kg · ' + pctEspVol + '% especialidad</span></div>' +
+        '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Valor total CIF</span><span class="mkt-kpi-val">USD ' + Math.round(sumCif).toLocaleString('es-AR') + '</span><span class="mkt-kpi-sub">La especialidad explica el ' + pctEspVal + '% del valor importado</span></div>' +
         '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Precio promedio</span><span class="mkt-kpi-val">USD ' + promUsdKg.toFixed(2).replace('.', ',') + ' <small>por kg</small></span><span class="mkt-kpi-sub">Especialidad: USD ' + promEsp + ' por kg</span></div>' +
-        '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Tazas</span><span class="mkt-kpi-val">~' + tazasEst.toLocaleString('es-AR') + ' millones</span><span class="mkt-kpi-sub">Calculado con 15% de merma al tostar y 18 g por taza</span></div>';
+        '<div class="mkt-kpi-card"><span class="mkt-kpi-lbl">Tazas estimadas</span><span class="mkt-kpi-val">~' + tazasEst.toLocaleString('es-AR') + ' millones</span><span class="mkt-kpi-sub">Con 15% de merma al tostar y 18 g por taza</span></div>';
 
       tableWrap.innerHTML =
+        '<div style="font-size:.78rem;color:#6b605d;margin-bottom:8px;font-weight:600;">Datos acumulados a octubre 2026 · Posición NCM 0901.11.10 (INDEC / Aduana Argentina)</div>' +
         '<table class="datos-table">' +
-          '<thead><tr><th>País</th><th>Segmento</th><th>Kilos</th><th>Bolsas de 60 kg</th><th>Valor (USD)</th><th>USD por kg</th><th>% del total</th></tr></thead>' +
+          '<thead><tr><th>País / Origen</th><th>Segmento</th><th>Kilos</th><th>Bolsas de 60 kg</th><th>Valor (USD)</th><th>USD por kg</th><th>% del total</th></tr></thead>' +
           '<tbody>' +
             filtrados.map(function (r) {
-              var badgeColor = r.usdKg >= 10.5 ? '#b84a00' : (r.usdKg >= 7.0 ? '#188038' : '#6b605d');
-              var badgeBg = r.usdKg >= 10.5 ? '#fff4e5' : (r.usdKg >= 7.0 ? '#e6f4ea' : '#f2ecea');
+              var badgeColor = r.seg === 'Micro-lotes' ? '#b84a00' : (r.seg === 'Especialidad' ? '#188038' : '#6b605d');
+              var badgeBg = r.seg === 'Micro-lotes' ? '#fff4e5' : (r.seg === 'Especialidad' ? '#e6f4ea' : '#f2ecea');
               var pctVol = sumKg > 0 ? ((r.kg / sumKg) * 100).toFixed(2).replace('.', ',') + '%' : '0%';
               return '<tr>' +
                 '<td class="datos-num">' + esc(r.pais) + '</td>' +
@@ -2444,6 +2449,7 @@ const datosJSON = JSON.stringify({
           '</tbody>' +
         '</table>';
     };
+
 
     // ---------- Datos Macroeconómicos (SOLO uso interno para ponderar zonas en Mercado) ----------
     var ECONOMIA_DEPTOS_RAW = {
