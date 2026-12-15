@@ -3483,47 +3483,40 @@ const datosJSON = JSON.stringify({
     hidratarDesdeURL();
     busquedaActiva = $('input-busqueda').value.trim().length > 0;
     setLista(filtrarDatos());
-    window.cofiActualizarMetricas();
 
-    function cargarScriptsMapa() {
-      function cargarScript(src) {
-        return new Promise(function (resolve, reject) {
-          var s = document.createElement('script');
-          s.src = src;
-          s.onload = resolve;
-          s.onerror = reject;
-          document.head.appendChild(s);
-        });
-      }
-
-      function iniciarConLeaflet() {
-        var activos = [
-          cargarScript('https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'),
-          cargarScript('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')
-            .then(function () { return cargarScript('https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js'); })
-            .catch(function () {})
-        ];
-        Promise.all(activos).then(function () {
-          initMapa();
-          if ($('btn-tab-ranking').classList.contains('active') && !rankingIniciado) {
-            initMapaRanking(); rankingIniciado = true; window.cofiActualizarRankingCiudades(); window.cofiFiltrarRanking();
-          }
-          if ($('btn-tab-mercado').classList.contains('active') && !mercadoIniciado) {
-            initMapaMercado(); mercadoIniciado = true; window.cofiRenderMercado(true);
-          }
-        });
-      }
-
-      if (typeof L !== 'undefined') iniciarConLeaflet();
-      else cargarScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js').then(iniciarConLeaflet);
+    if (typeof L !== 'undefined') {
+      initMapa();
+    } else {
+      window.addEventListener('load', function () {
+        initMapa();
+        if ($('btn-tab-mercado').classList.contains('active') && !mercadoIniciado) {
+          initMapaMercado();
+          mercadoIniciado = true;
+          window.cofiRenderMercado(true);
+        }
+        if ($('btn-tab-ranking').classList.contains('active') && !rankingIniciado) {
+          initMapaRanking();
+          rankingIniciado = true;
+          window.cofiFiltrarRanking();
+        }
+      });
     }
-
-    cargarScriptsMapa();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();
+</script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script defer src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+<script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+  import { inject } from '@vercel/analytics';
+  inject();
 </script>
 </body>
 </html>
